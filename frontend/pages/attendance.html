@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        .attendance-topbar,.attendance-footer{left:0;right:0}
+        .attendance-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.4) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        @media(min-width:1024px){.attendance-topbar,.attendance-footer{left:260px}}
+        #attendanceSummaryCards>article{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:18px 18px 18px 82px;border:1px solid #dce4f0;border-radius:16px;background:linear-gradient(145deg,#fff 55%,var(--wash));box-shadow:0 8px 24px rgba(22,39,84,.07)}
+        #attendanceSummaryCards>article:before{position:absolute;z-index:0;left:16px;top:50%;display:grid;width:50px;height:50px;place-items:center;transform:translateY(-50%);border-radius:50%;background:var(--icon-bg);color:white;content:var(--icon);font-size:24px;font-weight:700;box-shadow:0 8px 18px var(--icon-shadow)}
+        #attendanceSummaryCards>article:after{position:absolute;z-index:0;right:-22px;bottom:-35px;width:135px;height:82px;border-radius:58% 42% 0 0;background:var(--icon-bg);opacity:.11;transform:rotate(-12deg);content:''}
+        #attendanceSummaryCards>article>p{position:relative;z-index:1}
+        #attendanceSummaryCards>article>p:first-child{font-size:14px;font-weight:600;color:#475569}
+        #attendanceSummaryCards>article>p:nth-child(2){margin-top:2px;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:#0f172a}
+        #attendanceSummaryCards>article>p:last-child{margin-top:4px;font-size:11px}
+        #attendanceSummaryCards>article:nth-child(1){--wash:#e6faf3;--icon-bg:#0ba77d;--icon-shadow:#0ba77d44;--icon:'✓'}
+        #attendanceSummaryCards>article:nth-child(2){--wash:#fff5e4;--icon-bg:#f2a52b;--icon-shadow:#f2a52b44;--icon:'◷'}
+        #attendanceSummaryCards>article:nth-child(3){--wash:#fff0f2;--icon-bg:#e44860;--icon-shadow:#e4486044;--icon:'!'}
+        #attendanceSummaryCards>article:nth-child(4){--wash:#edf2ff;--icon-bg:#1c3470;--icon-shadow:#1c347044;--icon:'▦'}
+    </style>
+    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+            <a href="/pages/employees.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a>
+            <a href="/pages/leave.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a>
+            <a href="/pages/payroll.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Administration</p>
+            <a href="/pages/reports.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+
+                </div>
+                <button id="logoutBtn" type="button" aria-label="Log out" title="Log out" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
+        <header class="attendance-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+            <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search attendance</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="searchInput" type="search" placeholder="Search employees or departments..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+        </header>
+
+        <section class="space-y-5 px-5 pb-24 sm:px-8">
+            <section class="attendance-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:px-9" aria-labelledby="attendanceHeading">
+                <div><h1 id="attendanceHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Attendance</h1><p id="todayLabel" class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Loading today's attendance...</p></div><button id="recordBtn" type="button" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700"><span class="text-lg" aria-hidden="true">+</span> Record attendance</button>
+            </section>
+            <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+
+            <div class="overflow-x-auto pb-1" aria-label="Attendance summary"><div id="attendanceSummaryCards" class="grid min-w-[900px] grid-cols-4 gap-3">
+                <article class="rounded-xl border border-slate-200 border-l-4 border-l-teal-600 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">Present</p><p id="presentCount" class="mt-1 text-3xl font-extrabold">—</p><p class="mt-1 text-xs text-teal-700">Checked in today</p></article>
+                <article class="rounded-xl border border-slate-200 border-l-4 border-l-[#E6AD48] bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">Late</p><p id="lateCount" class="mt-1 text-3xl font-extrabold">—</p><p class="mt-1 text-xs text-amber-700">Recorded as late</p></article>
+                <article class="rounded-xl border border-slate-200 border-l-4 border-l-rose-500 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">Absent</p><p id="absentCount" class="mt-1 text-3xl font-extrabold">—</p><p class="mt-1 text-xs text-rose-700">Marked absent</p></article>
+                <article class="rounded-xl border border-slate-200 border-l-4 border-l-[#162754] bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">On leave</p><p id="onLeaveCount" class="mt-1 text-3xl font-extrabold">—</p><p class="mt-1 text-xs text-slate-500">Approved leave today</p></article>
+            </div></div>
+
+            <div class="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+                <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div class="flex items-start justify-between"><div><h2 class="font-bold">This week</h2><p class="mt-1 text-xs text-slate-500">Staff recorded present or late</p></div><span class="text-xs text-slate-400">% of active staff</span></div><div id="weeklyChart" class="mt-7 grid h-44 grid-cols-5 items-end gap-3 sm:gap-6"><p class="col-span-5 mb-10 text-center text-sm text-slate-400">Loading weekly attendance...</p></div></section>
+                <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div><h2 class="font-bold">Late arrivals today</h2><p class="mt-1 text-xs text-slate-500">Employees recorded as late</p></div><div id="lateList" class="mt-4 divide-y divide-slate-100"><p class="py-7 text-center text-sm text-slate-400">Loading late arrivals...</p></div></section>
+            </div>
+
+            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 class="font-bold">Latest attendance records</h2><p class="mt-1 text-xs text-slate-500">Today’s most recent employee records</p></div><span id="recordTotal" class="text-xs text-slate-400"></span></div><div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left text-sm"><thead class="bg-[#F0F2F7] text-[11px] font-semibold text-slate-500"><tr><th class="px-5 py-3">Employee</th><th class="px-5 py-3">Department</th><th class="px-5 py-3">Status</th><th class="px-5 py-3">In</th><th class="px-5 py-3">Out</th><th class="px-5 py-3 text-right">Actions</th></tr></thead><tbody id="recordRows" class="divide-y divide-slate-100"><tr><td colspan="6" class="px-5 py-9 text-center text-slate-400">Loading records...</td></tr></tbody></table></div></section>
+        </section>
+        <footer class="attendance-footer fixed bottom-0 z-30 flex min-h-[54px] items-center justify-between gap-3 border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 shadow-[0_-6px_20px_rgba(15,23,42,.04)] backdrop-blur-xl sm:px-8"><span>© 2026 Arsi University. Employee Records.</span><span class="hidden font-medium text-slate-600 sm:inline">Workforce management</span></footer>
+    </main>
+
+    <div id="recordModal" class="fixed inset-0 z-[60] hidden items-center justify-center overflow-y-auto bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form id="recordForm" class="my-8 w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl sm:p-8"><div class="flex items-start justify-between gap-4"><div><h2 id="modalTitle" class="text-xl font-bold">Record attendance</h2><p class="mt-1 text-sm text-slate-500">Enter the employee’s attendance details.</p></div><button id="closeModal" type="button" aria-label="Close dialog" class="rounded-md px-2 text-2xl leading-none text-slate-400 hover:bg-slate-100">×</button></div><div id="formMessage" class="mt-5 hidden rounded-lg px-4 py-3 text-sm" role="alert"></div><input type="hidden" name="attendance_id"><div class="mt-5 grid gap-4 sm:grid-cols-2"><label class="block text-sm font-medium sm:col-span-2">Employee *<select name="employee_id" id="employeeSelect" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3"><option value="">Loading employees...</option></select></label><label class="block text-sm font-medium">Date *<input name="attendance_date" id="attendanceDate" type="date" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3"></label><label class="block text-sm font-medium">Status *<select name="status" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3"><option>Present</option><option>Late</option><option>Absent</option><option>On Leave</option></select></label><label class="block text-sm font-medium">Check-in<input name="check_in" type="time" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3"></label><label class="block text-sm font-medium">Check-out<input name="check_out" type="time" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3"></label><label class="block text-sm font-medium sm:col-span-2">Notes<textarea name="notes" maxlength="500" rows="2" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></label></div><div class="mt-7 flex justify-end gap-3"><button id="cancelModal" type="button" class="h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-600">Cancel</button><button id="saveRecord" type="submit" class="h-11 rounded-lg bg-[#F2B040] px-6 text-sm font-bold text-[#16214A]">Save record</button></div></form></div>
+
+    <script>
+        const pageMessage = document.getElementById('pageMessage');
+        const recordRows = document.getElementById('recordRows');
+        const lateList = document.getElementById('lateList');
+        const weeklyChart = document.getElementById('weeklyChart');
+        const recordForm = document.getElementById('recordForm');
+        const recordModal = document.getElementById('recordModal');
+        const employeeSelect = document.getElementById('employeeSelect');
+        let records = [];
+        let today = '';
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        const formatDate = value => value ? new Date(`${value}T00:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) : '';
+        const timeText = value => value ? String(value).slice(0, 5) : '—';
+        async function parseResponse(response) {
+            const text = await response.text();
+            try { return text ? JSON.parse(text) : {}; }
+            catch { throw new Error(`Unexpected server response (HTTP ${response.status}).`); }
+        }
+        function showMessage(text, success = false) {
+            pageMessage.textContent = text;
+            pageMessage.className = `rounded-lg px-4 py-3 text-sm ${success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`;
+        }
+        function render(data) {
+            document.getElementById('todayLabel').textContent = `Today, ${formatDate(today)}`;
+            document.getElementById('presentCount').textContent = Number(data.summary.present || 0).toLocaleString();
+            document.getElementById('lateCount').textContent = Number(data.summary.late || 0).toLocaleString();
+            document.getElementById('absentCount').textContent = Number(data.summary.absent || 0).toLocaleString();
+            document.getElementById('onLeaveCount').textContent = Number(data.summary.onLeave || 0).toLocaleString();
+            weeklyChart.innerHTML = (data.weekly || []).map(day => `<div class="flex h-full flex-col items-center justify-end gap-2"><span class="text-[10px] font-semibold text-slate-500">${Number(day.percentage)}%</span><div class="flex h-32 w-full max-w-12 items-end overflow-hidden rounded-t-md bg-slate-100"><div class="w-full rounded-t-md ${Number(day.percentage) ? 'bg-[#162754]' : 'bg-slate-200'}" style="height:${Math.max(Number(day.percentage), Number(day.percentage) ? 8 : 2)}%" title="${Number(day.present)} staff recorded present or late"></div></div><span class="text-[10px] text-slate-500">${esc(day.label)}</span></div>`).join('') || '<p class="col-span-5 text-center text-sm text-slate-400">No weekdays to display.</p>';
+            lateList.innerHTML = data.lateArrivals?.length ? data.lateArrivals.map(item => `<div class="flex items-center justify-between gap-3 py-3"><div class="flex min-w-0 items-center gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">${esc(String(item.first_name || '?').charAt(0))}</span><div class="min-w-0"><p class="truncate text-xs font-semibold">${esc(item.first_name)} ${esc(item.last_name)}</p><p class="truncate text-[10px] text-slate-500">${esc(item.department_name)}</p></div></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800">${timeText(item.check_in)}</span></div>`).join('') : '<p class="py-8 text-center text-sm text-slate-400">No late arrivals recorded today.</p>';
+            records = data.latestRecords || [];
+            renderRecords(records);
+        }
+        function renderRecords(list) {
+            document.getElementById('recordTotal').textContent = `${list.length} shown`;
+            recordRows.innerHTML = list.length ? list.map(item => {
+                const statusClass = item.status === 'Present' ? 'bg-teal-50 text-teal-700' : item.status === 'Late' ? 'bg-amber-50 text-amber-800' : item.status === 'Absent' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600';
+                return `<tr class="hover:bg-slate-50"><td class="px-5 py-3"><p class="font-semibold">${esc(item.first_name)} ${esc(item.last_name)}</p><p class="text-xs text-slate-500">${esc(item.employee_code)}</p></td><td class="px-5 py-3 text-slate-600">${esc(item.department_name)}</td><td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[10px] font-semibold ${statusClass}">${esc(item.status)}</span></td><td class="px-5 py-3 text-slate-600">${timeText(item.check_in)}</td><td class="px-5 py-3 text-slate-600">${timeText(item.check_out)}</td><td class="px-5 py-3 text-right"><button type="button" data-edit="${Number(item.attendance_id)}" class="rounded px-2 py-1 text-xs font-semibold text-[#162754] hover:bg-slate-100">Edit</button><button type="button" data-delete="${Number(item.attendance_id)}" class="rounded px-2 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Delete</button></td></tr>`;
+            }).join('') : `<tr><td colspan="6" class="px-5 py-10 text-center text-sm text-slate-400">${records.length ? 'No records match your search.' : 'No attendance has been recorded today. Use Record attendance to add a record.'}</td></tr>`;
+        }
+        async function loadAttendance() {
+            try {
+                const response = await fetch('/api/attendance', { credentials: 'same-origin' });
+                const data = await parseResponse(response);
+                if ([401, 403].includes(response.status)) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(data.message || 'Unable to load attendance.');
+                today = data.today;
+                render(data);
+            } catch (error) { showMessage(error.message); }
+        }
+        async function loadEmployees() {
+            const response = await fetch('/api/attendance/options', { credentials: 'same-origin' });
+            const data = await parseResponse(response);
+            if ([401, 403].includes(response.status)) { location.href = '/login.html'; return; }
+            if (!response.ok) throw new Error(data.message || 'Unable to load employees.');
+            employeeSelect.innerHTML = '<option value="">Choose an employee</option>' + (data.employees || []).map(item => `<option value="${Number(item.employee_id)}">${esc(item.first_name)} ${esc(item.last_name)} · ${esc(item.employee_code)}</option>`).join('');
+        }
+        function openModal(record = null) {
+            recordForm.reset();
+            recordForm.elements.attendance_id.value = record?.attendance_id || '';
+            recordForm.elements.employee_id.value = record?.employee_id || '';
+            recordForm.elements.attendance_date.value = record?.attendance_date || today;
+            recordForm.elements.status.value = record?.status || 'Present';
+            recordForm.elements.check_in.value = record?.check_in ? String(record.check_in).slice(0, 5) : '';
+            recordForm.elements.check_out.value = record?.check_out ? String(record.check_out).slice(0, 5) : '';
+            recordForm.elements.notes.value = record?.notes || '';
+            document.getElementById('modalTitle').textContent = record ? 'Edit attendance record' : 'Record attendance';
+            document.getElementById('saveRecord').textContent = record ? 'Save changes' : 'Save record';
+            document.getElementById('formMessage').classList.add('hidden');
+            recordModal.classList.remove('hidden'); recordModal.classList.add('flex');
+        }
+        function closeModal() { recordModal.classList.add('hidden'); recordModal.classList.remove('flex'); }
+        document.getElementById('recordBtn').addEventListener('click', () => openModal());
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('cancelModal').addEventListener('click', closeModal);
+        recordModal.addEventListener('click', event => { if (event.target === recordModal) closeModal(); });
+        recordRows.addEventListener('click', async event => {
+            const edit = event.target.closest('[data-edit]');
+            const remove = event.target.closest('[data-delete]');
+            if (edit) {
+                const record = records.find(item => Number(item.attendance_id) === Number(edit.dataset.edit));
+                if (record) openModal(record);
+            }
+            if (remove) {
+                const record = records.find(item => Number(item.attendance_id) === Number(remove.dataset.delete));
+                if (!record || !window.confirm(`Delete today's attendance record for ${record.first_name} ${record.last_name}?`)) return;
+                try {
+                    const response = await fetch(`/api/attendance/${Number(record.attendance_id)}`, { method: 'DELETE', credentials: 'same-origin' });
+                    const result = await parseResponse(response);
+                    if ([401, 403].includes(response.status)) { location.href = '/login.html'; return; }
+                    if (!response.ok) throw new Error(result.message || 'Unable to delete the record.');
+                    showMessage('Attendance record deleted.', true);
+                    await loadAttendance();
+                } catch (error) { showMessage(error.message); }
+            }
+        });
+        recordForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!recordForm.reportValidity()) return;
+            const id = recordForm.elements.attendance_id.value;
+            const button = document.getElementById('saveRecord');
+            button.disabled = true; button.textContent = 'Saving...';
+            try {
+                const body = Object.fromEntries(new FormData(recordForm).entries());
+                delete body.attendance_id;
+                const response = await fetch(id ? `/api/attendance/${Number(id)}` : '/api/attendance', {
+                    method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body)
+                });
+                const result = await parseResponse(response);
+                if ([401, 403].includes(response.status)) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || 'Unable to save attendance.');
+                closeModal(); showMessage(result.message, true); await loadAttendance();
+            } catch (error) {
+                const formMessage = document.getElementById('formMessage');
+                formMessage.textContent = error.message;
+                formMessage.className = 'mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+            } finally { button.disabled = false; button.textContent = id ? 'Save changes' : 'Save record'; }
+        });
+        document.getElementById('searchInput').addEventListener('input', event => {
+            const query = event.target.value.trim().toLowerCase();
+            const filtered = records.filter(item => [`${item.first_name} ${item.last_name}`, item.employee_code, item.department_name].some(value => String(value || '').toLowerCase().includes(query)));
+            renderRecords(query ? filtered : records);
+        });
+        document.getElementById('menuBtn').addEventListener('click', () => { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebarOverlay').classList.remove('hidden'); });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebarOverlay').classList.add('hidden'); });
+        document.getElementById('logoutBtn').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                const response = await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                if (!response.ok) throw new Error('Could not log out. Please try again.');
+                location.href = '/login.html';
+            } catch (error) {
+                showMessage(error.message || 'Could not log out. Please try again.');
+                button.disabled = false;
+            }
+        });
+        Promise.all([loadAttendance(), loadEmployees()]).catch(error => showMessage(error.message));
+    </script>
+</body>
+</html>

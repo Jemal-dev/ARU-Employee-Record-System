@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        .settings-topbar,.settings-footer{left:0;right:0}
+        .settings-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .settings-card{border-radius:1rem;border:1px solid #e2e8f0;background:white;box-shadow:0 8px 24px rgba(22,39,84,.06)}
+        @media(min-width:1024px){.settings-topbar,.settings-footer{left:260px}}
+    </style>    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a><a href="/pages/employees.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a><a href="/pages/leave.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a><a href="/pages/payroll.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a><a href="/pages/reports.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+                    <span id="profileUsername" class="sr-only"></span>
+                </div>
+                <button id="logoutBtn" type="button" aria-label="Log out" title="Log out" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>
+    </aside>
+    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
+        <header class="settings-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+            <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search settings</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="sectionSearch" type="search" placeholder="Search settings..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600" aria-hidden="true">⚙</span>
+        </header>
+        <section class="space-y-5 px-5 pb-24 sm:px-8">
+            <section class="settings-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:min-h-[154px] sm:px-9" aria-labelledby="settingsHeading"><div><h1 id="settingsHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Settings</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Manage accounts, security, audit history, and system data</p></div><button id="addUserBtn" class="hidden h-12 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700">＋ Add user</button></section>
+            <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+            <div class="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
+                <nav class="settings-card h-fit p-2" aria-label="Settings sections">
+                    <button class="tab-btn active-tab" data-tab="users">Users and roles</button><button class="tab-btn" data-tab="security">Security</button><button class="tab-btn" data-tab="notifications">Notifications</button><button class="tab-btn" data-tab="audit">Audit log</button><button class="tab-btn" data-tab="backup">Backup</button>
+                </nav>
+                <div class="min-w-0">
+                    <section id="tab-users" class="tab-panel space-y-4">
+                        <article class="settings-card flex items-center gap-4 p-5"><span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/25">A</span><div class="min-w-0"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Signed in as administrator</p><p id="currentAdminUsername" class="mt-1 truncate text-lg font-bold text-slate-900">Loading account...</p></div><span class="ml-auto rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">Administrator</span></article>
+                        <div class="settings-card overflow-hidden"><div class="border-b border-slate-100 px-5 py-4"><h2 class="font-bold">User accounts</h2><p class="mt-1 text-xs text-slate-500">Only roles supported by this project are available: Admin and Staff.</p></div><div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left text-xs"><thead class="bg-[#EEF3FC] text-[11px] font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3 font-semibold">User</th><th class="px-4 py-3 font-semibold">Linked employee</th><th class="px-4 py-3 font-semibold">Role</th><th class="px-4 py-3 font-semibold">Account</th><th class="px-4 py-3 font-semibold">Security</th><th class="px-4 py-3 font-semibold">Actions</th></tr></thead><tbody id="userRows" class="divide-y divide-slate-100"><tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">Loading accounts…</td></tr></tbody></table></div></div>
+                        <p class="text-xs leading-5 text-slate-500">Creating an account grants access immediately. Give each person their own account and remove access when it is no longer needed.</p>
+                    </section>
+                    <section id="tab-security" class="tab-panel hidden">
+                        <form id="securityForm" class="space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                            <div><h2 class="font-bold">Sign-in and password security</h2><p class="mt-1 text-xs leading-5 text-slate-500">These rules apply to new accounts and password resets. Existing passwords are not changed automatically.</p></div>
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <label class="field-label">Session timeout (minutes)<input name="session_timeout_minutes" type="number" min="5" max="240" required class="field-input"></label>
+                                <label class="field-label">Minimum password length<input name="password_min_length" type="number" min="8" max="32" required class="field-input"></label>
+                                <label class="field-label">Maximum failed sign-in attempts<input name="max_login_attempts" type="number" min="3" max="10" required class="field-input"></label>
+                                <label class="field-label">Account lock duration (minutes)<input name="lockout_minutes" type="number" min="5" max="60" required class="field-input"></label>
+                            </div>
+                            <div class="space-y-3 border-t border-slate-100 pt-4">
+                                <label class="flex items-center justify-between gap-4 text-sm"><span><strong class="block">Require uppercase and lowercase letters</strong><small class="text-xs text-slate-500">Required when creating or resetting a password.</small></span><input name="password_require_uppercase" type="checkbox" class="h-5 w-5 accent-teal-600"></label>
+                                <label class="flex items-center justify-between gap-4 text-sm"><span><strong class="block">Require at least one number</strong><small class="text-xs text-slate-500">Required when creating or resetting a password.</small></span><input name="password_require_number" type="checkbox" class="h-5 w-5 accent-teal-600"></label>
+                            </div>
+                            <div class="flex justify-end"><button type="submit" class="rounded-lg bg-[#F2B040] px-5 py-3 text-sm font-bold text-[#16214A] hover:bg-[#e6a12b]">Save security settings</button></div>
+                        </form>
+                    </section>
+                    <section id="tab-notifications" class="tab-panel hidden space-y-4">
+                        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-start gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800">✉</span><div><h2 class="font-bold">Account email delivery</h2><p id="emailStatus" class="mt-1 text-sm text-slate-600">Checking email configuration…</p></div></div><div class="mt-4 rounded-lg bg-slate-50 p-4 text-xs leading-5 text-slate-600">SMTP delivery is used for new staff email verification and password recovery. Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, and APP_ORIGIN in the backend environment. Delivery should be confirmed with a real university mailbox before launch.</div></article>
+                        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-bold">In-app messages</h2><p class="mt-1 text-sm leading-6 text-slate-600">Forms and actions display their success or error messages directly in the application. No separate notification delivery service is configured.</p></article>
+                    </section>
+                    <section id="tab-audit" class="tab-panel hidden">
+                        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4"><div><h2 class="font-bold">Recent activity</h2><p class="mt-1 text-xs text-slate-500">Administrative record of changes made through the application.</p></div><button id="refreshAudit" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Refresh</button></div><div class="overflow-x-auto"><table class="w-full min-w-[720px] text-left text-xs"><thead class="bg-[#F0F2F7] text-slate-500"><tr><th class="px-4 py-3 font-semibold">Date and time</th><th class="px-4 py-3 font-semibold">User</th><th class="px-4 py-3 font-semibold">Action</th><th class="px-4 py-3 font-semibold">Result</th><th class="px-4 py-3 font-semibold">IP address</th></tr></thead><tbody id="auditRows" class="divide-y divide-slate-100"><tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">Open this section to load recent activity.</td></tr></tbody></table></div></div>
+                        <p class="mt-3 text-xs text-slate-500">The log records write requests and their outcome. It does not store passwords, uploaded file contents, or form values.</p>
+                    </section>
+                    <section id="tab-backup" class="tab-panel hidden">
+                        <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h2 class="font-bold">Download system data</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Export employee, department, leave, attendance, payroll, document, account metadata, settings, and audit records as a JSON file. Photos and documents are included as encoded data.</p><div class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900"><strong>Confidential data:</strong> The export contains personal employee information and payroll records. Store it securely and share it only with authorized people. Password hashes and live login sessions are excluded.</div><button id="downloadBackup" class="mt-5 rounded-lg bg-[#F2B040] px-5 py-3 text-sm font-bold text-[#16214A] hover:bg-[#e6a12b]">Download data export</button></article>
+                        <article class="mt-4 rounded-xl border border-slate-200 bg-white p-5"><h3 class="text-sm font-bold">Database restore</h3><p class="mt-1 text-sm leading-6 text-slate-600">This page creates a data export only. Restoring it requires importing the data into a database with the matching project schema.</p></article>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <footer class="settings-footer fixed bottom-0 z-30 flex min-h-[54px] items-center justify-between gap-3 border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 shadow-[0_-6px_20px_rgba(15,23,42,.04)] backdrop-blur-xl sm:px-8"><span>&copy; 2026 Arsi University. Employee Records.</span><span class="hidden font-medium text-slate-600 sm:inline">Workforce management</span></footer>
+    </main>
+    <dialog id="userDialog" class="w-[min(560px,calc(100%-2rem))] rounded-2xl p-0 shadow-2xl backdrop:bg-slate-950/50"><form id="userForm" class="space-y-4 p-6"><div class="flex items-start justify-between"><div><h2 class="text-lg font-bold">Add user account</h2><p class="mt-1 text-sm text-slate-500">Create an account for an administrator or staff member.</p></div><button type="button" id="closeDialog" class="rounded p-2 text-slate-500 hover:bg-slate-100" aria-label="Close">✕</button></div><label class="field-label">Username<input name="username" required minlength="3" maxlength="50" autocomplete="username" class="field-input"></label><label class="field-label">University email<input name="email" required type="email" pattern=".+@arsiun[.]edu[.]et" title="Use an email ending in @arsiun.edu.et" placeholder="name@arsiun.edu.et" autocomplete="email" class="field-input"><small class="mt-1 block font-normal text-slate-500">Must end in @arsiun.edu.et.</small></label><label class="field-label">Temporary password<input name="password" required type="password" autocomplete="new-password" class="field-input"><small class="mt-1 block font-normal text-slate-500">Must follow the current security rules. Share it privately and ask the user to change it.</small></label><div class="grid gap-4 sm:grid-cols-2"><label class="field-label">Role<select name="role" required class="field-input"><option value="staff">Staff</option><option value="admin">Admin</option></select></label><label class="field-label">Link employee record<select name="employee_id" class="field-input"><option value="">No linked employee</option></select></label></div><div id="dialogMessage" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert"></div><div class="flex justify-end gap-2 pt-2"><button type="button" id="cancelDialog" class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600">Cancel</button><button type="submit" class="rounded-lg bg-[#F2B040] px-5 py-2.5 text-sm font-bold text-[#16214A]">Create account</button></div></form></dialog>
+    <dialog id="editUserDialog" class="w-[min(560px,calc(100%-2rem))] rounded-2xl p-0 shadow-2xl backdrop:bg-slate-950/50">
+        <form id="editUserForm" class="space-y-4 p-6">
+            <div class="flex items-start justify-between gap-4"><div><h2 class="text-lg font-bold">Edit user account</h2><p class="mt-1 text-sm text-slate-500">Update the account details and employee link.</p></div><button type="button" id="closeEditUserDialog" class="rounded p-2 text-slate-500 hover:bg-slate-100" aria-label="Close">×</button></div>
+            <label class="field-label">Username<input name="username" required minlength="3" maxlength="50" autocomplete="username" class="field-input"></label>
+            <label class="field-label">University email<input name="email" required type="email" pattern=".+@arsiun[.]edu[.]et" title="Use an email ending in @arsiun.edu.et" autocomplete="email" class="field-input"><small class="mt-1 block font-normal text-slate-500">Must end in @arsiun.edu.et.</small></label>
+            <div class="grid gap-4 sm:grid-cols-2"><label class="field-label">Role<select name="role" required class="field-input"><option value="staff">Staff</option><option value="admin">Admin</option></select></label><label class="field-label">Linked employee<select name="employee_id" class="field-input"><option value="">No linked employee</option></select></label></div>
+            <div id="editUserMessage" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert"></div>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" id="cancelEditUserDialog" class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600">Cancel</button><button type="submit" class="rounded-lg bg-[#0757E8] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700">Save changes</button></div>
+        </form>
+    </dialog>
+    <style>
+        .nav-link{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;border-radius:.5rem;padding:.75rem 1rem;font-size:.875rem;color:#cbd5e1}.nav-link:hover{background:#ffffff1a;color:white}
+        .tab-btn{display:block;width:100%;border-radius:.65rem;padding:.8rem 1rem;text-align:left;font-size:.8rem;font-weight:600;color:#64748b;transition:background .15s,color .15s}.tab-btn:hover{background:#f8fafc;color:#162754}.active-tab{background:#eaf3ff;color:#0757e8}
+        .field-label{display:block;font-size:.75rem;font-weight:600;color:#64748b}.field-input{display:block;margin-top:.4rem;height:2.65rem;width:100%;border:1px solid #e2e8f0;border-radius:.65rem;background:white;padding:0 .75rem;font-size:.875rem;font-weight:400;color:#0f172a;outline:none}.field-input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f626}
+        .tab-panel button[type=submit],#downloadBackup,#userDialog button[type=submit]{border-radius:.75rem;background:#0757e8;color:#fff;transition:background .15s}.tab-panel button[type=submit]:hover,#downloadBackup:hover,#userDialog button[type=submit]:hover{background:#1d4ed8}
+    </style>
+    <script>
+        const messageBox = document.getElementById('pageMessage');
+        const dialog = document.getElementById('userDialog');
+        const editUserDialog = document.getElementById('editUserDialog');
+        let cachedUsers = [];
+        let editingUserId = null;
+        let editingAccountStatus = 'active';
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        async function request(url, options = {}) {
+            const response = await fetch(url, { credentials: 'same-origin', ...options, headers: { ...(options.body ? {'Content-Type':'application/json'} : {}), ...(options.headers || {}) } });
+            const raw = await response.text(); let data = {};
+            try { data = raw ? JSON.parse(raw) : {}; } catch { throw new Error(`Unexpected server response (HTTP ${response.status}).`); }
+            if ([401,403].includes(response.status)) { location.href = '/login.html'; throw new Error('Administrator sign-in is required.'); }
+            if (!response.ok) throw new Error(data.message || `Request failed (HTTP ${response.status}).`);
+            return { data, response };
+        }
+        function showMessage(text, success = false) { messageBox.textContent = text; messageBox.className = `rounded-lg px-4 py-3 text-sm ${success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`; }
+        function clearMessage() { messageBox.className = 'hidden rounded-lg px-4 py-3 text-sm'; }
+        function statusPill(status, emailVerified) { const account = status === 'active' ? '<span class="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">Active</span>' : '<span class="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-600">Inactive</span>'; const verification = Number(emailVerified) ? '' : '<span class="mt-1 block rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-800">Email not verified</span>'; return `${account}${verification}`; }
+        async function loadUsers() {
+            const [{data}, {data: options}] = await Promise.all([request('/api/users'), request('/api/users/options/employees')]);
+            cachedUsers = data.users || [];
+            const users = cachedUsers;
+            document.getElementById('userRows').innerHTML = users.length ? users.map(user => `<tr data-user-id="${Number(user.user_id)}" data-self="${user.user_id === window.currentUserId}"><td class="px-4 py-3"><strong class="block text-slate-800">${esc(user.username)}</strong><span class="mt-1 block text-slate-500">${esc(user.email)}</span></td><td class="px-4 py-3 text-slate-600">${user.employee_name ? `${esc(user.employee_name)} <span class="text-slate-400">(${esc(user.employee_code)})</span>` : 'Not linked'}</td><td class="px-4 py-3"><select class="role-select rounded-md border border-slate-200 bg-white px-2 py-1.5" aria-label="Role for ${esc(user.username)}"><option value="staff" ${user.role === 'staff'?'selected':''}>Staff</option><option value="admin" ${user.role === 'admin'?'selected':''}>Admin</option></select></td><td class="px-4 py-3">${statusPill(user.account_status, user.email_verified)}</td><td class="px-4 py-3">${Number(user.is_locked) ? '<span class="font-semibold text-rose-700">Temporarily locked</span>' : '<span class="text-slate-500">Normal</span>'}</td><td class="whitespace-nowrap px-4 py-3"><button class="save-user rounded-md bg-[#162754] px-2.5 py-1.5 font-semibold text-white hover:bg-[#293D77]">Save</button> <button class="toggle-user rounded-md border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50" data-status="${esc(user.account_status)}">${user.account_status === 'active' ? 'Deactivate' : 'Activate'}</button> <button class="reset-password mt-1 rounded-md border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50">Reset password</button></td></tr>`).join('') : '<tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No user accounts were found.</td></tr>';
+            document.querySelectorAll('#userRows tr[data-user-id]').forEach(row => {
+                const isSelf = Number(row.dataset.userId) === window.currentUserId;
+                row.dataset.self = String(isSelf);
+                const user = cachedUsers.find(item => Number(item.user_id) === Number(row.dataset.userId));
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.className = 'edit-user mt-1 inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1.5 font-semibold text-blue-700 transition hover:bg-blue-100';
+                editButton.setAttribute('aria-label', `Edit account for ${user.username}`);
+                editButton.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Edit';
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'delete-user mt-1 inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-semibold text-rose-700 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50';
+                deleteButton.setAttribute('aria-label', `Delete account for ${row.querySelector('strong').textContent}`);
+                deleteButton.title = isSelf ? 'You cannot delete the account you are signed in with.' : 'Permanently delete this user account';
+                deleteButton.disabled = isSelf;
+                deleteButton.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>Delete';
+                row.querySelector('td:last-child').append(' ', editButton, ' ', deleteButton);
+            });
+            const select = document.querySelector('#userForm [name="employee_id"]');
+            select.innerHTML = '<option value="">No linked employee</option>' + (options.employees || []).map(e => `<option value="${Number(e.employee_id)}">${esc(e.first_name)} ${esc(e.last_name)} (${esc(e.employee_code)})</option>`).join('');
+        }
+        async function loadSecurity() {
+            const {data} = await request('/api/settings'); const form = document.getElementById('securityForm');
+            for (const [key, value] of Object.entries(data.security || {})) { const field = form.elements.namedItem(key); if (field) field.type === 'checkbox' ? field.checked = Number(value) === 1 : field.value = value; }
+            document.getElementById('emailStatus').textContent = data.notifications?.emailConfigured ? 'An SMTP server is configured. Delivery has not been tested from this page.' : 'Email delivery is not configured on the backend.';
+        }
+        async function loadAudit() {
+            const body = document.getElementById('auditRows'); body.innerHTML = '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">Loading activity…</td></tr>';
+            const {data} = await request('/api/settings/audit?limit=100'); const rows = data.entries || [];
+            body.innerHTML = rows.length ? rows.map(row => `<tr><td class="whitespace-nowrap px-4 py-3 text-slate-600">${esc(row.created_at)}</td><td class="px-4 py-3"><strong>${esc(row.username)}</strong><span class="ml-1 text-slate-400">${esc(row.role || '')}</span></td><td class="px-4 py-3"><span class="rounded bg-slate-100 px-1.5 py-1 font-mono font-semibold">${esc(row.method)}</span> <span class="break-all text-slate-700">${esc(row.endpoint)}</span></td><td class="px-4 py-3"><span class="${Number(row.status_code)<400?'text-emerald-700':'text-rose-700'}">${Number(row.status_code)} ${Number(row.status_code)<400?'Success':'Failed'}</span></td><td class="px-4 py-3 text-slate-500">${esc(row.ip_address || '—')}</td></tr>`).join('') : '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-400">No activity has been recorded yet.</td></tr>';
+        }
+        document.querySelectorAll('.tab-btn').forEach(button => button.addEventListener('click', async () => {
+            clearMessage(); document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active-tab', b === button));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== `tab-${button.dataset.tab}`));
+            try { if (button.dataset.tab === 'audit') await loadAudit(); if (button.dataset.tab === 'security' || button.dataset.tab === 'notifications') await loadSecurity(); }
+            catch (error) { showMessage(error.message); }
+        }));
+        document.getElementById('securityForm').addEventListener('submit', async event => {
+            event.preventDefault(); const form = event.currentTarget;
+            const values = Object.fromEntries(new FormData(form));
+            for (const key of ['password_require_uppercase','password_require_number']) values[key] = form.elements.namedItem(key).checked ? 1 : 0;
+            for (const key of ['session_timeout_minutes','password_min_length','max_login_attempts','lockout_minutes']) values[key] = Number(values[key]);
+            try { const {data} = await request('/api/settings/security', {method:'PUT', body:JSON.stringify(values)}); showMessage(data.message, true); }
+            catch (error) { showMessage(error.message); }
+        });
+        document.getElementById('userRows').addEventListener('click', async event => {
+            const row = event.target.closest('tr[data-user-id]'); if (!row) return;
+            const id = row.dataset.userId;
+            try {
+                if (event.target.closest('.edit-user')) {
+                    const user = cachedUsers.find(item => Number(item.user_id) === Number(id));
+                    if (!user) return;
+                    const form = document.getElementById('editUserForm');
+                    form.reset();
+                    document.getElementById('editUserMessage').classList.add('hidden');
+                    form.elements.namedItem('username').value = user.username;
+                    form.elements.namedItem('email').value = user.email;
+                    form.elements.namedItem('role').value = user.role;
+                    const employeeSelect = form.elements.namedItem('employee_id');
+                    employeeSelect.innerHTML = document.querySelector('#userForm [name="employee_id"]').innerHTML;
+                    if (user.employee_id) {
+                        employeeSelect.insertAdjacentHTML('beforeend', `<option value="${Number(user.employee_id)}">${esc(user.employee_name)} (${esc(user.employee_code)})</option>`);
+                        employeeSelect.value = String(user.employee_id);
+                    }
+                    editingUserId = Number(user.user_id);
+                    editingAccountStatus = user.account_status;
+                    editUserDialog.showModal();
+                } else if (event.target.closest('.delete-user')) {
+                    if (row.dataset.self === 'true') return;
+                    const username = row.querySelector('td strong').textContent;
+                    const email = row.querySelector('td strong + span').textContent;
+                    const confirmed = window.confirm(`Permanently delete the account for ${username} (${email})? The employee record and historical records will be kept, but this account and its active sessions will be removed. This cannot be undone.`);
+                    if (!confirmed) return;
+                    const button = row.querySelector('.delete-user'); button.disabled = true; button.textContent = 'Deleting...';
+                    try {
+                        const {data} = await request(`/api/users/${id}`, {method:'DELETE'});
+                        showMessage(data.message, true);
+                        await loadUsers().catch(error => showMessage(`Account deleted, but the list could not refresh: ${error.message}`));
+                    } catch (error) { button.disabled = false; button.textContent = 'Delete'; throw error; }
+                } else if (event.target.closest('.save-user')) {
+                    const status = row.querySelector('.toggle-user').dataset.status;
+                    const {data} = await request(`/api/users/${id}`, {method:'PUT', body:JSON.stringify({role:row.querySelector('.role-select').value, account_status:status})});
+                    showMessage(data.message, true); await loadUsers();
+                } else if (event.target.closest('.toggle-user')) {
+                    const button = row.querySelector('.toggle-user'); const next = button.dataset.status === 'active' ? 'inactive' : 'active';
+                    const {data} = await request(`/api/users/${id}`, {method:'PUT', body:JSON.stringify({role:row.querySelector('.role-select').value, account_status:next})});
+                    showMessage(data.message, true); await loadUsers();
+                } else if (event.target.closest('.reset-password')) {
+                    const password = prompt('Enter a temporary password that follows the current password rules:'); if (password === null) return;
+                    const {data} = await request(`/api/users/${id}/password`, {method:'PATCH', body:JSON.stringify({password})}); showMessage(data.message, true);
+                }
+            } catch (error) { showMessage(error.message); }
+        });
+        document.getElementById('addUserBtn').addEventListener('click', () => { document.getElementById('dialogMessage').classList.add('hidden'); document.getElementById('userForm').reset(); dialog.showModal(); });
+        document.getElementById('closeDialog').addEventListener('click', () => dialog.close()); document.getElementById('cancelDialog').addEventListener('click', () => dialog.close());
+        document.getElementById('closeEditUserDialog').addEventListener('click', () => editUserDialog.close());
+        document.getElementById('cancelEditUserDialog').addEventListener('click', () => editUserDialog.close());
+        document.getElementById('editUserForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const payload = Object.fromEntries(new FormData(form));
+            const currentUser = cachedUsers.find(user => Number(user.user_id) === editingUserId);
+            const emailChanged = currentUser && payload.email.trim().toLowerCase() !== currentUser.email.toLowerCase();
+            payload.account_status = editingAccountStatus;
+            if (!payload.employee_id) payload.employee_id = null;
+            try {
+                const {data} = await request(`/api/users/${editingUserId}`, {method:'PUT', body:JSON.stringify(payload)});
+                if (emailChanged) {
+                    try { await request('/api/auth/verification/resend', {method:'POST', body:JSON.stringify({email:payload.email})}); }
+                    catch (error) { data.verificationRequestError = error.message; }
+                }
+                editUserDialog.close();
+                const message = emailChanged
+                    ? `Account updated. The new email must be verified before the user can sign in.${data.verificationRequestError ? ` Verification request failed: ${data.verificationRequestError}` : ' A verification link request was submitted; the user can request another from Login if needed.'}`
+                    : data.message;
+                showMessage(message, !data.verificationRequestError);
+                await loadUsers().catch(error => showMessage(`${message} The account list could not refresh: ${error.message}`, false));
+            } catch (error) {
+                const el = document.getElementById('editUserMessage');
+                el.textContent = error.message;
+                el.classList.remove('hidden');
+            }
+        });
+        document.getElementById('userForm').addEventListener('submit', async event => {
+            event.preventDefault(); const form = event.currentTarget; const payload = Object.fromEntries(new FormData(form));
+            if (!payload.employee_id) payload.employee_id = null;
+            try { const {data} = await request('/api/users', {method:'POST', body:JSON.stringify(payload)}); dialog.close(); showMessage(data.message, true); await loadUsers(); }
+            catch (error) { const el = document.getElementById('dialogMessage'); el.textContent = error.message; el.classList.remove('hidden'); }
+        });
+        document.getElementById('refreshAudit').addEventListener('click', () => loadAudit().catch(error => showMessage(error.message)));
+        document.getElementById('downloadBackup').addEventListener('click', async event => {
+            const button = event.currentTarget; button.disabled = true; button.textContent = 'Preparing export…';
+            try {
+                const response = await fetch('/api/settings/backup', {credentials:'same-origin'});
+                if ([401,403].includes(response.status)) { location.href = '/login.html'; throw new Error('Administrator sign-in is required.'); }
+                if (!response.ok) { const raw = await response.text(); let data = {}; try { data = raw ? JSON.parse(raw) : {}; } catch {} throw new Error(data.message || `Export failed (HTTP ${response.status}).`); }
+                const blob = await response.blob(); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `aru-data-export-${new Date().toISOString().slice(0,10)}.json`; link.click(); URL.revokeObjectURL(url); showMessage('Data export downloaded. Store the file securely.', true);
+            }
+            catch (error) { showMessage(error.message); }
+            finally { button.disabled = false; button.textContent = 'Download data export'; }
+        });
+        document.getElementById('sectionSearch').addEventListener('input', event => {
+            const query = event.target.value.trim().toLowerCase();
+            const buttons = [...document.querySelectorAll('.tab-btn')];
+            let firstMatch = null;
+            buttons.forEach(button => {
+                const panel = document.getElementById(`tab-${button.dataset.tab}`);
+                const matches = !query || `${button.textContent} ${panel?.textContent || ''}`.toLowerCase().includes(query);
+                button.classList.toggle('hidden', !matches);
+                if (query && matches && !firstMatch) firstMatch = button;
+            });
+            if (firstMatch && !firstMatch.classList.contains('active-tab')) firstMatch.click();
+        });
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/auth/logout', {method:'POST', credentials:'same-origin'});
+                if (!response.ok) throw new Error(`Sign out failed (HTTP ${response.status}). Please try again.`);
+                location.href = '/login.html';
+            } catch (error) { showMessage(error.message || 'Unable to sign out. Please try again.'); }
+        });
+        document.getElementById('menuBtn').addEventListener('click', () => { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebarOverlay').classList.remove('hidden'); });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebarOverlay').classList.add('hidden'); });
+        (async function init() {
+            try {
+                const profile = await request('/api/test/profile');
+                window.currentUserId = Number(profile.data.user.userId); document.getElementById('profileUsername').textContent = profile.data.user.username; document.getElementById('currentAdminUsername').textContent = profile.data.user.username;
+                document.getElementById('addUserBtn').classList.remove('hidden'); await loadUsers();
+                document.querySelector('.tab-btn[data-tab="users"]').click();
+            } catch (error) { showMessage(error.message); }
+        })();
+    </script>
+</body>
+</html>

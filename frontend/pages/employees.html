@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employees | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };</script>
+    <style>
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        .employee-topbar{left:0;right:0}
+        .employee-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .employee-stat{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#fff 55%,var(--stat-wash));box-shadow:0 8px 24px rgba(22,39,84,.07)}
+        .employee-stat:after{position:absolute;z-index:-1;right:-22px;bottom:-35px;width:145px;height:88px;border-radius:58% 42% 0 0;background:var(--stat-color);opacity:.12;transform:rotate(-12deg);content:''}
+        .employee-stat:before{position:absolute;z-index:-1;right:55px;bottom:-48px;width:130px;height:76px;border-radius:50% 50% 0 0;background:var(--stat-color);opacity:.08;transform:rotate(10deg);content:''}
+        .employee-footer{left:0;right:0}
+        @media(min-width:1024px){.employee-topbar,.employee-footer{left:260px}}
+        @media(max-width:640px){.employee-stat{min-height:118px}}
+    </style>
+    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5">
+            <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 shrink-0 rounded-full border border-white/20 object-cover">
+            <span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span>
+        </a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+            <a href="/pages/employees.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Workforce</p>
+            <a href="/pages/leave.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a>
+            <a href="/pages/payroll.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Administration</p>
+            <a href="/pages/reports.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+
+                </div>
+                <button id="logoutBtn" type="button" aria-label="Log out" title="Log out" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
+        <header class="employee-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+            <button id="menuBtn" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden" aria-label="Open menu">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search employee records</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">⌕</span><input id="employeeSearch" type="search" placeholder="Search employees, ID, department..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+        </header>
+
+        <section class="space-y-5 px-5 pb-24 sm:px-8" aria-labelledby="employeesHeading">
+            <section class="employee-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:min-h-[154px] sm:px-9" aria-labelledby="employeesHeading">
+                <div><h1 id="employeesHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Employees</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Manage and view all university staff records</p></div>
+                <a href="/pages/add-employee.html" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700"><span class="text-lg" aria-hidden="true">＋</span> Add Employee</a>
+            </section>
+            <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+
+            <div class="overflow-x-auto pb-1" aria-label="Employee summary"><div class="grid min-w-[900px] grid-cols-4 gap-3">
+                <article class="employee-stat flex min-h-[112px] items-center gap-4 rounded-2xl border border-slate-200 px-4 py-4 sm:px-5" style="--stat-color:#0863E8;--stat-wash:#EAF3FF"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/25"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Zm13-9a3 3 0 1 0-1.2-5.8M18 14a4 4 0 0 1 3 3.9V20h-3"/></svg></span><div class="relative min-w-0"><p class="text-sm font-semibold text-slate-600">Total employees</p><p id="statTotal" class="text-3xl font-extrabold tracking-tight text-slate-900">—</p><p class="text-[11px] text-slate-500">All employee records</p></div></article>
+                <article class="employee-stat flex min-h-[112px] items-center gap-4 rounded-2xl border border-slate-200 px-4 py-4 sm:px-5" style="--stat-color:#0BA77D;--stat-wash:#E6FAF3"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/25"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><div class="relative min-w-0"><p class="text-sm font-semibold text-slate-600">Active employees</p><p id="statActive" class="text-3xl font-extrabold tracking-tight text-slate-900">—</p><p id="statActiveNote" class="text-[11px] text-emerald-700">Active staff records</p></div></article>
+                <article class="employee-stat flex min-h-[112px] items-center gap-4 rounded-2xl border border-slate-200 px-4 py-4 sm:px-5" style="--stat-color:#F2A52B;--stat-wash:#FFF5E4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white shadow-lg shadow-amber-500/25"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="relative min-w-0"><p class="text-sm font-semibold text-slate-600">On leave</p><p id="statLeave" class="text-3xl font-extrabold tracking-tight text-slate-900">—</p><p class="text-[11px] text-amber-700">Current employee status</p></div></article>
+                <article class="employee-stat flex min-h-[112px] items-center gap-4 rounded-2xl border border-slate-200 px-4 py-4 sm:px-5" style="--stat-color:#E44860;--stat-wash:#FFF0F2"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg shadow-rose-600/25"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9m10-18c0 5-5 5.5-5 9s5 4 5 9"/></svg></span><div class="relative min-w-0"><p class="text-sm font-semibold text-slate-600">Expiring contracts</p><p id="statContracts" class="text-3xl font-extrabold tracking-tight text-slate-900">—</p><p class="text-[11px] text-rose-700">Ending within 60 days</p></div></article>
+            </div></div>
+
+            <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div class="grid gap-3 border-b border-slate-100 p-4 lg:grid-cols-[minmax(210px,1.6fr)_repeat(3,minmax(140px,1fr))_auto_auto]">
+                    <label class="relative"><span class="sr-only">Search employees</span><span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="tableSearch" type="search" placeholder="Search employees..." class="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"></label>
+                    <select id="departmentFilter" aria-label="Filter by department" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-blue-400"><option value="">All departments</option></select>
+                    <select id="positionFilter" aria-label="Filter by position" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-blue-400"><option value="">All positions</option></select>
+                    <select id="statusFilter" aria-label="Filter by status" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-blue-400"><option value="">All statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option><option>Contract ending</option></select>
+                    <button id="applyFilters" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0757E8] px-4 text-sm font-semibold text-white transition hover:bg-blue-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z"/></svg>Filter</button>
+                    <button id="exportEmployees" type="button" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v4h16v-4"/></svg>Export</button>
+                </div>
+                <div class="overflow-x-auto"><table class="w-full min-w-[950px] text-left text-sm"><thead class="bg-[#EEF3FC] text-[11px] font-bold uppercase tracking-wide text-slate-500"><tr><th class="w-14 px-5 py-4">#</th><th class="px-4 py-4">Employee</th><th class="px-4 py-4">ID</th><th class="px-4 py-4">Department</th><th class="px-4 py-4">Position</th><th class="px-4 py-4">Status</th><th class="px-5 py-4 text-right">Actions</th></tr></thead><tbody id="employeeRows" class="divide-y divide-slate-100"><tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">Loading employee records...</td></tr></tbody></table></div>
+                <div id="emptyState" class="hidden px-6 py-12 text-center text-sm text-slate-500"></div>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-4"><p id="resultCount" class="text-xs text-slate-500"></p><nav id="pagination" class="flex items-center gap-1" aria-label="Employee table pages"></nav></div>
+            </section>
+        </section>
+        <footer class="employee-footer fixed bottom-0 z-30 flex min-h-[54px] items-center justify-between gap-3 border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 shadow-[0_-6px_20px_rgba(15,23,42,.04)] backdrop-blur-xl sm:px-8">
+            <span>© 2026 Arsi University. Employee Records.</span>
+            <span class="hidden font-medium text-slate-600 sm:inline">Workforce management</span>
+        </footer>
+    </main>
+
+    <script>
+        const tableBody = document.getElementById('employeeRows');
+        const emptyState = document.getElementById('emptyState');
+        const search = document.getElementById('employeeSearch');
+        const tableSearch = document.getElementById('tableSearch');
+        const message = document.getElementById('pageMessage');
+        let employees = [];
+        let currentPage = 1;
+        const pageSize = 5;
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+        function category(employee) {
+            const unitType = String(employee.unit_type || '').toLowerCase();
+            if (unitType.includes('administrative')) return 'administrative';
+            if (unitType.includes('academic') || unitType.includes('college') || unitType.includes('school')) return 'academic';
+            return 'other';
+        }
+        function getFilteredEmployees() {
+            const query = (tableSearch.value || search.value).trim().toLowerCase();
+            const department = document.getElementById('departmentFilter').value;
+            const position = document.getElementById('positionFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            return employees.filter(employee => {
+                const textMatch = [employee.employee_code, employee.first_name, employee.last_name, employee.department_name, employee.position_title].some(value => String(value ?? '').toLowerCase().includes(query));
+                const ending = employee.contract_days_remaining !== null && employee.contract_days_remaining !== undefined;
+                const statusMatch = !status || (status === 'Contract ending' ? ending : String(employee.employment_status || '').toLowerCase() === status.toLowerCase());
+                return textMatch && (!department || String(employee.department_name || '') === department) && (!position || String(employee.position_title || '') === position) && statusMatch;
+            });
+        }
+
+        function populateSelect(id, values, label) {
+            const select = document.getElementById(id);
+            const previous = select.value;
+            const unique = [...new Set(values.map(value => String(value || '').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+            select.innerHTML = `<option value="">All ${label}</option>` + unique.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+            if (unique.includes(previous)) select.value = previous;
+        }
+        function updateSummary() {
+            const total = employees.length;
+            const active = employees.filter(e => String(e.employment_status || '').toLowerCase() === 'active').length;
+            const leave = employees.filter(e => String(e.employment_status || '').toLowerCase() === 'on leave').length;
+            const ending = employees.filter(e => e.contract_days_remaining !== null && e.contract_days_remaining !== undefined).length;
+            document.getElementById('statTotal').textContent = total.toLocaleString();
+            document.getElementById('statActive').textContent = active.toLocaleString();
+            document.getElementById('statLeave').textContent = leave.toLocaleString();
+            document.getElementById('statContracts').textContent = ending.toLocaleString();
+            document.getElementById('statActiveNote').textContent = `${total ? (active / total * 100).toFixed(1) : '0.0'}% of staff`;
+        }
+        function renderPagination(total) {
+            const pages = Math.ceil(total / pageSize);
+            const nav = document.getElementById('pagination');
+            if (pages <= 1) { nav.innerHTML = ''; return; }
+            const button = (label, page, disabled = false, selected = false, aria = label) => `<button type="button" data-page="${page}" aria-label="${escapeHtml(aria)}" ${disabled ? 'disabled' : ''} class="h-9 min-w-9 rounded-lg border px-3 text-sm font-semibold ${selected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'} disabled:cursor-not-allowed disabled:opacity-40">${label}</button>`;
+            const parts = [button('‹', Math.max(1, currentPage - 1), currentPage === 1, false, 'Previous page')];
+            for (let page = 1; page <= pages; page++) {
+                if (pages <= 5 || page === 1 || page === pages || Math.abs(page - currentPage) <= 1) parts.push(button(page, page, false, page === currentPage, `Page ${page}`));
+                else if ((page === 2 && currentPage > 3) || (page === pages - 1 && currentPage < pages - 2)) parts.push('<span class="px-1 text-slate-400">…</span>');
+            }
+            parts.push(button('›', Math.min(pages, currentPage + 1), currentPage === pages, false, 'Next page'));
+            nav.innerHTML = parts.join('');
+        }
+        function renderEmployees() {
+            const filtered = getFilteredEmployees();
+            updateSummary();
+            const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+            currentPage = Math.min(currentPage, pages);
+            const start = filtered.length ? (currentPage - 1) * pageSize : 0;
+            const visible = filtered.slice(start, start + pageSize);
+            document.getElementById('resultCount').textContent = filtered.length ? `Showing ${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length.toLocaleString()} employees` : `Showing 0 of ${employees.length.toLocaleString()} employees`;
+            renderPagination(filtered.length);
+            if (!filtered.length) {
+                tableBody.innerHTML = '';
+                emptyState.textContent = employees.length ? 'No employees match this search or filter.' : 'No employee records yet. Use Add employee to create the first record.';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            tableBody.innerHTML = visible.map((employee, index) => {
+                const fullName = `${employee.first_name || ''} ${employee.last_name || ''}`.trim();
+                const avatar = employee.has_photo
+                    ? `<img src="/api/employees/${Number(employee.employee_id)}/photo" alt="" class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-white">`
+                    : `<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700 ring-2 ring-white">${escapeHtml(fullName.charAt(0) || '?')}</span>`;
+                const isContractEnding = employee.contract_days_remaining !== null && employee.contract_days_remaining !== undefined;
+                const label = isContractEnding ? 'Contract ending' : (employee.employment_status || 'Unknown');
+                const badge = isContractEnding ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-100' : String(employee.employment_status).toLowerCase() === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100' : String(employee.employment_status).toLowerCase() === 'on leave' ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-100' : 'bg-slate-100 text-slate-600';
+                return `<tr class="transition hover:bg-blue-50/50"><td class="px-5 py-4 text-slate-400">${start + index + 1}</td><td class="px-4 py-4"><div class="flex items-center gap-3">${avatar}<a href="/pages/employee-profile.html?id=${Number(employee.employee_id)}" class="font-semibold text-slate-900 hover:text-blue-700 hover:underline">${escapeHtml(fullName)}</a></div></td><td class="px-4 py-4 font-medium text-slate-500">${escapeHtml(employee.employee_code)}</td><td class="px-4 py-4 text-slate-700">${escapeHtml(employee.department_name)}</td><td class="px-4 py-4 text-slate-700">${escapeHtml(employee.position_title)}</td><td class="px-4 py-4"><span class="inline-flex rounded-full px-3 py-1.5 text-[11px] font-semibold ${badge}">${escapeHtml(label)}</span></td><td class="px-5 py-4 text-right"><div class="inline-flex items-center gap-1.5"><a href="/pages/employee-profile.html?id=${Number(employee.employee_id)}" class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/40 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>View</a><a href="/pages/edit-employee.html?id=${Number(employee.employee_id)}" class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/40 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Edit</a><button type="button" data-delete-employee="${Number(employee.employee_id)}" class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/40 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100" aria-label="Delete ${escapeHtml(fullName)}"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>Delete</button></div></td></tr>`;
+            }).join('');
+        }
+
+        tableBody.addEventListener('click', async event => {
+            const button = event.target.closest('[data-delete-employee]');
+            if (!button) return;
+            const employeeId = Number(button.dataset.deleteEmployee);
+            const employee = employees.find(item => Number(item.employee_id) === employeeId);
+            if (!employee) return;
+            const fullName = `${employee.first_name || ''} ${employee.last_name || ''}`.trim();
+            const confirmed = window.confirm(`Permanently delete ${fullName} (${employee.employee_code}) and their attached records? This cannot be undone.`);
+            if (!confirmed) return;
+
+            button.disabled = true;
+            button.textContent = 'Deleting...';
+            try {
+                const response = await fetch(`/api/employees/${employeeId}`, {
+                    method: 'DELETE',
+                    credentials: 'same-origin'
+                });
+                const responseText = await response.text();
+                const result = responseText ? JSON.parse(responseText) : {};
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to delete employee (HTTP ${response.status}).`);
+                employees = employees.filter(item => Number(item.employee_id) !== employeeId);
+                message.textContent = `${fullName} was deleted.`;
+                message.className = 'rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800';
+                renderEmployees();
+            } catch (error) {
+                message.textContent = error.message || 'Unable to delete this employee. Please try again.';
+                message.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+                button.disabled = false;
+                button.textContent = 'Delete';
+            }
+        });
+
+        const resetPageAndRender = () => { currentPage = 1; renderEmployees(); };
+        search.addEventListener('input', () => { tableSearch.value = search.value; resetPageAndRender(); });
+        tableSearch.addEventListener('input', () => { search.value = tableSearch.value; resetPageAndRender(); });
+        ['departmentFilter','positionFilter','statusFilter'].forEach(id => document.getElementById(id).addEventListener('change', resetPageAndRender));
+        document.getElementById('applyFilters').addEventListener('click', resetPageAndRender);
+        document.getElementById('pagination').addEventListener('click', event => {
+            const button = event.target.closest('[data-page]');
+            if (!button || button.disabled) return;
+            currentPage = Number(button.dataset.page);
+            renderEmployees();
+        });
+        document.getElementById('exportEmployees').addEventListener('click', () => {
+            const rows = getFilteredEmployees();
+            const columns = [['Employee ID','employee_code'],['First name','first_name'],['Last name','last_name'],['Department','department_name'],['Position','position_title'],['Status','employment_status'],['Employment type','employment_type']];
+            const csvCell = value => {
+                let text = String(value ?? '');
+                if (/^[=+@-]/.test(text)) text = `'${text}`;
+                return `"${text.replace(/"/g, '""')}"`;
+            };
+            const csv = [columns.map(([label]) => csvCell(label)).join(','), ...rows.map(employee => columns.map(([,key]) => csvCell(employee[key])).join(','))].join('\r\n');
+            const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'arsi-university-employees.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const closeSidebar = () => { sidebar.classList.add('-translate-x-full'); overlay.classList.add('hidden'); };
+        document.getElementById('menuBtn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); });
+        overlay.addEventListener('click', closeSidebar);
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                if (response.ok) location.href = '/login.html';
+                else throw new Error('Could not log out. Please try again.');
+            } catch (error) { message.textContent = error.message; message.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700'; }
+        });
+
+        const initialSearch = new URLSearchParams(window.location.search).get('search') || '';
+        search.value = initialSearch;
+        tableSearch.value = initialSearch;
+
+        async function loadEmployees() {
+            try {
+                const response = await fetch('/api/employees', { credentials: 'same-origin' });
+                const body = await response.text();
+                const result = body ? JSON.parse(body) : {};
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to load employees (HTTP ${response.status}).`);
+                employees = result.employees || [];
+                populateSelect('departmentFilter', employees.map(e => e.department_name), 'departments');
+                populateSelect('positionFilter', employees.map(e => e.position_title), 'positions');
+                renderEmployees();
+            } catch (error) {
+                tableBody.innerHTML = '';
+                message.textContent = error.message;
+                message.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+            }
+        }
+        loadEmployees();
+    </script>
+</body>
+</html>

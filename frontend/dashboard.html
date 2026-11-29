@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HR Dashboard | Arsi University</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+
+</head>
+
+<style>
+    .dashboard-backdrop { position: fixed; inset: 0; z-index: 0; background: linear-gradient(115deg, rgba(255,255,255,.48), rgba(248,250,255,.44)), url('/assets/arsi-campus-background.jpg') center / cover no-repeat; }
+    .dashboard-glass { background: rgba(255,255,255,.88); border-color: rgba(255,255,255,.82); box-shadow: 0 10px 32px rgba(17,42,91,.10); backdrop-filter: blur(10px); }
+    .dashboard-tagline { position: relative; width: fit-content; padding-bottom: 12px; }
+    .dashboard-tagline::after { content: ''; position: absolute; left: 4px; bottom: 2px; width: 88px; height: 10px; border-top: 4px solid #1764e8; border-radius: 50%; transform: rotate(-5deg); }
+    .sidebar-panel { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(155deg, #062761 0%, #001b4b 42%, #00143c 100%); }
+    .sidebar-panel::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 8% 0%, rgba(35,112,230,.2), transparent 38%); }
+    .sidebar-panel::after { content: ''; position: absolute; z-index: -1; left: -55px; right: -60px; bottom: -84px; height: 190px; border: 1px solid rgba(46,132,255,.31); border-radius: 50%; box-shadow: 0 -13px 0 -12px rgba(46,132,255,.26), 0 -27px 0 -26px rgba(46,132,255,.2); pointer-events: none; }
+    .sidebar-brand { position: relative; overflow: hidden; background: transparent; }
+    .dashboard-main { padding-top: 230px; }
+    #dashboardHeader { position: fixed; top: 0; left: 260px; right: 0; z-index: 30; display: flex; height: 230px; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; background: transparent; }
+    .dashboard-toolbar { height: 82px; flex: 0 0 82px; padding: 16px 20px; box-sizing: border-box; border-bottom: 1px solid #dbe4f0; background: rgba(255,255,255,.97); box-shadow: 0 3px 14px rgba(15,39,90,.08); backdrop-filter: blur(12px); }
+    #dashboardFooter { position: fixed; left: 260px; right: 0; bottom: 0; z-index: 25; min-height: 50px; padding: 12px 30px; border-top: 1px solid #dbe4f0; background: #f8fafc; box-shadow: 0 -4px 18px rgba(15,39,90,.08); }
+    .dashboard-content { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; padding-bottom: 84px; }
+    .dashboard-greeting { width: 100%; margin: 0; padding: 12px 16px 8px; background: rgba(255,255,255,.84); backdrop-filter: blur(12px); }
+    .dashboard-greeting-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; row-gap: 4px; }
+    .dashboard-kpi-scroll { overflow-x: auto; }
+    #dashboardKpiGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 760px; gap: 16px; }
+    .dashboard-kpi-card { position: relative; isolation: isolate; overflow: hidden; }
+    .dashboard-kpi-card::after { content: ''; position: absolute; z-index: -1; right: -4%; bottom: -22%; width: 48%; height: 58%; opacity: .58; clip-path: polygon(0 58%, 20% 42%, 38% 55%, 62% 16%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, var(--kpi-wave), rgba(255,255,255,.2)); }
+    .dashboard-kpi-icon { position: absolute; left: 16px; top: 50%; display: flex; height: 58px; width: 58px; transform: translateY(-50%); align-items: center; justify-content: center; border-radius: 9999px; color: white; box-shadow: 0 5px 12px rgba(15,23,42,.18); }
+    .dashboard-kpi-text { position: relative; z-index: 1; padding-left: 70px; }
+    .department-chart-plot { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 12px; background: repeating-linear-gradient(to top, transparent 0, transparent 42px, rgba(148,163,184,.18) 43px, transparent 44px); }
+    .dashboard-panel-icon { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; border-radius: 12px; background: #eff6ff; color: #1d4ed8; }
+    .dashboard-main-row-scroll { width: 100%; overflow-x: auto; }
+    #dashboardMainRow { display: grid; grid-template-columns: minmax(450px, 2fr) minmax(420px, 1.4fr) minmax(260px, 1.1fr); min-width: 1170px; gap: 20px; }
+    .dashboard-bottom-row-scroll { width: 100%; overflow-x: auto; }
+    #dashboardBottomRow { display: grid; grid-template-columns: minmax(600px, 1fr) minmax(600px, 1fr); min-width: 1220px; gap: 20px; }
+    @media (max-width: 640px) { .dashboard-backdrop { background-position: 54% center; } }
+    @media (max-width: 1023px) { #dashboardHeader, #dashboardFooter { left: 0; } #dashboardFooter { padding-right: 16px; padding-left: 16px; } .dashboard-toolbar #menuBtn { order: 99; margin-left: auto; } }
+    @media (max-width: 640px) { #dashboardHeader { height: 270px; } .dashboard-main { padding-top: 270px; } }
+    @media (min-width: 1280px) { #dashboardHeader { height: 174px; } .dashboard-main { padding-top: 174px; } .dashboard-greeting-line { flex-wrap: nowrap; } }
+</style>
+
+<body class="min-h-screen overflow-x-hidden bg-slate-100 font-sans text-[#111827]">
+    <div class="dashboard-backdrop" aria-hidden="true"></div>
+
+    <!-- MOBILE OVERLAY -->
+    <div id="sidebarOverlay"
+        class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden">
+    </div>
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside id="sidebar"
+        class="sidebar-panel fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col text-white transition-transform duration-300 lg:translate-x-0">
+
+        <!-- Logo -->
+        <div class="sidebar-brand flex flex-col items-center border-b border-white/10 px-4 py-7 text-center">
+
+            <img src="/assets/arsi-university-seal.png" alt="Arsi University seal"
+                class="h-24 w-24 shrink-0 rounded-full border border-cyan-300/70 bg-white p-1 object-contain shadow-lg shadow-blue-950/30">
+
+            <div class="mt-3">
+                <h2 class="text-xl font-bold leading-tight text-white">
+                    Arsi University
+                </h2>
+
+                <p class="mt-1 text-sm text-[#C5C9D8]">
+                    Employee Record System
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-3 py-7">
+
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">
+                Main Menu
+            </p>
+
+            <a href="dashboard.html" aria-current="page"
+                class="mb-2 flex items-center gap-3 rounded-xl border-l-4 border-white bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-blue-950/20">
+
+                <svg class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+                Dashboard
+
+            </a>
+
+            <a href="pages/employees.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>
+                Employees
+
+            </a>
+
+            <a href="pages/departments.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>
+                Departments
+
+            </a>
+
+
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">
+                Workforce
+            </p>
+
+            <a href="/pages/leave.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>
+                Leave
+
+            </a>
+
+            <a href="/pages/attendance.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>
+                Attendance
+
+            </a>
+
+            <a href="/pages/payroll.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>
+                Payroll
+
+            </a>
+
+            <a href="/pages/documents.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>
+                Documents
+
+            </a>
+
+
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">
+                Administration
+            </p>
+
+            <a href="pages/reports.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>
+                Reports
+
+            </a>
+
+            <a href="pages/settings.html"
+                class="mb-2 flex items-center gap-3 rounded-r-lg border-l-4 border-transparent px-4 py-3 text-sm text-slate-400 transition hover:border-[#F2B040] hover:bg-[#1E2A5A] hover:text-white">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+                Settings
+
+            </a>
+
+        </nav>
+
+
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+                    <span id="adminUsername" class="sr-only">Loading...</span>
+                </div>
+                <button id="logoutBtn" type="button" title="Logout" aria-label="Logout" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="dashboard-main relative z-10 min-h-screen lg:ml-[260px]">
+
+
+        <!-- TOP BAR -->
+        <header id="dashboardHeader">
+          <div class="dashboard-toolbar flex w-full items-center justify-between gap-4 border-b border-white/60">
+
+            <button id="menuBtn"
+                type="button"
+                aria-label="Open menu"
+                class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="22" height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round">
+
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+
+                </svg>
+
+            </button>
+
+
+            <!-- Search -->
+            <div class="relative max-w-2xl flex-1">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    width="19" height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
+
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+
+                </svg>
+
+                <input
+                    type="search"
+                    id="dashboardSearch"
+                    aria-label="Search employees by name, staff ID, or department"
+                    placeholder="Search employees, ID, department..."
+                    class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"
+                >
+
+            </div>
+
+
+            <div class="hidden items-center gap-2 border-l border-blue-200 pl-4 sm:flex">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-600 bg-white text-blue-800" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0z"></path></svg>
+                </span>
+                <span class="leading-tight"><strong id="adminTopUsername" class="block text-sm text-[#10275A]">Admin</strong><span class="text-xs text-slate-600">Administrator</span></span>
+            </div>
+          </div>
+          <div class="dashboard-greeting px-4 sm:px-8 xl:px-9">
+            <div class="dashboard-greeting-line">
+              <h1 id="greeting" aria-live="polite" class="text-3xl font-extrabold tracking-tight text-[#10275A] sm:text-[42px] xl:text-4xl">Good morning, <span id="greetingName" class="text-blue-600">Admin</span>!</h1>
+            </div>
+              <p class="mt-1 text-sm text-slate-600"><span id="currentDate">Loading date...</span><span class="mx-2">•</span><span id="headerStaffCount">Loading staff records...</span></p>
+          </div>
+        </header>
+
+
+
+        <!-- =====================================
+             DASHBOARD BODY
+        ====================================== -->
+
+        <section class="dashboard-content px-4 pb-20 sm:px-6 xl:px-9">
+
+
+            <!-- API ERROR MESSAGE -->
+            <div id="dashboardMessage"
+                class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                role="alert">
+            </div>
+
+
+
+            <!-- =====================================
+                 KPI CARDS - HORIZONTAL ROW
+            ====================================== -->
+
+            <div class="dashboard-kpi-scroll w-full">
+
+                <div id="dashboardKpiGrid">
+
+
+                    <!-- Total Staff -->
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#1764E8] px-3 py-3.5" style="--kpi-wave:#1473F7">
+                        <span class="dashboard-kpi-icon bg-gradient-to-br from-sky-500 to-blue-700"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a4 4 0 1 0-3.9-5H12a4 4 0 1 0 4 5ZM8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8.5 2c-1.5 0-2.8.5-3.8 1.3 1.3 1.1 2.1 2.7 2.1 4.7h6.2v-1.2c0-2.7-2-4.8-4.5-4.8ZM8 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Z"/></svg></span>
+                        <div class="dashboard-kpi-text">
+
+                        <p class="text-xs font-medium text-slate-500">
+                                    Total employees
+                        </p>
+
+                        <h2 id="totalStaff"
+                            class="mt-1 text-[30px] font-bold leading-tight tracking-tight text-slate-900">
+                            0
+                        </h2>
+
+                        <p class="mt-1 text-[10px] font-medium text-slate-500">
+                            All employee records
+                        </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Active -->
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#10A879] px-3 py-3.5" style="--kpi-wave:#10A879">
+                        <span class="dashboard-kpi-icon bg-gradient-to-br from-emerald-400 to-emerald-700"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+                        <div class="dashboard-kpi-text">
+
+                        <p class="text-xs font-medium text-slate-500">
+                            Active
+                        </p>
+
+                        <h2 id="activeStaff"
+                            class="mt-1 text-[30px] font-bold leading-tight tracking-tight text-slate-900">
+                            0
+                        </h2>
+
+                        <p id="activePercentage"
+                            class="mt-1 text-[10px] font-medium text-emerald-600">
+                            0% of staff
+                        </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- On Leave -->
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#F2A52B] px-3 py-3.5" style="--kpi-wave:#F2A52B">
+                        <span class="dashboard-kpi-icon bg-gradient-to-br from-amber-400 to-orange-600"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                        <div class="dashboard-kpi-text">
+
+                        <p class="text-xs font-medium text-slate-500">
+                            On leave
+                        </p>
+
+                        <h2 id="onLeaveStaff"
+                            class="mt-1 text-[30px] font-bold leading-tight tracking-tight text-slate-900">
+                            —
+                        </h2>
+
+                        <p class="mt-1 text-[10px] font-medium text-[#B78527]">
+                            Current employee status
+                        </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Expiring Contracts -->
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#E64C59] px-3 py-3.5" style="--kpi-wave:#E64C59">
+                        <span class="dashboard-kpi-icon bg-gradient-to-br from-rose-400 to-red-700"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3v4l5 5-5 5v4m10-18v4l-5 5 5 5v4"/></svg></span>
+                        <div class="dashboard-kpi-text">
+
+                        <p class="text-xs font-medium text-slate-500">
+                            Expiring contracts
+                        </p>
+
+                        <h2 id="expiringContracts"
+                            class="mt-1 text-[30px] font-bold leading-tight tracking-tight text-slate-900">
+                            —
+                        </h2>
+
+                        <p class="mt-1 text-[10px] font-medium text-red-600">
+                            Contracts ending within 60 days
+                        </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+<!-- CHARTS SECTION -->
+<div class="dashboard-main-row-scroll">
+<div id="dashboardMainRow">
+
+
+                <!-- LEFT: STAFF BY COLLEGE -->
+                <div class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6">
+
+                    <div class="mb-5 flex items-center justify-between gap-3 border-b border-blue-100 pb-4">
+                        <div class="flex min-w-0 items-center gap-3">
+                            <span class="dashboard-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 19h3V9H4v10Zm6 0h4V4h-4v15Zm7 0h3v-7h-3v7Z"/></svg></span>
+                            <div class="min-w-0"><h2 class="text-base font-bold text-[#10275A]">Staff by department</h2><p class="mt-1 text-xs text-slate-500">Employees across departments</p></div>
+                        </div>
+                        <span class="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">Top 6</span>
+                    </div>
+
+
+                    <!-- College Chart -->
+                    <div id="collegeChart" class="department-chart" aria-live="polite"><p class="py-8 text-center text-sm text-slate-500">Loading department data...</p></div>
+
+                </div>
+
+
+                <!-- RIGHT: EMPLOYMENT TYPE -->
+                <div class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6">
+
+                    <div class="mb-5 flex items-center gap-3 border-b border-blue-100 pb-4">
+                        <span class="dashboard-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2v10l8.7 5A10 10 0 1 1 12 2Zm2 0v8h8a10 10 0 0 0-8-8Z"/></svg></span>
+                        <div><h2 class="text-base font-bold text-[#10275A]">Employment type</h2><p class="mt-1 text-xs text-slate-500">Workforce distribution</p></div>
+                    </div>
+
+
+                    <!-- Donut Chart and Legend -->
+                    <div class="flex flex-col items-center justify-center gap-5 xl:flex-row xl:gap-4">
+
+
+                        <!-- Donut -->
+                        <div id="employmentDonut" role="img" aria-label="Employees by employment type" class="relative flex h-44 w-44 shrink-0 items-center justify-center rounded-full shadow-inner"
+                            style="background: #e2e8f0;">
+
+                            <div class="absolute flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white shadow-sm">
+
+                                <span id="employmentTotal"
+                                    class="text-2xl font-extrabold tracking-tight text-[#10275A]">
+                                    0
+                                </span>
+
+                                <span class="mt-1 text-[11px] text-slate-500">
+                                    Total staff
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Legend -->
+                        <div id="employmentLegend" class="w-full space-y-4 xl:w-auto xl:flex-1">
+                            <p class="text-sm text-slate-500">Loading employment types...</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-5 border-t border-slate-100 pt-3">
+                        <p class="text-[11px] leading-5 text-slate-500">Percentages are based on records with an employment type set.</p>
+                    </div>
+
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6">
+                    <div class="mb-5 flex items-center gap-3 border-b border-blue-100 pb-4">
+                        <span class="dashboard-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7V2Z"/></svg></span>
+                        <div><h2 class="text-base font-bold text-[#10275A]">Quick actions</h2><p class="mt-1 text-xs text-slate-500">Common workforce tasks</p></div>
+                    </div>
+                    <div class="grid gap-2.5">
+                        <a href="pages/add-employee.html" class="flex min-h-11 items-center gap-3 rounded-xl bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-lg leading-none">+</span>Add employee</a>
+                        <a href="pages/employees.html" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus:ring-4 focus:ring-blue-100"><svg class="h-5 w-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3ZM16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>View all employees</a>
+                        <a href="pages/reports.html" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus:ring-4 focus:ring-blue-100"><svg class="h-5 w-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Generate report</a>
+                        <a href="pages/leave.html" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus:ring-4 focus:ring-blue-100"><svg class="h-5 w-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Manage leave</a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+            <!-- RECENT ACTIVITY AND LIVE STAFF OVERVIEW -->
+            <div class="dashboard-bottom-row-scroll">
+            <div id="dashboardBottomRow">
+                <section class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6" aria-labelledby="recentActivityHeading">
+                    <div class="mb-4 flex items-center justify-between gap-3 border-b border-blue-100 pb-3">
+                        <h2 id="recentActivityHeading" class="text-base font-bold text-[#10275A]">Recent activity</h2>
+                        <a href="pages/settings.html" class="text-xs font-semibold text-blue-700 hover:underline">View audit log →</a>
+                    </div>
+                    <div id="dashboardActivity" class="space-y-3" aria-live="polite"><p class="py-5 text-sm text-slate-500">Loading recent activity…</p></div>
+                </section>
+
+                <section class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6" aria-labelledby="employeeOverviewHeading">
+                    <div class="mb-4 border-b border-blue-100 pb-3">
+                        <h2 id="employeeOverviewHeading" class="text-base font-bold text-[#10275A]">Employee overview</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-7 sm:justify-between sm:px-3">
+                        <div id="activeOverviewRing" class="flex h-28 w-28 shrink-0 items-center justify-center rounded-full" style="background:conic-gradient(#10A879 0%, #dbeafe 0%)">
+                            <div class="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-white/95"><strong id="activeOverviewPercent" class="text-xl text-[#10275A]">0%</strong><span class="text-[10px] text-slate-500">Active</span></div>
+                        </div>
+                        <div class="min-w-[135px] flex-1">
+                            <p class="text-sm font-semibold text-slate-700">Active employees</p>
+                            <p class="mt-1 text-2xl font-extrabold text-[#10275A]"><span id="overviewActiveCount">0</span><span class="text-base font-medium text-slate-500"> / <span id="overviewTotalCount">0</span></span></p>
+                            <div class="mt-3 h-2 overflow-hidden rounded-full bg-blue-100"><div id="overviewActiveBar" class="h-full rounded-full bg-emerald-500" style="width:0%"></div></div>
+                        </div>
+                        <div class="grid min-w-[145px] gap-3 text-sm sm:border-l sm:border-blue-100 sm:pl-6">
+                            <p class="text-slate-600">On leave <strong id="overviewLeaveCount" class="float-right text-[#10275A]">0</strong></p>
+                            <p class="text-slate-600">Permanent <strong id="overviewPermanentCount" class="float-right text-[#10275A]">0</strong></p>
+                            <p class="text-slate-600">Contract <strong id="overviewContractCount" class="float-right text-[#10275A]">0</strong></p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            </div>
+
+
+
+            <!-- =====================================
+                 CONTRACTS EXPIRING SOON
+            ====================================== -->
+
+            <div id="recentEmployeesCard" class="dashboard-glass hidden overflow-hidden rounded-2xl border">
+
+
+                <!-- Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
+
+                    <div>
+
+                        <h2 class="text-base font-bold text-slate-900">
+                            Recently added employees
+                        </h2>
+
+                        <p class="mt-1 text-xs text-slate-500">
+                            Latest employee records in the system
+                        </p>
+
+                    </div>
+
+                    <span class="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-semibold text-amber-700">
+                        RECENT RECORDS
+                    </span>
+
+                </div>
+
+
+                <!-- Contract One -->
+                <div class="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div class="flex min-w-0 items-center gap-3">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+                            A
+                        </div>
+
+                        <div class="min-w-0">
+
+                            <h3 class="text-sm font-semibold text-slate-900">
+                                Almaz Tadesse
+                            </h3>
+
+                            <p class="mt-1 text-xs text-slate-500">
+                                Lecturer · Engineering
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sm:min-w-[130px]">
+
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                            Expiry date
+                        </p>
+
+                        <p class="mt-1 text-sm font-semibold text-slate-700">
+                            12 Dec 2026
+                        </p>
+
+                    </div>
+
+
+                    <span id="contractCountdown1"
+                        data-expiry="2026-12-12"
+                        class="inline-flex w-fit rounded-full bg-rose-50 px-4 py-2 text-xs font-semibold text-red-700">
+                        Calculating...
+                    </span>
+
+                </div>
+
+
+                <!-- Contract Two -->
+                <div class="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div class="flex min-w-0 items-center gap-3">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+                            D
+                        </div>
+
+                        <div class="min-w-0">
+
+                            <h3 class="text-sm font-semibold text-slate-900">
+                                Dawit Bekele
+                            </h3>
+
+                            <p class="mt-1 text-xs text-slate-500">
+                                Administrative Officer · Administration
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sm:min-w-[130px]">
+
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                            Expiry date
+                        </p>
+
+                        <p class="mt-1 text-sm font-semibold text-slate-700">
+                            28 Dec 2026
+                        </p>
+
+                    </div>
+
+
+                    <span id="contractCountdown2"
+                        data-expiry="2026-12-28"
+                        class="inline-flex w-fit rounded-full bg-yellow-50 px-4 py-2 text-xs font-semibold text-yellow-700">
+                        Calculating...
+                    </span>
+
+                </div>
+
+
+                <!-- Contract Three -->
+                <div class="flex flex-col gap-4 px-6 py-5 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div class="flex min-w-0 items-center gap-3">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+                            H
+                        </div>
+
+                        <div class="min-w-0">
+
+                            <h3 class="text-sm font-semibold text-slate-900">
+                                Hana Girma
+                            </h3>
+
+                            <p class="mt-1 text-xs text-slate-500">
+                                Finance Officer · Business
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sm:min-w-[130px]">
+
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                            Expiry date
+                        </p>
+
+                        <p class="mt-1 text-sm font-semibold text-slate-700">
+                            10 Jan 2027
+                        </p>
+
+                    </div>
+
+
+                    <span id="contractCountdown3"
+                        data-expiry="2027-01-10"
+                        class="inline-flex w-fit rounded-full bg-yellow-50 px-4 py-2 text-xs font-semibold text-yellow-700">
+                        Calculating...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FOOTER -->
+            <footer id="dashboardFooter" class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#10275A]">
+
+                <p>
+                    © 2026 Arsi University. Employee Record System.
+                </p>
+
+                <p class="font-medium">
+                    Built for university workforce management.
+                </p>
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+
+        // =====================================
+        // MOBILE SIDEBAR
+        // =====================================
+
+        const sidebar = document.getElementById('sidebar');
+
+        const menuBtn = document.getElementById('menuBtn');
+
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+
+        function openSidebar() {
+
+            sidebar.classList.remove('-translate-x-full');
+
+            sidebarOverlay.classList.remove('hidden');
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.add('-translate-x-full');
+
+            sidebarOverlay.classList.add('hidden');
+
+        }
+
+
+        menuBtn.addEventListener('click', openSidebar);
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+
+        document.querySelectorAll('#sidebar nav a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                if (window.innerWidth < 1024) {
+                    closeSidebar();
+                }
+
+            });
+
+        });
+
+
+        window.addEventListener('resize', () => {
+
+            if (window.innerWidth >= 1024) {
+                closeSidebar();
+            }
+
+        });
+
+
+        // =====================================
+        // CURRENT DATE AND GREETING
+        // =====================================
+
+        function displayDateAndGreeting() {
+
+            const now = new Date();
+
+            const localHour = Number(new Intl.DateTimeFormat('en-GB', {
+                hour: 'numeric',
+                hourCycle: 'h23',
+                timeZone: 'Africa/Nairobi'
+            }).format(now));
+
+            const greeting = localHour < 12 ? 'Good morning' : localHour < 17 ? 'Good afternoon' : 'Good evening';
+
+            document.getElementById('greeting').firstChild.textContent = `${greeting}, `;
+
+            const formattedDate = now.toLocaleDateString('en-GB', {
+
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+
+                timeZone: 'Africa/Addis_Ababa'
+
+            });
+
+            document.getElementById('currentDate').textContent =
+                formattedDate;
+
+        }
+
+
+        displayDateAndGreeting();
+
+        document.getElementById('dashboardSearch').addEventListener('keydown', event => {
+            if (event.key !== 'Enter') return;
+            const query = event.currentTarget.value.trim();
+            if (!query) return;
+            window.location.href = `/pages/employees.html?search=${encodeURIComponent(query)}`;
+        });
+
+
+        // =====================================
+        // CONTRACT COUNTDOWN
+        // =====================================
+
+        function updateContractCountdowns() {
+
+            const formatter = new Intl.DateTimeFormat('en-GB', {
+
+                timeZone: 'Africa/Addis_Ababa',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+
+            });
+
+            const parts = formatter.formatToParts(new Date());
+
+            const year = Number(parts.find(p => p.type === 'year').value);
+
+            const month = Number(parts.find(p => p.type === 'month').value);
+
+            const day = Number(parts.find(p => p.type === 'day').value);
+
+            const todayUTC = Date.UTC(year, month - 1, day);
+
+
+            document.querySelectorAll('[data-expiry]').forEach(badge => {
+
+                const [expiryYear, expiryMonth, expiryDay] =
+                    badge.dataset.expiry.split('-').map(Number);
+
+                const expiryUTC = Date.UTC(
+                    expiryYear,
+                    expiryMonth - 1,
+                    expiryDay
+                );
+
+                const daysRemaining = Math.round(
+                    (expiryUTC - todayUTC) / 86400000
+                );
+
+
+                if (daysRemaining < 0) {
+
+                    badge.textContent = 'Expired';
+
+                    badge.className =
+                        'inline-flex w-fit rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-600';
+
+                } else if (daysRemaining === 0) {
+
+                    badge.textContent = 'Expires today';
+
+                    badge.className =
+                        'inline-flex w-fit rounded-full bg-rose-50 px-4 py-2 text-xs font-semibold text-red-700';
+
+                } else {
+
+                    badge.textContent = `${daysRemaining} days`;
+
+                    if (daysRemaining <= 15) {
+
+                        badge.className =
+                            'inline-flex w-fit rounded-full bg-rose-50 px-4 py-2 text-xs font-semibold text-red-700';
+
+                    } else if (daysRemaining <= 30) {
+
+                        badge.className =
+                            'inline-flex w-fit rounded-full bg-yellow-50 px-4 py-2 text-xs font-semibold text-yellow-700';
+
+                    } else {
+
+                        badge.className =
+                            'inline-flex w-fit rounded-full bg-yellow-50 px-4 py-2 text-xs font-semibold text-yellow-700';
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        updateContractCountdowns();
+
+
+
+        // =====================================
+        // FORMAT NUMBERS
+        // =====================================
+
+        function formatNumber(number) {
+
+            return Number(number || 0).toLocaleString();
+
+        }
+
+
+
+        // =====================================
+        // DISPLAY DASHBOARD ERROR
+        // =====================================
+
+        function showDashboardError(message) {
+
+            const notice = document.getElementById('dashboardMessage');
+
+            notice.textContent = message;
+
+            notice.classList.remove('hidden');
+
+        }
+
+        async function readApiResponse(response) {
+            const responseText = await response.text();
+            if (!responseText.trim()) {
+                throw new Error(`The server returned an empty response (HTTP ${response.status}). Open the app through the backend server.`);
+            }
+            try {
+                return JSON.parse(responseText);
+            } catch {
+                throw new Error(`The server returned an invalid response (HTTP ${response.status}). Open the app through the backend server.`);
+            }
+        }
+
+
+
+        // =====================================
+        // VERIFY ADMINISTRATOR
+        // =====================================
+
+        async function verifyAdministrator() {
+
+            try {
+
+                const response = await fetch('/api/auth/me', {
+
+                    credentials: 'same-origin'
+
+                });
+
+
+                if (response.status === 401 || response.status === 403) {
+
+                    window.location.replace('/login.html');
+
+                    return false;
+
+                }
+
+
+                if (!response.ok) {
+
+                    let detail = '';
+                    try {
+                        const body = await response.json();
+                        detail = body.message || body.error || '';
+                    } catch (_) {
+                        detail = response.statusText;
+                    }
+                    throw new Error(`Account check failed (HTTP ${response.status})${detail ? `: ${detail}` : '.'}`);
+
+                }
+
+
+                const result = await readApiResponse(response);
+
+                const user = result.user;
+
+
+                if (!user || user.role !== 'admin') {
+
+                    window.location.replace('/login.html');
+
+                    return false;
+
+                }
+
+
+                // Update administrator profile
+                document.getElementById('adminUsername').textContent =
+                    user.username;
+                document.getElementById('adminTopUsername').textContent =
+                    user.username;
+                const displayName = String(user.username || 'Admin').trim().split(/[._\s-]+/)[0];
+                document.getElementById('greetingName').textContent = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+                return true;
+
+
+            } catch (error) {
+
+                console.error('Authentication error:', error.message);
+
+                showDashboardError(error.message);
+
+                return false;
+
+            }
+
+        }
+
+
+
+        // =====================================
+        // LOAD DASHBOARD STATISTICS
+        // =====================================
+
+        async function loadDashboardStatistics() {
+
+            try {
+
+                const response = await fetch('/api/dashboard/stats', {
+
+                    credentials: 'same-origin'
+
+                });
+
+
+                if (response.status === 401 || response.status === 403) {
+
+                    window.location.replace('/login.html');
+
+                    return;
+
+                }
+
+
+                if (!response.ok) {
+
+                    throw new Error('Unable to load dashboard statistics.');
+
+                }
+
+
+                const result = await readApiResponse(response);
+
+                const data = result.data;
+
+
+                // Total employees
+                document.getElementById('totalStaff').textContent =
+                    formatNumber(data.totalEmployees);
+
+
+                document.getElementById('headerStaffCount').textContent =
+                    `${formatNumber(data.totalEmployees)} staff on record`;
+
+
+                // Employment donut center
+                document.getElementById('employmentTotal').textContent =
+                    formatNumber(data.totalEmployees);
+
+
+                // Active employees
+                document.getElementById('activeStaff').textContent =
+                    formatNumber(data.activeEmployees);
+
+
+                // Active percentage
+                const total = Number(data.totalEmployees || 0);
+
+                const active = Number(data.activeEmployees || 0);
+
+
+                const percentage = total > 0
+
+                    ? ((active / total) * 100).toFixed(1)
+
+                    : '0.0';
+
+
+                document.getElementById('activePercentage').textContent =
+                    `${percentage}% of staff`;
+
+
+                // Employees on leave
+                const distribution = data.statusDistribution || [];
+
+
+                const leaveRecord = distribution.find(item =>
+
+                    String(item.employment_status).trim().toLowerCase() === 'on leave'
+
+                );
+
+
+                document.getElementById('onLeaveStaff').textContent =
+                    formatNumber(leaveRecord ? leaveRecord.total : 0);
+
+                renderEmployeeOverview(data, total, active, Number(leaveRecord ? leaveRecord.total : 0));
+
+                renderDepartmentChart(data.departments || []);
+                renderEmploymentTypeChart(data.employmentTypeDistribution || []);
+                document.getElementById('expiringContracts').textContent =
+                    formatNumber(data.expiringContracts || 0);
+                renderExpiringContracts(data.expiringContractRecords || []);
+
+
+            } catch (error) {
+
+                console.error('Dashboard statistics error:', error.message);
+
+                showDashboardError(error.message);
+
+            }
+
+        }
+
+        function renderEmployeeOverview(data, total, active, onLeave) {
+            const percent = total ? Math.round(active / total * 100) : 0;
+            document.getElementById('activeOverviewPercent').textContent = `${percent}%`;
+            document.getElementById('overviewActiveCount').textContent = formatNumber(active);
+            document.getElementById('overviewTotalCount').textContent = formatNumber(total);
+            document.getElementById('overviewLeaveCount').textContent = formatNumber(onLeave);
+            document.getElementById('overviewActiveBar').style.width = `${percent}%`;
+            document.getElementById('activeOverviewRing').style.background = `conic-gradient(#10A879 0% ${percent}%, #dbeafe ${percent}% 100%)`;
+            const types = data.employmentTypeDistribution || [];
+            const countFor = name => types.find(item => String(item.employment_type || '').toLowerCase() === name)?.total || 0;
+            document.getElementById('overviewPermanentCount').textContent = formatNumber(countFor('permanent'));
+            document.getElementById('overviewContractCount').textContent = formatNumber(countFor('contract'));
+        }
+
+        async function loadDashboardActivity() {
+            const target = document.getElementById('dashboardActivity');
+            try {
+                const response = await fetch('/api/settings/audit?limit=4', { credentials: 'same-origin' });
+                if (!response.ok) throw new Error('Activity log unavailable.');
+                const result = await readApiResponse(response);
+                const entries = result.entries || [];
+                if (!entries.length) {
+                    target.innerHTML = '<p class="py-5 text-sm text-slate-500">No administrative activity has been recorded yet.</p>';
+                    return;
+                }
+                const actions = { POST: 'Created or submitted', PUT: 'Updated', PATCH: 'Updated', DELETE: 'Removed', GET: 'Viewed' };
+                target.innerHTML = entries.map(entry => {
+                    const resource = String(entry.endpoint || '').split('?')[0].split('/').filter(Boolean).pop()?.replace(/[-_]/g, ' ') || 'system';
+                    const stamp = new Date(String(entry.created_at || '').replace(' ', 'T'));
+                    const time = Number.isNaN(stamp.getTime()) ? entry.created_at : stamp.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+                    return `<div class="flex items-start gap-3 border-b border-blue-50 pb-3 last:border-0"><span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600 ring-4 ring-blue-100"></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold text-[#10275A]">${escapeHtml(entry.username || 'Administrator')} ${actions[String(entry.method || '').toUpperCase()] || 'Changed'} ${escapeHtml(resource)}</p><p class="mt-1 text-xs text-slate-500">${escapeHtml(time)}</p></div></div>`;
+                }).join('');
+            } catch (error) {
+                target.innerHTML = `<p class="py-5 text-sm text-slate-500">${escapeHtml(error.message || 'Could not load recent activity.')}</p>`;
+            }
+        }
+
+        function renderDepartmentChart(departments) {
+            const target = document.getElementById('collegeChart');
+            const rows = departments.filter(item => Number(item.total_employees) > 0).slice(0, 6);
+            if (!rows.length) {
+                target.innerHTML = '<p class="py-8 text-center text-sm text-slate-500">No department records available.</p>';
+                return;
+            }
+            const max = Math.max(...rows.map(item => Number(item.total_employees)));
+            const colors = ['#1473F7', '#11A879', '#8549E8', '#F2A52B', '#0EB4B7', '#E64C59'];
+            target.className = 'space-y-2';
+            const columns = rows.map((item, index) => {
+                const value = Number(item.total_employees);
+                const name = escapeHtml(item.department_name);
+                const height = Math.max(value / max * 68, 4);
+                return `<div class="flex h-full min-w-0 flex-col items-center justify-end gap-1.5"><span class="text-[11px] font-semibold tabular-nums text-[#10275A]">${formatNumber(value)}</span><div class="w-[68%] max-w-14 rounded-t-md shadow-sm" title="${name}: ${formatNumber(value)} employees" style="height:${height}%;background:${colors[index % colors.length]}"></div></div>`;
+            }).join('');
+            const labels = rows.map(item => {
+                const name = escapeHtml(item.department_name);
+                return `<span class="min-w-0 text-center text-[10px] font-medium leading-4 text-slate-600" title="${name}">${name}</span>`;
+            }).join('');
+            target.innerHTML = `<div class="department-chart-plot h-[205px] border-b border-slate-300 px-2 pt-2">${columns}</div><div class="grid grid-cols-3 gap-x-2 sm:grid-cols-6">${labels}</div>`;
+        }
+
+        function renderStatusChart(statuses, total) {
+            const colors = ['#1E2749', '#F2B040', '#279B89', '#C6535D'];
+            let offset = 0;
+            const segments = statuses.map((item, index) => {
+                const percent = total ? Number(item.total) / total * 100 : 0;
+                const segment = { item, percent, start: offset, color: colors[index % colors.length] };
+                offset += percent;
+                return segment;
+            });
+            const gradient = segments.length ? segments.map(s => `${s.color} ${s.start}% ${s.start + s.percent}%`).join(', ') : '#e2e8f0 0% 100%';
+            document.getElementById('employmentDonut').style.background = `conic-gradient(${gradient})`;
+            document.getElementById('employmentLegend').innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-5"><div class="flex min-w-0 items-center gap-3"><span class="h-3 w-3 shrink-0 rounded-full" style="background:${s.color}"></span><span class="truncate text-sm text-slate-600">${escapeHtml(s.item.employment_status)}</span></div><span class="text-sm font-bold text-slate-700">${Math.round(s.percent)}%</span></div>`).join('') || '<p class="text-sm text-slate-500">No status data available.</p>';
+        }
+
+        function renderEmploymentTypeChart(types) {
+            const colors = ['#1764E8', '#10A879', '#F2A52B'];
+            const order = ['Permanent', 'Contract', 'Part-time'];
+            types.sort((a, b) => order.indexOf(a.employment_type) - order.indexOf(b.employment_type));
+            const total = types.reduce((sum, item) => sum + Number(item.total || 0), 0);
+            let offset = 0;
+            const segments = types.map((item, index) => {
+                const percent = total ? Number(item.total) / total * 100 : 0;
+                const segment = { item, percent, start: offset, color: colors[index % colors.length] };
+                offset += percent;
+                return segment;
+            });
+            const gradient = segments.length ? segments.map(s => `${s.color} ${s.start}% ${s.start + s.percent}%`).join(', ') : '#e2e8f0 0% 100%';
+            document.getElementById('employmentDonut').style.background = `conic-gradient(${gradient})`;
+            document.getElementById('employmentTotal').textContent = formatNumber(total);
+            document.getElementById('employmentLegend').innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 last:border-0"><div class="flex min-w-0 items-center gap-2.5"><span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${s.color}"></span><span class="truncate text-xs font-medium text-slate-700">${escapeHtml(s.item.employment_type)}</span></div><div class="shrink-0 text-right"><span class="block text-xs font-bold tabular-nums text-[#10275A]">${formatNumber(s.item.total)}</span><span class="text-[10px] text-slate-500">${Math.round(s.percent)}%</span></div></div>`).join('') || '<p class="text-sm text-slate-500">No employment types recorded yet.</p>';
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+        }
+
+        function renderExpiringContracts(contracts) {
+            const card = document.getElementById('recentEmployeesCard');
+            card.classList.remove('hidden');
+            card.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5"><div><h2 class="text-base font-bold text-slate-900">Contracts expiring soon</h2><p class="mt-1 text-xs text-slate-500">Contracts ending within the next 60 days</p></div><a href="pages/employees.html" class="text-xs font-semibold text-[#16214A] hover:underline">View employees</a></div>';
+            if (!contracts.length) {
+                card.insertAdjacentHTML('beforeend', '<p class="px-6 py-8 text-sm text-slate-500">No contracts are ending within the next 60 days.</p>');
+                return;
+            }
+            contracts.slice(0, 5).forEach(employee => {
+                const name = `${employee.first_name || ''} ${employee.last_name || ''}`.trim();
+                const days = Number(employee.days_remaining);
+                const expiryDate = new Date(`${employee.contract_end_date}T00:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                const badgeClass = days <= 15 ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700';
+                card.insertAdjacentHTML('beforeend', `<div class="flex flex-col gap-3 border-b border-slate-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"><div class="flex min-w-0 items-center gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-600">${escapeHtml(name.charAt(0) || '?')}</span><div class="min-w-0"><p class="truncate text-sm font-semibold text-slate-900">${escapeHtml(name)}</p><p class="truncate text-xs text-slate-500">${escapeHtml(employee.position_title || 'Employee')} · ${escapeHtml(employee.department_name || 'Unassigned')}</p></div></div><span class="text-sm font-medium text-slate-700">${expiryDate}</span><span class="w-fit rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}">${days === 0 ? 'Expires today' : `${days} days`}</span></div>`);
+            });
+        }
+
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            logoutBtn.disabled = true;
+
+
+            try {
+
+                const response = await fetch('/api/auth/logout', {
+
+                    method: 'POST',
+
+                    credentials: 'same-origin'
+
+                });
+
+
+                if (!response.ok) {
+
+                    throw new Error('Unable to log out.');
+
+                }
+
+
+                window.location.replace('/login.html');
+
+
+            } catch (error) {
+
+                console.error('Logout error:', error.message);
+
+                alert('Logout failed. Please try again.');
+
+                logoutBtn.disabled = false;
+
+            }
+
+        });
+
+
+
+        // =====================================
+        // INITIALIZE DASHBOARD
+        // =====================================
+
+        async function initializeDashboard() {
+
+            const authenticated = await verifyAdministrator();
+
+            if (!authenticated) return;
+
+            await loadDashboardStatistics();
+            await loadDashboardActivity();
+
+        }
+
+
+        renderEmploymentTypeChart([]);
+        renderExpiringContracts([]);
+        initializeDashboard();
+
+
+    </script>
+
+</body>
+
+</html>

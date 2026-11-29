@@ -1,0 +1,210 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#063b9c">
+    <title>Sign In | Arsi University Employee Record System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}};</script>
+    <style>
+        html,body{width:100%;height:100%;overflow:hidden}
+        body{font-family:Inter,system-ui,sans-serif}
+        .login-layout{height:100vh;height:100dvh;background-color:#073b8a;background-image:linear-gradient(120deg,rgba(2,24,69,.5),rgba(4,53,133,.34)),url('/assets/arsi-campus-background.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}
+        .hero-panel{background-color:#063b94;background-image:linear-gradient(112deg,rgba(1,17,55,.78),rgba(3,41,115,.5) 58%,rgba(2,79,171,.28)),url('/assets/arsi-campus-background.jpg'),radial-gradient(ellipse at 80% 24%,#5bb7ff 0,#247de5 30%,#063b94 78%);background-position:center,center 46%,center;background-size:cover,cover,cover;background-repeat:no-repeat}
+        .hero-panel:before{position:absolute;inset:0;content:"";opacity:.17;background-image:linear-gradient(135deg,transparent 0 49%,rgba(255,255,255,.12) 49.2% 49.5%,transparent 49.7%),radial-gradient(circle at 85% 30%,rgba(255,255,255,.35),transparent 28%);background-size:110px 110px,auto;pointer-events:none}
+        .hero-panel:after{position:absolute;inset:auto 0 0;height:150px;content:"";background:linear-gradient(168deg,transparent 0 28%,#078ff0 28.5% 45%,#054fc5 45.5% 67%,#062c83 67.5%);clip-path:polygon(0 20%,22% 44%,48% 62%,72% 92%,100% 50%,100% 100%,0 100%);pointer-events:none}
+        .feature-card{background:linear-gradient(145deg,rgba(0,96,226,.72),rgba(2,33,105,.58));box-shadow:inset 0 1px rgba(255,255,255,.13)}
+        .signin-card{background:rgba(255,255,255,.96);box-shadow:0 28px 80px rgba(4,24,71,.22),0 3px 10px rgba(5,33,92,.08)}
+        .signin-card:before,.signin-card:after{position:absolute;right:0;top:0;content:"";border-radius:0 28px 0 100%;pointer-events:none}
+        .signin-card:before{width:170px;height:170px;background:#48c0f7;clip-path:polygon(0 0,100% 0,100% 100%,72% 79%,55% 54%,37% 29%)}
+        .signin-card:after{width:140px;height:140px;background:#0874f9;clip-path:polygon(0 0,100% 0,100% 100%,72% 82%,53% 54%,35% 27%)}
+        @media(max-width:1023px){.hero-panel:after{height:100px}.signin-card:before{width:110px;height:110px}.signin-card:after{width:88px;height:88px}}
+        @media(max-width:767px){html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}.login-layout{height:auto;min-height:100dvh;overflow:visible}.login-layout>section:last-child{height:auto;min-height:100dvh;overflow:visible;align-items:flex-start;padding-top:1rem;padding-bottom:1rem}.signin-card{margin-top:auto;margin-bottom:auto}}
+        @media(max-height:700px){.login-layout{grid-template-columns:1fr!important}.hero-panel{display:none!important}.compact-brand{display:flex!important}.signin-card{padding-top:.8rem!important;padding-bottom:.8rem!important}.signin-card header{margin-bottom:.55rem!important}.signin-card form{display:flex;flex-direction:column;gap:.65rem}.signin-card form>*{margin-top:0!important}.signin-card form>div label{margin-bottom:.2rem!important}.signin-card input:not([type=checkbox]){height:44px!important}.signin-card button[type=submit]{height:48px!important}.signin-card footer{margin-top:.65rem!important}}
+        @media(max-height:520px){.compact-brand{display:none!important}.signin-card{padding-top:.45rem!important;padding-bottom:.45rem!important}.signin-card header{margin-bottom:.35rem!important}.signin-card header>div>span{width:40px!important;height:40px!important}.signin-card header>div>span svg{width:22px!important;height:22px!important}.signin-card header>p{margin-top:.25rem!important}.signin-card header>div h2{font-size:1.5rem!important;line-height:1.8rem!important}.signin-card form{gap:.35rem}.signin-card input:not([type=checkbox]){height:38px!important}.signin-card button[type=submit]{height:42px!important}.signin-card footer{margin-top:.35rem!important}}
+    </style>
+</head>
+<body class="h-screen overflow-hidden bg-[#eef4ff] font-sans text-[#092553]">
+    <main class="login-layout grid grid-cols-1 overflow-hidden md:grid-cols-[1.05fr_1fr] lg:grid-cols-[1.55fr_1fr]">
+        <section class="hero-panel relative isolate hidden h-full min-h-0 flex-col overflow-hidden px-6 py-6 text-white md:flex lg:px-10 lg:py-8 xl:px-[4.1vw]">
+            <header class="relative z-10 flex items-center justify-between gap-5">
+                <div class="flex min-w-0 items-center gap-5">
+                    <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-16 w-16 shrink-0 rounded-full object-contain shadow-lg md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-32 xl:w-32">
+                    <span class="h-16 w-px shrink-0 bg-cyan-400"></span>
+                    <div><h2 class="text-xl font-extrabold leading-tight sm:text-3xl">Arsi University</h2><p class="mt-2 text-sm font-semibold sm:text-xl">Employee Record System</p></div>
+                </div>
+                <p class="hidden max-w-[250px] text-right text-lg font-semibold italic leading-8 text-white xl:block xl:text-2xl">Like our star athletes,<br>excelling professionals!</p>
+            </header>
+
+            <div class="relative z-10 my-auto max-w-[760px] py-14 lg:py-10">
+                <h1 class="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl xl:text-[4.2rem]">
+                    <span class="block">Every staff record,</span>
+                    <span class="mt-1 block text-[#08b9f2]">in one secure place.</span>
+                </h1>
+                <div class="mt-3 h-1 w-56 rounded-full bg-gradient-to-r from-cyan-400 to-transparent"></div>
+                <p class="mt-5 max-w-[650px] text-base font-medium leading-8 text-blue-50 sm:text-xl">Manage profiles, contracts and leave for the whole university with ease and security.</p>
+                <div class="mt-8 grid max-w-[540px] grid-cols-3 gap-3 sm:mt-9 sm:gap-5">
+                    <article class="feature-card rounded-2xl px-2 py-3 text-center backdrop-blur-sm xl:px-4 xl:py-5">
+                        <svg class="mx-auto h-11 w-11 text-cyan-300 sm:h-12 sm:w-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 19c0-3.1 2.7-5.4 6.5-5.4s6.5 2.3 6.5 5.4v1h-13v-1Z"/><path d="M15.5 14c3.4-.7 6 1.3 6 4.5v1h-4v-.5a6.8 6.8 0 0 0-2-5Z"/></svg>
+                        <p class="mt-2 text-xs font-semibold leading-5 md:text-sm xl:mt-3 xl:text-lg xl:leading-6">Manage<br>Employees</p>
+                    </article>
+                    <article class="feature-card rounded-2xl px-2 py-3 text-center backdrop-blur-sm xl:px-4 xl:py-5">
+                        <svg class="mx-auto h-11 w-11 text-cyan-400 sm:h-12 sm:w-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 21 6v5.7c0 5.1-3.5 8.9-9 10.8-5.5-1.9-9-5.7-9-10.8V6l9-4Z"/><path d="m8 12 2.5 2.5L16.5 9" fill="none" stroke="#073e98" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p class="mt-2 text-xs font-semibold leading-5 md:text-sm xl:mt-3 xl:text-lg xl:leading-6">Ensure<br>Security</p>
+                    </article>
+                    <article class="feature-card rounded-2xl px-2 py-3 text-center backdrop-blur-sm xl:px-4 xl:py-5">
+                        <svg class="mx-auto h-11 w-11 text-cyan-400 sm:h-12 sm:w-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/><path d="M2 22h20" stroke="white" stroke-width="1.5"/></svg>
+                        <p class="mt-2 text-xs font-semibold leading-5 md:text-sm xl:mt-3 xl:text-lg xl:leading-6">Generate<br>Reports</p>
+                    </article>
+                </div>
+            </div>
+
+            <footer class="relative z-10 mt-auto border-t border-white/20 pt-5 text-sm text-blue-50 sm:text-base">Â© 2026 Arsi University. All rights reserved.</footer>
+        </section>
+
+        <section class="flex h-full min-h-0 items-center justify-center overflow-hidden px-3 py-3 sm:px-5 md:px-4 lg:px-7 xl:px-10">
+            <div class="signin-card relative isolate w-full max-w-[520px] overflow-hidden rounded-[24px] border border-white/80 px-4 py-4 sm:px-5 sm:py-5 md:px-5 lg:px-6 lg:py-6 xl:px-7 xl:py-7">
+                <div class="relative z-10">
+                    <div class="compact-brand mb-3 flex items-center gap-3 text-left md:hidden">
+                        <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-10 w-10 rounded-full object-contain">
+                        <span><strong class="block text-sm">Arsi University</strong><small class="text-xs text-slate-500">Employee Record System</small></span>
+                    </div>
+                    <header class="mb-4 text-center lg:mb-5">
+                        <div class="flex items-center justify-center gap-3 md:gap-4 lg:gap-5">
+                            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 via-blue-600 to-blue-800 text-white shadow-lg shadow-blue-500/30 md:h-14 md:w-14 lg:h-16 lg:w-16 xl:h-[72px] xl:w-[72px]">
+                                <svg class="h-6 w-6 md:h-7 md:w-7 lg:h-8 lg:w-8 xl:h-9 xl:w-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4.2"/><path d="M3.5 21c0-4.4 3.7-7.4 8.5-7.4s8.5 3 8.5 7.4v1h-17v-1Z"/></svg>
+                            </span>
+                            <h2 class="text-3xl font-extrabold tracking-tight text-[#092553] sm:text-4xl lg:text-[2.6rem] xl:text-5xl">Sign in</h2>
+                        </div>
+                        <p class="mt-2 text-xs font-semibold text-[#314f81] sm:text-sm lg:mt-2 lg:text-base">Sign in with your staff ID, email, or username.</p>
+                        <div class="mx-auto mt-2 h-0.5 w-24 bg-blue-600 lg:w-28"></div>
+                    </header>
+
+                    <form id="loginForm" class="space-y-3 md:space-y-4 lg:space-y-4" autocomplete="on">
+                        <div id="loginMessage" class="hidden rounded-xl px-4 py-3 text-sm" role="alert" aria-live="polite"></div>
+                        <div>
+                            <label for="staffId" class="mb-2 flex items-center gap-3 text-sm font-bold text-[#092553] sm:text-base">
+                                <svg class="h-6 w-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2.3" fill="white"/><path d="M4.8 15c.4-1.8 1.5-2.7 3.2-2.7s2.8.9 3.2 2.7v1H4.8v-1ZM13.5 8h5M13.5 11h5M13.5 14h3" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+                                Staff ID, email, or username
+                            </label>
+                            <div class="relative"><svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-blue-700/60 md:left-5 md:h-6 md:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.4-4.3 3.1-6.5 8-6.5s7.6 2.2 8 6.5"/></svg><input type="text" id="staffId" name="identifier" placeholder="e.g. aruadmin or AU-0142" autocomplete="username" required class="h-12 w-full rounded-2xl border border-blue-200 bg-white/60 pl-12 pr-4 text-sm font-medium text-[#092553] outline-none transition placeholder:text-[#7994c4] focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 md:h-[52px] md:pl-14 md:text-base lg:h-[58px]"></div>
+                        </div>
+
+                        <div>
+                            <label for="password" class="mb-2 flex items-center gap-3 text-sm font-bold text-[#092553] sm:text-base">
+                                <svg class="h-6 w-6 text-blue-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="15.5" r="1.5" fill="white"/><path d="M12 17v2" stroke="white" stroke-width="1.5"/></svg>
+                                Password
+                            </label>
+                            <div class="relative">
+                                <svg class="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-blue-700/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/><circle cx="12" cy="15" r="1"/><path d="M12 16v2"/></svg>
+                                <input type="password" id="password" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" autocomplete="current-password" required class="h-12 w-full rounded-2xl border border-blue-200 bg-white/60 pl-12 pr-12 text-sm font-medium text-[#092553] outline-none transition placeholder:text-[#91a8d2] focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 md:h-[52px] md:pl-14 md:pr-14 md:text-base lg:h-[58px]">
+                                <button type="button" id="togglePassword" aria-label="Show password" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-md p-1 text-blue-900 hover:bg-blue-50" aria-pressed="false">
+                                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7a15.5 15.5 0 0 1-4 4.6M6.2 17.1A14 14 0 0 1 2 12"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-medium sm:text-sm">
+                            <label class="flex cursor-pointer items-center gap-2"><input type="checkbox" id="rememberMe" class="h-4 w-4 rounded border-blue-300 accent-blue-600 sm:h-5 sm:w-5"><span>Keep me signed in for 30 days</span></label>
+                            <a href="/forgot-password.html" class="font-semibold text-blue-600 hover:text-blue-800">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" id="loginBtn" class="flex h-12 w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0647ce] via-[#0666f1] to-[#04a8ef] text-base font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:opacity-60 md:h-14 lg:h-14 lg:text-lg">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>Sign in
+                        </button>
+                    </form>
+
+                    <footer class="mt-4 flex items-center gap-2 text-center text-xs font-semibold text-[#425d8b] sm:gap-4 sm:text-sm lg:mt-5 lg:text-sm">
+                        <span class="h-px flex-1 bg-blue-200"></span><span class="whitespace-nowrap">No account? <a href="/register.html" class="text-blue-600 underline decoration-2 underline-offset-2 hover:text-blue-800">Create a staff account</a></span><span class="h-px flex-1 bg-blue-200"></span>
+                    </footer>
+                    <form id="verificationResend" class="relative z-10 mt-4 hidden rounded-xl border border-blue-100 bg-blue-50 p-4" aria-label="Resend verification email"><p class="text-sm font-semibold text-slate-800">Verify your email to continue</p><label class="sr-only" for="verificationEmail">University email</label><div class="mt-2 flex gap-2"><input id="verificationEmail" type="email" required class="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm" placeholder="name@arsiun.edu.et"><button id="verificationButton" type="submit" class="shrink-0 rounded-lg bg-[#0757E8] px-3 text-xs font-semibold text-white">Resend link</button></div></form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMessage = document.getElementById('loginMessage');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        const verificationResend = document.getElementById('verificationResend');
+
+        togglePassword.addEventListener('click', () => {
+            const passwordVisible = passwordInput.type === 'text';
+            passwordInput.type = passwordVisible ? 'password' : 'text';
+            togglePassword.setAttribute('aria-pressed', String(!passwordVisible));
+            togglePassword.setAttribute('aria-label', passwordVisible ? 'Show password' : 'Hide password');
+            togglePassword.innerHTML = passwordVisible
+                ? '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7a15.5 15.5 0 0 1-4 4.6M6.2 17.1A14 14 0 0 1 2 12"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>'
+                : '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        });
+
+        function showMessage(message, type) {
+            loginMessage.textContent = message;
+            loginMessage.className = type === 'success'
+                ? 'rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700'
+                : 'rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700';
+        }
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const identifier = document.getElementById('staffId').value.trim();
+            const password = passwordInput.value;
+            loginBtn.disabled = true;
+            loginBtn.lastChild.textContent = 'Signing in...';
+            loginMessage.className = 'hidden';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ identifier, password, rememberMe: document.getElementById('rememberMe').checked })
+                });
+                const responseText = await response.text();
+                if (!responseText.trim()) throw new Error(`The server returned an empty response (HTTP ${response.status}). Open the login page through the backend server.`);
+                let result;
+                try { result = JSON.parse(responseText); }
+                catch { throw new Error(`The server returned an invalid response (HTTP ${response.status}). Open the login page through the backend server.`); }
+                if (!response.ok) throw new Error(result.message || 'Unable to sign in.');
+
+                if (result.user.role === 'admin') {
+                    window.location.href = '/dashboard.html';
+                } else if (result.user.role === 'staff') {
+                    window.location.href = '/staff-dashboard.html';
+                } else {
+                    throw new Error('Your account role is not recognized.');
+                }
+            } catch (error) {
+                showMessage(error.message, 'error');
+                if (/verify your university email/i.test(error.message)) {
+                    verificationResend.classList.remove('hidden');
+                    const identifier = document.getElementById('staffId').value.trim();
+                    if (identifier.includes('@')) document.getElementById('verificationEmail').value = identifier;
+                }
+                loginBtn.disabled = false;
+                loginBtn.lastChild.textContent = 'Sign in';
+            }
+        });
+        verificationResend.addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = document.getElementById('verificationButton');
+            button.disabled = true;
+            button.textContent = 'Sending...';
+            try {
+                const response = await fetch('/api/auth/verification/resend', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ email: document.getElementById('verificationEmail').value.trim() }) });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Unable to resend a verification link right now.');
+                showMessage(result.message || 'If the account needs verification, a new link will be sent.', 'success');
+            } catch (error) { showMessage(error.message || 'Unable to resend a verification link right now.', 'error'); }
+            finally { button.disabled = false; button.textContent = 'Resend link'; }
+        });
+    </script>
+</body>
+</html>

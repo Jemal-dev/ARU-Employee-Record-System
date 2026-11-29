@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add employee | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };</script>
+    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 shrink-0 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+            <a href="/pages/employees.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Workforce</p>
+            <a href="#leave" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a>
+            <a href="/pages/payroll.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Administration</p>
+            <a href="/pages/reports.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+
+                </div>
+
+            </div>
+        </div></div>
+    </aside>
+
+    <main class="min-h-screen lg:ml-[260px]">
+        <header class="sticky top-0 z-30 flex min-h-[78px] items-center gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
+            <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search employees</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">⌕</span><input type="search" placeholder="Search employees, ID, department..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+            <button type="button" aria-label="Notifications" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-lg text-slate-600">♧<span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500"></span></button>
+        </header>
+
+        <section class="mx-auto max-w-6xl space-y-6 px-5 py-7 sm:px-8 sm:py-8">
+            <div><h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Add employee</h1><p id="stepDescription" class="mt-1 text-sm text-slate-500">Step 1 of 4 · Personal details</p></div>
+
+            <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Employee form progress">
+                <li id="personalStep" class="flex items-center gap-2 text-sm font-semibold text-[#162754]"><span class="step-number flex h-7 w-7 items-center justify-center rounded-full bg-[#162754] text-xs text-white">1</span>Personal</li>
+                <li id="jobStep" class="flex items-center gap-2 text-sm text-slate-400"><span class="step-number flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs">2</span>Job details</li>
+                <li id="educationStep" class="flex items-center gap-2 text-sm text-slate-400"><span class="step-number flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs">3</span>Education</li>
+                <li id="documentsStep" class="flex items-center gap-2 text-sm text-slate-400"><span class="step-number flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs">4</span>Documents</li>
+            </ol>
+
+            <div id="formMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+            <form id="employeeForm" novalidate class="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_220px]">
+                <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                    <div id="personalPanel">
+                        <h2 class="mb-5 text-base font-bold">Personal details</h2>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <label class="text-xs font-semibold text-slate-500">First name *<input name="first_name" required maxlength="50" autocomplete="given-name" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Last name *<input name="last_name" required maxlength="50" autocomplete="family-name" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Gender<select name="gender" class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option value="">Select gender</option><option>Female</option><option>Male</option></select></label>
+                            <label class="text-xs font-semibold text-slate-500">Date of birth<input name="date_of_birth" type="date" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Personal Contact Email (optional)<input name="contact_email" type="email" maxlength="150" autocomplete="email" placeholder="example123@gmail.com" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">University Email (optional)<input name="university_email" type="email" maxlength="150" autocomplete="email" placeholder="name@arsiun.edu.et" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500 sm:col-span-2">Address<input name="address" maxlength="255" autocomplete="street-address" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                        </div>
+                    </div>
+
+                    <div id="jobPanel" class="hidden">
+                        <h2 class="mb-5 text-base font-bold">Job details</h2>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <label class="text-xs font-semibold text-slate-500">Employee ID *<input name="employee_code" required maxlength="30" placeholder="e.g. AU-0142" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Position *<input name="position_title" required maxlength="100" placeholder="e.g. Lecturer" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Department *<select id="departmentSelect" name="department_id" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option value="">Loading departments...</option></select></label>
+                            <label class="text-xs font-semibold text-slate-500">Employment type *<select name="employment_type" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option value="">Select type</option><option>Permanent</option><option>Contract</option><option>Part-time</option></select></label>
+                            <label class="text-xs font-semibold text-slate-500">Start date *<input name="hire_date" type="date" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Contract end date<input name="contract_end_date" type="date" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><span class="mt-1 block font-normal">Optional for permanent roles</span></label>
+                            <label class="text-xs font-semibold text-slate-500">Employment status<select name="employment_status" class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option>Active</option><option>On Leave</option><option>Inactive</option></select></label>
+                        </div>
+                    </div>
+
+                    <div id="educationPanel" class="hidden">
+                        <h2 class="mb-2 text-base font-bold">Education</h2>
+                        <p class="mb-5 text-sm text-slate-500">Add the employee’s highest or most relevant qualification. These fields are optional.</p>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <label class="text-xs font-semibold text-slate-500">Education level<input name="education_level" maxlength="100" placeholder="e.g. Bachelor's degree" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Field of study<input name="field_of_study" maxlength="150" placeholder="e.g. Computer Science" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Institution<input name="institution" maxlength="150" placeholder="University or college" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                            <label class="text-xs font-semibold text-slate-500">Graduation year<input name="graduation_year" type="number" min="1950" max="2100" placeholder="e.g. 2018" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 text-sm font-normal text-slate-900 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                        </div>
+                    </div>
+
+                    <div id="documentsPanel" class="hidden">
+                        <h2 class="mb-2 text-base font-bold">Documents</h2>
+                        <p class="mb-5 text-sm text-slate-500">Attach one supporting document, such as a CV or qualification certificate. This is optional.</p>
+                        <label for="documentFile" class="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center hover:border-[#B78527] hover:bg-amber-50/40">
+                            <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-[#162754] shadow-sm">↑</span>
+                            <span class="text-sm font-semibold text-slate-800">Choose a document</span>
+                            <span id="documentFileName" class="mt-1 text-xs text-slate-500">PDF, JPG or PNG · max 5 MB</span>
+                        </label>
+                        <input id="documentFile" name="document_file" type="file" accept="application/pdf,image/jpeg,image/png" class="sr-only">
+                        <button id="removeDocument" type="button" class="mt-3 hidden text-xs font-semibold text-rose-600 hover:underline">Remove selected document</button>
+                    </div>
+
+                    <div class="mt-7 flex flex-col-reverse justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+                        <a href="/pages/employees.html" class="inline-flex h-11 items-center justify-center rounded-lg border border-slate-200 px-6 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</a>
+                        <div class="flex justify-end gap-3"><button id="backButton" type="button" class="hidden h-11 rounded-lg border border-slate-200 px-6 text-sm font-semibold text-slate-600 hover:bg-slate-50">Back</button><button id="continueButton" type="button" class="h-11 rounded-lg bg-[#F2B040] px-7 text-sm font-bold text-[#16214A] hover:bg-[#e6a12b]">Continue</button><button id="saveEmployeeBtn" type="submit" class="hidden h-11 rounded-lg bg-[#F2B040] px-7 text-sm font-bold text-[#16214A] hover:bg-[#e6a12b] disabled:opacity-60">Save employee</button></div>
+                    </div>
+                </section>
+
+                <aside class="space-y-4">
+                    <section class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                        <h2 class="text-sm font-bold">Profile preview</h2>
+                        <div class="relative mx-auto mt-5 h-24 w-24 overflow-hidden rounded-full bg-slate-100"><span id="photoInitial" class="flex h-full w-full items-center justify-center text-3xl font-semibold text-[#162754]">A</span><img id="photoPreview" alt="Employee photo preview" class="hidden h-full w-full object-cover"></div>
+                        <p id="previewName" class="mt-4 text-sm font-semibold text-slate-800">Employee name</p>
+                        <label for="photoFile" class="mt-4 inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 px-5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Upload photo</label>
+                        <input id="photoFile" name="photo_file" type="file" accept="image/jpeg,image/png" class="sr-only">
+                        <p class="mt-2 text-xs text-slate-500">JPG or PNG, max 2 MB</p>
+                        <button id="removePhoto" type="button" class="mt-2 hidden text-xs font-semibold text-rose-600 hover:underline">Remove photo</button>
+                    </section>
+                    <section class="rounded-2xl bg-[#FFF4DD] p-5 text-sm text-[#73531D]"><h2 class="font-bold">Before you save</h2><ul class="mt-2 list-inside list-disc space-y-1 text-xs leading-5"><li>Employee ID must be unique.</li><li>Select a department already in the system.</li><li>Contract end date is optional.</li></ul></section>
+                </aside>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('employeeForm');
+        const saveButton = document.getElementById('saveEmployeeBtn');
+        const continueButton = document.getElementById('continueButton');
+        const backButton = document.getElementById('backButton');
+        const message = document.getElementById('formMessage');
+        const personalPanel = document.getElementById('personalPanel');
+        const jobPanel = document.getElementById('jobPanel');
+        const educationPanel = document.getElementById('educationPanel');
+        const documentsPanel = document.getElementById('documentsPanel');
+        const stepPanels = [personalPanel, jobPanel, educationPanel, documentsPanel];
+        const stepItems = ['personalStep', 'jobStep', 'educationStep', 'documentsStep'].map(id => document.getElementById(id));
+        const departmentSelect = document.getElementById('departmentSelect');
+        const photoFile = document.getElementById('photoFile');
+        const photoPreview = document.getElementById('photoPreview');
+        const photoInitial = document.getElementById('photoInitial');
+        const removePhotoButton = document.getElementById('removePhoto');
+        const documentFile = document.getElementById('documentFile');
+        const documentFileName = document.getElementById('documentFileName');
+        const removeDocumentButton = document.getElementById('removeDocument');
+        let currentStep = 1;
+        let photoData = null;
+        let documentData = null;
+        let documentName = null;
+
+        function showMessage(text, error = true) {
+            message.textContent = text;
+            message.className = `rounded-lg px-4 py-3 text-sm ${error ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-800'}`;
+            message.classList.remove('hidden');
+        }
+
+        function setStep(step) {
+            currentStep = step;
+            personalPanel.classList.toggle('hidden', step !== 1);
+            jobPanel.classList.toggle('hidden', step !== 2);
+            jobPanel.querySelectorAll('input, select').forEach(field => { field.disabled = step !== 2; });
+            document.getElementById('stepDescription').textContent = step === 1 ? 'Step 1 of 2 · Personal details' : 'Step 2 of 2 · Job details';
+            document.getElementById('personalStep').className = `flex items-center gap-2 text-sm font-semibold ${step === 1 ? 'text-[#162754]' : 'text-emerald-700'}`;
+            document.getElementById('jobStep').className = `flex items-center gap-2 text-sm font-semibold ${step === 2 ? 'text-[#162754]' : 'text-slate-400'}`;
+            const numbers = document.querySelectorAll('.step-number');
+            numbers[0].className = `step-number flex h-7 w-7 items-center justify-center rounded-full text-xs ${step === 1 ? 'bg-[#162754] text-white' : 'bg-emerald-100 text-emerald-700'}`;
+            numbers[0].textContent = step === 1 ? '1' : '✓';
+            numbers[1].className = `step-number flex h-7 w-7 items-center justify-center rounded-full text-xs ${step === 2 ? 'bg-[#162754] text-white' : 'bg-slate-200'}`;
+            backButton.classList.toggle('hidden', step === 1);
+            continueButton.classList.toggle('hidden', step === 2);
+            saveButton.classList.toggle('hidden', step !== 2);
+            message.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setStep(step) {
+            currentStep = step;
+            stepPanels.forEach((panel, index) => panel.classList.toggle('hidden', index !== step - 1));
+            const names = ['Personal details', 'Job details', 'Education', 'Documents'];
+            document.getElementById('stepDescription').textContent = `Step ${step} of 4 · ${names[step - 1]}`;
+            stepItems.forEach((item, index) => {
+                const state = index + 1 === step ? 'current' : index + 1 < step ? 'complete' : 'upcoming';
+                item.className = `flex items-center gap-2 text-xs font-semibold sm:text-sm ${state === 'current' ? 'text-[#162754]' : state === 'complete' ? 'text-emerald-700' : 'text-slate-400'}`;
+                const number = item.querySelector('.step-number');
+                number.className = `step-number flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${state === 'current' ? 'bg-[#162754] text-white' : state === 'complete' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200'}`;
+                number.textContent = state === 'complete' ? '✓' : String(index + 1);
+            });
+            backButton.classList.toggle('hidden', step === 1);
+            continueButton.classList.toggle('hidden', step === 4);
+            saveButton.classList.toggle('hidden', step !== 4);
+            message.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        setStep(1);
+        function advanceStep() {
+            const invalidField = [...stepPanels[currentStep - 1].querySelectorAll('input,select')].find(field => !field.checkValidity());
+            if (invalidField) { invalidField.reportValidity(); return; }
+            setStep(Math.min(currentStep + 1, 4));
+        }
+        continueButton.addEventListener('click', advanceStep);
+        backButton.addEventListener('click', () => setStep(Math.max(currentStep - 1, 1)));
+
+        const firstName = form.elements.first_name;
+        const lastName = form.elements.last_name;
+        function updateProfilePreview() {
+            const fullName = `${firstName.value.trim()} ${lastName.value.trim()}`.trim();
+            document.getElementById('previewName').textContent = fullName || 'Employee name';
+            document.getElementById('photoInitial').textContent = fullName ? fullName.charAt(0).toUpperCase() : 'A';
+        }
+        firstName.addEventListener('input', updateProfilePreview);
+        lastName.addEventListener('input', updateProfilePreview);
+
+        photoFile.addEventListener('change', () => {
+            const file = photoFile.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png'].includes(file.type)) {
+                photoFile.value = '';
+                showMessage('Choose a JPG or PNG image.');
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                photoFile.value = '';
+                showMessage('The photo must be 2 MB or smaller.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                photoData = reader.result;
+                photoPreview.src = photoData;
+                photoPreview.classList.remove('hidden');
+                photoInitial.classList.add('hidden');
+                removePhotoButton.classList.remove('hidden');
+                message.classList.add('hidden');
+            };
+            reader.onerror = () => showMessage('The selected photo could not be read.');
+            reader.readAsDataURL(file);
+        });
+
+        removePhotoButton.addEventListener('click', () => {
+            photoData = null;
+            photoFile.value = '';
+            photoPreview.removeAttribute('src');
+            photoPreview.classList.add('hidden');
+            photoInitial.classList.remove('hidden');
+            removePhotoButton.classList.add('hidden');
+        });
+
+        documentFile.addEventListener('change', () => {
+            const file = documentFile.files[0];
+            if (!file) return;
+            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                documentFile.value = '';
+                showMessage('Choose a PDF, JPG, or PNG document.');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                documentFile.value = '';
+                showMessage('The document must be 5 MB or smaller.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                documentData = reader.result;
+                documentName = file.name;
+                documentFileName.textContent = file.name;
+                removeDocumentButton.classList.remove('hidden');
+                message.classList.add('hidden');
+            };
+            reader.onerror = () => showMessage('The selected document could not be read.');
+            reader.readAsDataURL(file);
+        });
+
+        removeDocumentButton.addEventListener('click', () => {
+            documentData = null;
+            documentName = null;
+            documentFile.value = '';
+            documentFileName.textContent = 'PDF, JPG or PNG · max 5 MB';
+            removeDocumentButton.classList.add('hidden');
+        });
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.remove('hidden');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.add('hidden');
+        });
+
+        async function loadDepartments() {
+            try {
+                const response = await fetch('/api/employees/options', { credentials: 'same-origin' });
+                const responseText = await response.text();
+                const result = responseText ? JSON.parse(responseText) : {};
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to load departments (HTTP ${response.status}).`);
+                departmentSelect.innerHTML = '<option value="">Select a department</option>' + result.departments.map(department => `<option value="${Number(department.department_id)}">${escapeHtml(department.department_name)}</option>`).join('');
+                if (!result.departments.length) throw new Error('There are no departments in the database yet. Add a department before adding an employee.');
+            } catch (error) {
+                departmentSelect.innerHTML = '<option value="">Departments could not be loaded</option>';
+                showMessage(error.message);
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (currentStep < 4) { advanceStep(); return; }
+            for (let index = 0; index < stepPanels.length; index++) {
+                const invalidField = [...stepPanels[index].querySelectorAll('[required]')].find(field => !field.checkValidity());
+                if (invalidField) {
+                    setStep(index + 1);
+                    invalidField.reportValidity();
+                    return;
+                }
+            }
+            saveButton.disabled = true;
+            saveButton.textContent = 'Saving...';
+            message.classList.add('hidden');
+            try {
+                const payload = Object.fromEntries(new FormData(form).entries());
+                delete payload.photo_file;
+                delete payload.document_file;
+                payload.photo_data = photoData;
+                payload.document_data = documentData;
+                payload.document_name = documentName;
+                const response = await fetch('/api/employees', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                });
+                const text = await response.text();
+                let result = {};
+                if (text) { try { result = JSON.parse(text); } catch { throw new Error(`Unexpected server response (HTTP ${response.status}).`); } }
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to save employee (HTTP ${response.status}).`);
+                showMessage('Employee saved. Returning to the employee list...', false);
+                setTimeout(() => { location.href = '/pages/employees.html'; }, 900);
+            } catch (error) { showMessage(error.message); }
+            finally { saveButton.disabled = false; saveButton.textContent = 'Save employee'; }
+        });
+
+        loadDepartments();
+    </script>
+</body>
+</html>

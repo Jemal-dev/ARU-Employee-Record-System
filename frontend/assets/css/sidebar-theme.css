@@ -1,0 +1,107 @@
+#sidebar.app-sidebar {
+    position: fixed;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(155deg, #062761 0%, #001b4b 42%, #00143c 100%) !important;
+}
+
+#sidebar.app-sidebar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 8% 0%, rgba(35, 112, 230, .2), transparent 38%);
+}
+
+#sidebar.app-sidebar::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -55px;
+    right: -60px;
+    bottom: -84px;
+    height: 190px;
+    border: 1px solid rgba(46, 132, 255, .31);
+    border-radius: 50%;
+    box-shadow: 0 -13px 0 -12px rgba(46, 132, 255, .26), 0 -27px 0 -26px rgba(46, 132, 255, .2);
+    pointer-events: none;
+}
+
+#sidebar.app-sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+#sidebar.app-sidebar > a:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 28px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    text-align: center;
+}
+
+#sidebar.app-sidebar > a:first-child img {
+    width: 96px;
+    height: 96px;
+    flex: none;
+    margin: 0 0 12px;
+    padding: 4px;
+    border: 1px solid rgba(103, 232, 249, .7);
+    border-radius: 9999px;
+    background: #fff;
+    object-fit: contain;
+    box-shadow: 0 8px 20px rgba(0, 8, 35, .32);
+}
+
+#sidebar.app-sidebar > a:first-child span {
+    display: block;
+}
+
+#sidebar.app-sidebar > a:first-child strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+#sidebar.app-sidebar > a:first-child small {
+    display: block;
+    margin-top: 4px;
+    color: #d4def1;
+    font-size: 14px;
+}
+
+#sidebar.app-sidebar nav {
+    padding-top: 18px;
+}
+
+#sidebar.app-sidebar nav a[aria-current="page"] {
+    border-left: 4px solid #fff !important;
+    border-radius: 12px !important;
+    background: #075bea !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 18px rgba(0, 12, 56, .25);
+}
+
+#sidebar.app-sidebar nav a[aria-current="page"] svg {
+    color: #fff !important;
+}
+
+#sidebar.app-sidebar > div:last-child > div {
+    border: 1px solid rgba(108, 164, 255, .12);
+    border-radius: 14px;
+    background: #06265f !important;
+    box-shadow: inset 0 1px 8px rgba(0, 9, 42, .24);
+}
+
+@media (max-width: 1023px) {
+    header #menuBtn {
+        order: 99;
+        margin-left: auto;
+    }
+}

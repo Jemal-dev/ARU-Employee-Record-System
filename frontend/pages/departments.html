@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Departments | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        .department-topbar,.department-footer{left:0;right:0}
+        .department-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.4) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        @media(min-width:1024px){.department-topbar,.department-footer{left:260px}}
+    </style>
+    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+            <a href="/pages/employees.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Workforce</p>
+            <a href="/pages/leave.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a>
+            <a href="/pages/payroll.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a>
+            <p class="mb-4 mt-8 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Administration</p>
+            <a href="/pages/reports.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+
+                </div>
+                <button id="logoutBtn" type="button" aria-label="Log out" title="Log out" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
+        <header class="department-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+            <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search departments</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">⌕</span><input id="departmentSearch" type="search" placeholder="Search departments, units..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+        </header>
+        <section class="space-y-5 px-5 pb-24 sm:px-8">
+            <section class="department-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:px-9" aria-labelledby="departmentsHeading">
+                <div><h1 id="departmentsHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Departments</h1><p id="departmentSummary" class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Loading departments...</p></div>
+                <button id="openModal" type="button" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700"><span class="text-lg" aria-hidden="true">＋</span> New department</button>
+            </section>
+            <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+            <div id="departmentGrid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><div class="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Loading departments...</div></div>
+        </section>
+        <footer class="department-footer fixed bottom-0 z-30 flex min-h-[54px] items-center justify-between gap-3 border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 shadow-[0_-6px_20px_rgba(15,23,42,.04)] backdrop-blur-xl sm:px-8"><span>© 2026 Arsi University. Employee Records.</span><span class="hidden font-medium text-slate-600 sm:inline">Workforce management</span></footer>
+    </main>
+
+    <div id="departmentModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <form id="departmentForm" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+            <div class="flex items-start justify-between gap-4"><div><h2 id="modalTitle" class="text-xl font-bold">New department</h2><p class="mt-1 text-sm text-slate-500">Add a department to an existing organizational unit.</p></div><button id="closeModal" type="button" aria-label="Close dialog" class="rounded-md px-2 text-2xl leading-none text-slate-400 hover:bg-slate-100">×</button></div>
+            <div id="formMessage" class="mt-5 hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+            <div class="mt-5 space-y-4">
+                <label class="block text-sm font-medium">Department name *<input name="department_name" required maxlength="100" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                <label class="block text-sm font-medium">Organizational unit *<select id="unitSelect" name="unit_id" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option value="">Loading units...</option></select></label>
+                <label class="block text-sm font-medium">Department head<input name="head_name" maxlength="150" placeholder="Enter head name" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+                <label class="block text-sm font-medium">Description<input name="description" maxlength="255" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
+            </div>
+            <div class="mt-7 flex justify-end gap-3"><button id="cancelModal" type="button" class="h-11 rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button><button id="saveDepartment" type="submit" class="h-11 rounded-lg bg-[#F2B040] px-6 text-sm font-bold text-[#16214A] hover:bg-[#e6a12b] disabled:opacity-60">Save department</button></div>
+        </form>
+    </div>
+
+    <script>
+        const grid = document.getElementById('departmentGrid');
+        const search = document.getElementById('departmentSearch');
+        const modal = document.getElementById('departmentModal');
+        const form = document.getElementById('departmentForm');
+        const formMessage = document.getElementById('formMessage');
+        const pageMessage = document.getElementById('pageMessage');
+        const unitSelect = document.getElementById('unitSelect');
+        const palette = ['bg-[#162754] text-white', 'bg-teal-600 text-white', 'bg-[#F2B040] text-[#16214A]'];
+        let departments = [];
+        let units = [];
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+        function displayUnitName(item) {
+            const name = String(item.unit_name || '');
+            if (item.unit_type === 'College' && !/^college\s+of\b/i.test(name)) return `College of ${name}`;
+            return name;
+        }
+
+        function renderDepartments() {
+            const term = search.value.trim().toLowerCase();
+            const filtered = departments.filter(item => [item.department_name, item.head_name, item.unit_name].some(value => String(value || '').toLowerCase().includes(term)));
+            const academicUnits = new Set(departments.map(item => item.unit_id)).size;
+            document.getElementById('departmentSummary').textContent = `${departments.length} departments across ${academicUnits} organizational units`;
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">${departments.length ? 'No departments match your search.' : 'No departments have been added yet.'}</div>`;
+                return;
+            }
+            const maxStaff = Math.max(1, ...filtered.map(item => Number(item.staff_count)));
+            grid.innerHTML = filtered.map((item, index) => {
+                const initials = String(item.department_name || '?').split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
+                const count = Number(item.staff_count || 0);
+                const width = Math.max(0, Math.min(count / maxStaff * 100, 100));
+                const barColor = ['bg-[#162754]', 'bg-teal-600', 'bg-[#E6A12B]'][index % 3];
+                return `<article class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${palette[index % palette.length]} text-sm font-bold shadow-sm">${esc(initials)}</span><h2 class="line-clamp-2 min-w-0 text-base font-bold leading-snug text-slate-900" title="${esc(item.department_name)}">${esc(item.department_name)}</h2></div><div class="mt-5 flex items-baseline gap-2"><span class="text-3xl font-extrabold tracking-tight text-slate-900">${count.toLocaleString()}</span><span class="text-sm text-slate-500">staff</span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${barColor}" style="width:${width}%"></div></div><div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3"><p class="truncate text-sm text-slate-600"><span class="font-semibold text-slate-800">Head:</span> ${esc(item.head_name || 'Not assigned')}</p><button type="button" data-edit-head="${Number(item.department_id)}" class="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">Edit head</button></div></article>`;
+            }).join('');
+        }
+
+        async function parseResponse(response) {
+            const text = await response.text();
+            try { return text ? JSON.parse(text) : {}; }
+            catch { throw new Error(`Unexpected server response (HTTP ${response.status}).`); }
+        }
+
+        async function loadDepartments() {
+            try {
+                const response = await fetch('/api/departments', { credentials: 'same-origin' });
+                const result = await parseResponse(response);
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to load departments (HTTP ${response.status}).`);
+                departments = result.departments || [];
+                renderDepartments();
+            } catch (error) {
+                grid.innerHTML = '';
+                pageMessage.textContent = error.message;
+                pageMessage.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+            }
+        }
+
+        async function loadUnits() {
+            const response = await fetch('/api/departments/options', { credentials: 'same-origin' });
+            const result = await parseResponse(response);
+            if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+            if (!response.ok) throw new Error(result.message || 'Unable to load organizational units.');
+            units = result.units || [];
+            unitSelect.innerHTML = '<option value="">Choose an organizational unit</option>' + units.map(unit => `<option value="${Number(unit.unit_id)}">${esc(displayUnitName(unit))} · ${esc(unit.unit_type)}</option>`).join('');
+        }
+
+        function openModal() {
+            form.reset();
+            formMessage.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            form.elements.department_name.focus();
+        }
+        function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        document.getElementById('openModal').addEventListener('click', openModal);
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('cancelModal').addEventListener('click', closeModal);
+        modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+        search.addEventListener('input', renderDepartments);
+        grid.addEventListener('click', async event => {
+            const button = event.target.closest('[data-edit-head]');
+            if (!button) return;
+            const department = departments.find(item => Number(item.department_id) === Number(button.dataset.editHead));
+            if (!department) return;
+            const headName = window.prompt(`Department head for ${department.department_name}:`, department.head_name || '');
+            if (headName === null) return;
+            try {
+                const response = await fetch(`/api/departments/${Number(department.department_id)}/head`, {
+                    method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+                    body: JSON.stringify({ head_name: headName.trim() })
+                });
+                const result = await parseResponse(response);
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || 'Unable to save the department head.');
+                await loadDepartments();
+            } catch (error) {
+                pageMessage.textContent = error.message;
+                pageMessage.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+            }
+        });
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = document.getElementById('saveDepartment');
+            button.disabled = true;
+            button.textContent = 'Saving...';
+            formMessage.classList.add('hidden');
+            try {
+                const response = await fetch('/api/departments', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+                    body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+                });
+                const result = await parseResponse(response);
+                if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
+                if (!response.ok) throw new Error(result.message || `Unable to save department (HTTP ${response.status}).`);
+                closeModal();
+                await loadDepartments();
+            } catch (error) {
+                formMessage.textContent = error.message;
+                formMessage.className = 'mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+            } finally { button.disabled = false; button.textContent = 'Save department'; }
+        });
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.remove('hidden');
+        });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.add('hidden');
+        });
+        document.getElementById('logoutBtn').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                const response = await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                if (!response.ok) throw new Error('Could not log out. Please try again.');
+                location.href = '/login.html';
+            } catch (error) {
+                pageMessage.textContent = error.message || 'Could not log out. Please try again.';
+                pageMessage.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+                button.disabled = false;
+            }
+        });
+        Promise.all([loadDepartments(), loadUnits()]).catch(error => {
+            pageMessage.textContent = error.message;
+            pageMessage.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
+        });
+    </script>
+</body>
+</html>

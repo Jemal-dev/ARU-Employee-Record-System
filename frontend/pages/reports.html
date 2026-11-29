@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reports | Arsi University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        .reports-topbar,.reports-footer{left:0;right:0}
+        .reports-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .report-card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#fff 55%,#EAF3FF);box-shadow:0 8px 24px rgba(22,39,84,.07)}
+        .report-card:after{position:absolute;z-index:-1;right:-22px;bottom:-35px;width:145px;height:88px;border-radius:58% 42% 0 0;background:#0863E8;opacity:.08;transform:rotate(-12deg);content:''}
+        @media(min-width:1024px){.reports-topbar,.reports-footer{left:260px}}
+    </style>    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+</head>
+<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+            <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
+            <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
+            <a href="/pages/employees.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
+            <a href="/pages/departments.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Departments</a>
+            <a href="/pages/leave.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Leave</a>
+            <a href="/pages/attendance.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg>Attendance</a>
+            <a href="/pages/payroll.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="15" rx="2"/><path d="M2.5 9h19M16 14h2M6 3h12M7 14h4"/></svg>Payroll</a>
+            <a href="/pages/documents.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Documents</a>
+            <a href="/pages/reports.html" aria-current="page" class="mb-2 flex items-center gap-3 rounded-lg border-l-4 border-[#F2B040] bg-[#293D77] px-4 py-3 text-sm font-semibold text-white"><svg class="h-5 w-5 shrink-0 text-[#F2B040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m8 14 4-4 3 3 5-7"/><path d="M17 6h3v3"/></svg>Reports</a>
+            <a href="/pages/settings.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+        </nav>
+                <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
+                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-white">Arsi University</p>
+                    <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
+
+                </div>
+                <button id="logoutBtn" type="button" aria-label="Log out" title="Log out" class="rounded-lg p-2 text-blue-100 transition hover:bg-white/10 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
+        <header class="reports-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+            <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search reports</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="reportSearch" type="search" placeholder="Search report preview..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+        </header>
+        <section class="space-y-5 px-5 pb-24 sm:px-8" aria-labelledby="reportsHeading">
+            <section class="reports-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:min-h-[154px] sm:px-9" aria-labelledby="reportsHeading"><div><h1 id="reportsHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Reports</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Export records as PDF or Excel-compatible CSV</p></div><a href="#filterForm" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700"><span class="text-lg" aria-hidden="true">＋</span>Generate report</a></section>
+            <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/25">S</div><h2 class="mt-3 text-sm font-bold">Staff list</h2><p class="mt-1 text-xs text-slate-500">All employees with department and position</p><div class="mt-4 flex gap-2"><button data-export="staff-list" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="staff-list" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-lg shadow-emerald-600/25">L</div><h2 class="mt-3 text-sm font-bold">Leave summary</h2><p class="mt-1 text-xs text-slate-500">Leave requests and status by employee</p><div class="mt-4 flex gap-2"><button data-export="leave-summary" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="leave-summary" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white shadow-lg shadow-amber-500/25">C</div><h2 class="mt-3 text-sm font-bold">Contract expiry</h2><p class="mt-1 text-xs text-slate-500">Contracts ending in your selected date range</p><div class="mt-4 flex gap-2"><button data-export="contract-expiry" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="contract-expiry" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/25">A</div><h2 class="mt-3 text-sm font-bold">Attendance</h2><p class="mt-1 text-xs text-slate-500">Daily attendance and lateness records</p><div class="mt-4 flex gap-2"><button data-export="attendance" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="attendance" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white shadow-lg shadow-emerald-600/25">P</div><h2 class="mt-3 text-sm font-bold">Payroll summary</h2><p class="mt-1 text-xs text-slate-500">Gross, deductions and net pay</p><div class="mt-4 flex gap-2"><button data-export="payroll-summary" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="payroll-summary" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+                <article class="report-card rounded-2xl border border-slate-200 p-5"><div class="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white shadow-lg shadow-amber-500/25">A</div><h2 class="mt-3 text-sm font-bold">Audit log</h2><p class="mt-1 text-xs text-slate-500">Record of changes, user and time</p><div class="mt-4 flex gap-2"><button data-export="audit-log" data-format="pdf" class="flex-1 rounded-xl bg-[#0757E8] px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-700">PDF</button><button data-export="audit-log" data-format="excel" class="flex-1 rounded-xl border border-blue-200 px-3 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Excel</button></div></article>
+            </div>
+            <form id="filterForm" class="grid items-end gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1.4fr_auto]">
+                <label class="block text-[11px] font-semibold text-slate-500">From<input id="fromDate" type="date" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal text-slate-800"></label>
+                <label class="block text-[11px] font-semibold text-slate-500">To<input id="toDate" type="date" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal text-slate-800"></label>
+                <label class="block text-[11px] font-semibold text-slate-500">Department<select id="departmentFilter" class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-normal text-slate-800"><option value="">All departments</option></select></label>
+                <button type="submit" class="h-11 rounded-xl bg-[#0757E8] px-6 text-sm font-bold text-white transition hover:bg-blue-700">Generate staff preview</button>
+            </form>
+            <section id="previewSection" class="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 id="previewTitle" class="font-bold">Report preview</h2><p id="previewMeta" class="mt-1 text-xs text-slate-500"></p></div></div><div class="overflow-x-auto"><table class="w-full min-w-[650px] text-left text-xs"><thead id="previewHead" class="bg-[#EEF3FC] text-slate-500"></thead><tbody id="previewRows" class="divide-y divide-slate-100"></tbody></table></div></section>
+        </section>
+        <footer class="reports-footer fixed bottom-0 z-30 flex min-h-[54px] items-center justify-between gap-3 border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 shadow-[0_-6px_20px_rgba(15,23,42,.04)] backdrop-blur-xl sm:px-8"><span>&copy; 2026 Arsi University. Employee Records.</span><span class="hidden font-medium text-slate-600 sm:inline">Workforce management</span></footer>
+    </main>
+
+    <script>
+        const pageMessage = document.getElementById('pageMessage');
+        const previewSection = document.getElementById('previewSection');
+        const fromDate = document.getElementById('fromDate');
+        const toDate = document.getElementById('toDate');
+        const departmentFilter = document.getElementById('departmentFilter');
+        const now = new Date();
+        const localISO = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        const today = localISO(now);
+        fromDate.value = `${today.slice(0, 8)}01`;
+        toDate.value = today;
+        const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        function showMessage(text, success = false) {
+            pageMessage.textContent = text;
+            pageMessage.className = `rounded-lg px-4 py-3 text-sm ${success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`;
+        }
+        async function parseResponse(response) {
+            const text = await response.text();
+            try { return text ? JSON.parse(text) : {}; }
+            catch { throw new Error(`Unexpected server response (HTTP ${response.status}).`); }
+        }
+        function getFilterQuery() {
+            const params = new URLSearchParams();
+            if (fromDate.value) params.set('from', fromDate.value);
+            if (toDate.value) params.set('to', toDate.value);
+            if (departmentFilter.value) params.set('department', departmentFilter.value);
+            return params.toString();
+        }
+        async function fetchReport(type) {
+            const response = await fetch(`/api/reports/${encodeURIComponent(type)}?${getFilterQuery()}`, { credentials: 'same-origin' });
+            const data = await parseResponse(response);
+            if ([401, 403].includes(response.status)) { location.href = '/login.html'; throw new Error('Sign in as an administrator to generate reports.'); }
+            if (!response.ok) throw new Error(data.message || 'Unable to generate report.');
+            return data;
+        }
+        function renderPreview(report) {
+            document.getElementById('previewTitle').textContent = `${report.title} preview`;
+            document.getElementById('previewMeta').textContent = `${report.rows.length.toLocaleString()} records · Generated ${new Date(report.generatedAt).toLocaleString()}`;
+            document.getElementById('previewHead').innerHTML = `<tr>${report.columns.map(column => `<th class="whitespace-nowrap px-4 py-3 font-semibold">${esc(column)}</th>`).join('')}</tr>`;
+            document.getElementById('previewRows').innerHTML = report.rows.length ? report.rows.slice(0, 100).map(row => `<tr>${report.columns.map(column => `<td class="max-w-64 whitespace-nowrap px-4 py-3 text-slate-700">${esc(row[column])}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${report.columns.length}" class="px-5 py-10 text-center text-slate-400">No records found for these filters.</td></tr>`;
+            document.getElementById('previewMeta').textContent += report.rows.length > 100 ? ' · Preview limited to first 100 rows' : '';
+            previewSection.classList.remove('hidden');
+        }
+        function csvCell(value) {
+            let text = String(value ?? '');
+            if (/^[=+@\-\t\r]/.test(text)) text = `'${text}`;
+            return `"${text.replace(/"/g, '""')}"`;
+        }
+        function downloadExcel(report) {
+            const lines = [report.columns, ...report.rows.map(row => report.columns.map(column => row[column]))]
+                .map(row => row.map(csvCell).join(',')).join('\r\n');
+            const blob = new Blob([`\uFEFF${lines}`], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.download = `${report.type}-${today}.csv`;
+            anchor.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        function printPdf(report, printWindow) {
+            if (!printWindow) throw new Error('Allow pop-ups to create the PDF print view.');
+            const head = report.columns.map(column => `<th>${esc(column)}</th>`).join('');
+            const body = report.rows.length ? report.rows.map(row => `<tr>${report.columns.map(column => `<td>${esc(row[column])}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${report.columns.length}">No records found for these filters.</td></tr>`;
+            printWindow.document.open();
+            printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(report.title)}</title><style>body{font:12px Arial,sans-serif;color:#172033;padding:28px}h1{font-size:20px;margin:0 0 6px}.meta{color:#667085;margin-bottom:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d8dee9;padding:7px;text-align:left;vertical-align:top}th{background:#eef1f7}tr:nth-child(even){background:#fafbfc}@media print{body{padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style>    </head><body><h1>${esc(report.title)}</h1><p class="meta">${esc(report.filterNote)} · ${report.rows.length} records · Generated ${esc(new Date(report.generatedAt).toLocaleString())}</p><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><script>window.addEventListener('load',()=>window.print())<\/script></body></html>`);
+            printWindow.document.close();
+        }
+        async function exportReport(type, format) {
+            const printWindow = format === 'pdf' ? window.open('', '_blank') : null;
+            try {
+                const report = await fetchReport(type);
+                if (format === 'excel') downloadExcel(report);
+                else printPdf(report, printWindow);
+                showMessage(`${report.title} ${format === 'pdf' ? 'print view opened. Choose Save as PDF in the print dialog.' : 'downloaded as an Excel-compatible CSV file.'}`, true);
+            } catch (error) { if (printWindow) printWindow.close(); showMessage(error.message); }
+        }
+        document.querySelectorAll('[data-export]').forEach(button => button.addEventListener('click', () => exportReport(button.dataset.export, button.dataset.format)));
+        document.getElementById('filterForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            previewSection.classList.add('hidden');
+            try { renderPreview(await fetchReport('staff-list')); }
+            catch (error) { previewSection.classList.add('hidden'); showMessage(error.message); }
+        });
+        document.getElementById('reportSearch').addEventListener('input', event => {
+            const query = event.target.value.trim().toLowerCase();
+            const rows = [...document.querySelectorAll('#previewRows tr')];
+            rows.forEach(row => { row.classList.toggle('hidden', Boolean(query) && !row.textContent.toLowerCase().includes(query)); });
+        });
+        async function loadDepartments() {
+            const response = await fetch('/api/reports/options', { credentials: 'same-origin' });
+            const data = await parseResponse(response);
+            if ([401, 403].includes(response.status)) { location.href = '/login.html'; return; }
+            if (!response.ok) throw new Error(data.message || 'Unable to load departments.');
+            departmentFilter.innerHTML = '<option value="">All departments</option>' + (data.departments || []).map(item => `<option value="${Number(item.department_id)}">${esc(item.department_name)}</option>`).join('');
+        }
+        document.getElementById('menuBtn').addEventListener('click', () => { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebarOverlay').classList.remove('hidden'); });
+        document.getElementById('sidebarOverlay').addEventListener('click', () => { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebarOverlay').classList.add('hidden'); });
+        document.getElementById('logoutBtn').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                const response = await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                if (!response.ok) throw new Error('Could not log out. Please try again.');
+                location.href = '/login.html';
+            } catch (error) {
+                showMessage(error.message || 'Could not log out. Please try again.');
+                button.disabled = false;
+            }
+        });
+        loadDepartments().catch(error => showMessage(error.message));
+    </script>
+</body>
+</html>
