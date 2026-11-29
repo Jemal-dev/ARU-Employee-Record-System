@@ -41,6 +41,7 @@ Thumbs.db
 # Database dumps and exports (keep reviewed source schemas trackable)
 *.sql
 !/database/schema.sql
+!/database/organizational-seed.sql
 *.sql.gz
 *.sql.zip
 *.sql.7z
@@ -92,6 +93,7 @@ employee-documents/
 /backend/create-admin.js
 /backend/reset-admin-password.js
 /backend/test-db.js
+/backend/scripts/provision-demo-accounts.js
 /backend/migrations/separateEmployeeEmails.js
 /documentation/employee-email-migration.md
 

@@ -86,6 +86,7 @@
         const palette = ['bg-[#162754] text-white', 'bg-teal-600 text-white', 'bg-[#F2B040] text-[#16214A]'];
         let departments = [];
         let units = [];
+        let editingDepartmentId = null;
         const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
         function displayUnitName(item) {
@@ -109,7 +110,7 @@
                 const count = Number(item.staff_count || 0);
                 const width = Math.max(0, Math.min(count / maxStaff * 100, 100));
                 const barColor = ['bg-[#162754]', 'bg-teal-600', 'bg-[#E6A12B]'][index % 3];
-                return `<article class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${palette[index % palette.length]} text-sm font-bold shadow-sm">${esc(initials)}</span><h2 class="line-clamp-2 min-w-0 text-base font-bold leading-snug text-slate-900" title="${esc(item.department_name)}">${esc(item.department_name)}</h2></div><div class="mt-5 flex items-baseline gap-2"><span class="text-3xl font-extrabold tracking-tight text-slate-900">${count.toLocaleString()}</span><span class="text-sm text-slate-500">staff</span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${barColor}" style="width:${width}%"></div></div><div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3"><p class="truncate text-sm text-slate-600"><span class="font-semibold text-slate-800">Head:</span> ${esc(item.head_name || 'Not assigned')}</p><button type="button" data-edit-head="${Number(item.department_id)}" class="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">Edit head</button></div></article>`;
+                return `<article class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${palette[index % palette.length]} text-sm font-bold shadow-sm">${esc(initials)}</span><h2 class="line-clamp-2 min-w-0 text-base font-bold leading-snug text-slate-900" title="${esc(item.department_name)}">${esc(item.department_name)}</h2></div><div class="mt-5 flex items-baseline gap-2"><span class="text-3xl font-extrabold tracking-tight text-slate-900">${count.toLocaleString()}</span><span class="text-sm text-slate-500">staff</span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${barColor}" style="width:${width}%"></div></div><div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3"><p class="truncate text-sm text-slate-600"><span class="font-semibold text-slate-800">Head:</span> ${esc(item.head_name || 'Not assigned')}</p><div class="flex shrink-0 gap-1"><button type="button" data-edit-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">Edit</button><button type="button" data-delete-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-50">Delete</button></div></div></article>`;
             }).join('');
         }
 
@@ -143,34 +144,44 @@
             unitSelect.innerHTML = '<option value="">Choose an organizational unit</option>' + units.map(unit => `<option value="${Number(unit.unit_id)}">${esc(displayUnitName(unit))} · ${esc(unit.unit_type)}</option>`).join('');
         }
 
-        function openModal() {
+        function openModal(department = null) {
             form.reset();
+            editingDepartmentId = department ? Number(department.department_id) : null;
+            document.getElementById('modalTitle').textContent = department ? 'Edit department' : 'New department';
+            document.getElementById('saveDepartment').textContent = department ? 'Save changes' : 'Save department';
             formMessage.classList.add('hidden');
+            if (department) {
+                form.elements.department_name.value = department.department_name || '';
+                form.elements.unit_id.value = String(department.unit_id || '');
+                form.elements.head_name.value = department.head_name || '';
+                form.elements.description.value = department.description || '';
+            }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             form.elements.department_name.focus();
         }
-        function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); editingDepartmentId = null; }
         document.getElementById('openModal').addEventListener('click', openModal);
         document.getElementById('closeModal').addEventListener('click', closeModal);
         document.getElementById('cancelModal').addEventListener('click', closeModal);
         modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
         search.addEventListener('input', renderDepartments);
         grid.addEventListener('click', async event => {
-            const button = event.target.closest('[data-edit-head]');
-            if (!button) return;
-            const department = departments.find(item => Number(item.department_id) === Number(button.dataset.editHead));
+            const editButton = event.target.closest('[data-edit-department]');
+            const deleteButton = event.target.closest('[data-delete-department]');
+            if (!editButton && !deleteButton) return;
+            const departmentId = Number((editButton || deleteButton).dataset.editDepartment || (editButton || deleteButton).dataset.deleteDepartment);
+            const department = departments.find(item => Number(item.department_id) === departmentId);
             if (!department) return;
-            const headName = window.prompt(`Department head for ${department.department_name}:`, department.head_name || '');
-            if (headName === null) return;
+            if (editButton) { openModal(department); return; }
+            if (!window.confirm(`Delete ${department.department_name}? Departments with assigned employees cannot be deleted.`)) return;
             try {
-                const response = await fetch(`/api/departments/${Number(department.department_id)}/head`, {
-                    method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
-                    body: JSON.stringify({ head_name: headName.trim() })
+                const response = await fetch(`/api/departments/${departmentId}`, {
+                    method: 'DELETE', credentials: 'same-origin'
                 });
                 const result = await parseResponse(response);
                 if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
-                if (!response.ok) throw new Error(result.message || 'Unable to save the department head.');
+                if (!response.ok) throw new Error(result.message || 'Unable to delete the department.');
                 await loadDepartments();
             } catch (error) {
                 pageMessage.textContent = error.message;
@@ -185,8 +196,8 @@
             button.textContent = 'Saving...';
             formMessage.classList.add('hidden');
             try {
-                const response = await fetch('/api/departments', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+                const response = await fetch(editingDepartmentId ? `/api/departments/${editingDepartmentId}` : '/api/departments', {
+                    method: editingDepartmentId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
                     body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
                 });
                 const result = await parseResponse(response);
@@ -197,7 +208,7 @@
             } catch (error) {
                 formMessage.textContent = error.message;
                 formMessage.className = 'mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
-            } finally { button.disabled = false; button.textContent = 'Save department'; }
+            } finally { button.disabled = false; button.textContent = editingDepartmentId ? 'Save changes' : 'Save department'; }
         });
 
         document.getElementById('menuBtn').addEventListener('click', () => {

@@ -416,20 +416,19 @@
 <div id="dashboardMainRow">
 
 
-                <!-- LEFT: STAFF BY COLLEGE -->
+                <!-- LEFT: STAFF BY DEPARTMENT -->
                 <div class="dashboard-glass min-w-0 rounded-2xl border p-5 sm:p-6">
 
                     <div class="mb-5 flex items-center justify-between gap-3 border-b border-blue-100 pb-4">
                         <div class="flex min-w-0 items-center gap-3">
                             <span class="dashboard-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 19h3V9H4v10Zm6 0h4V4h-4v15Zm7 0h3v-7h-3v7Z"/></svg></span>
-                            <div class="min-w-0"><h2 class="text-base font-bold text-[#10275A]">Staff by department</h2><p class="mt-1 text-xs text-slate-500">Employees across departments</p></div>
+                            <div class="min-w-0"><h2 class="text-base font-bold text-[#10275A]">Staff by department</h2><p class="mt-1 text-xs text-slate-500">Employee headcount across departments</p></div>
                         </div>
-                        <span class="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">Top 6</span>
+                        <span id="departmentCountBadge" class="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">Departments</span>
                     </div>
 
 
-                    <!-- College Chart -->
-                    <div id="collegeChart" class="department-chart" aria-live="polite"><p class="py-8 text-center text-sm text-slate-500">Loading department data...</p></div>
+                    <div id="departmentChart" class="department-chart" aria-label="Staff count by department" aria-live="polite"><p class="py-8 text-center text-sm text-slate-500">Loading department data...</p></div>
 
                 </div>
 
@@ -1179,26 +1178,27 @@
         }
 
         function renderDepartmentChart(departments) {
-            const target = document.getElementById('collegeChart');
-            const rows = departments.filter(item => Number(item.total_employees) > 0).slice(0, 6);
-            if (!rows.length) {
-                target.innerHTML = '<p class="py-8 text-center text-sm text-slate-500">No department records available.</p>';
+            const target = document.getElementById('departmentChart');
+            const items = departments
+                .map(item => ({
+                    department_name: String(item.department_name || ''),
+                    total_employees: Math.max(0, Number(item.total_employees) || 0)
+                }))
+                .filter(item => item.department_name)
+                .sort((a, b) => b.total_employees - a.total_employees || a.department_name.localeCompare(b.department_name));
+            document.getElementById('departmentCountBadge').textContent = `${formatNumber(items.length)} departments`;
+            if (!items.length) {
+                target.className = 'department-chart';
+                target.innerHTML = '<p class="py-8 text-center text-sm text-slate-500">No department data is available.</p>';
                 return;
             }
-            const max = Math.max(...rows.map(item => Number(item.total_employees)));
-            const colors = ['#1473F7', '#11A879', '#8549E8', '#F2A52B', '#0EB4B7', '#E64C59'];
-            target.className = 'space-y-2';
-            const columns = rows.map((item, index) => {
-                const value = Number(item.total_employees);
-                const name = escapeHtml(item.department_name);
-                const height = Math.max(value / max * 68, 4);
-                return `<div class="flex h-full min-w-0 flex-col items-center justify-end gap-1.5"><span class="text-[11px] font-semibold tabular-nums text-[#10275A]">${formatNumber(value)}</span><div class="w-[68%] max-w-14 rounded-t-md shadow-sm" title="${name}: ${formatNumber(value)} employees" style="height:${height}%;background:${colors[index % colors.length]}"></div></div>`;
+            const maxEmployees = Math.max(1, ...items.map(item => item.total_employees));
+            const rows = items.map((item, index) => {
+                const percent = Math.round(item.total_employees / maxEmployees * 100);
+                return `<div class="space-y-1.5 py-1.5"><div class="flex min-w-0 items-center justify-between gap-3"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[11px] font-bold text-blue-700">${index + 1}</span><p class="truncate text-xs font-semibold text-slate-700" title="${escapeHtml(item.department_name)}">${escapeHtml(item.department_name)}</p></div><span class="shrink-0 rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-bold tabular-nums text-[#10275A]">${formatNumber(item.total_employees)}</span></div><div class="ml-[38px] h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="${escapeHtml(item.department_name)} staff count" aria-valuemin="0" aria-valuemax="${maxEmployees}" aria-valuenow="${item.total_employees}"><div class="h-full rounded-full bg-gradient-to-r from-blue-700 to-sky-400 transition-all" style="width:${percent}%"></div></div></div>`;
             }).join('');
-            const labels = rows.map(item => {
-                const name = escapeHtml(item.department_name);
-                return `<span class="min-w-0 text-center text-[10px] font-medium leading-4 text-slate-600" title="${name}">${name}</span>`;
-            }).join('');
-            target.innerHTML = `<div class="department-chart-plot h-[205px] border-b border-slate-300 px-2 pt-2">${columns}</div><div class="grid grid-cols-3 gap-x-2 sm:grid-cols-6">${labels}</div>`;
+            target.className = 'max-h-[420px] space-y-1 overflow-y-auto pr-1';
+            target.innerHTML = `<p class="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Ranked by employee count</p>${rows}`;
         }
 
         function renderStatusChart(statuses, total) {
