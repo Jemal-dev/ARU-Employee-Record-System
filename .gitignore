@@ -97,13 +97,13 @@ employee-documents/
 /backend/migrations/separateEmployeeEmails.js
 /documentation/employee-email-migration.md
 
-# Historical root-level app is retained locally; publish only backend/server.js.
+# Legacy root-level app files remain local; index.js is the Vercel app adapter.
 /server.js
 /db.js
 /seed.js
 /middleware/
 /routes/
 /public/
-/package.json
-/package-lock.json
+!/package.json
+!/package-lock.json
 /.env.example

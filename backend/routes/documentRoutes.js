@@ -1,9 +1,10 @@
 const express = require('express');
 const db = require('../config/database');
 const { requireRole } = require('../middleware/authMiddleware');
+const { maxDocumentBytes } = require('../config/uploadLimits');
 
 const router = express.Router();
-const maxFileBytes = 5 * 1024 * 1024;
+const maxFileBytes = maxDocumentBytes;
 const allowedTypes = ['Contract', 'Education', 'ID', 'Leave', 'Other'];
 
 function decodeDocument(dataUrl) {
@@ -11,7 +12,7 @@ function decodeDocument(dataUrl) {
     const match = dataUrl.match(/^data:(application\/pdf|image\/(?:jpeg|png));base64,([A-Za-z0-9+/]+={0,2})$/);
     if (!match) return { error: 'Only PDF, JPG, and PNG files are allowed.' };
     const data = Buffer.from(match[2], 'base64');
-    if (!data.length || data.length > maxFileBytes) return { error: 'The file must be 5 MB or smaller.' };
+    if (!data.length || data.length > maxFileBytes) return { error: `The file must be ${maxFileBytes / 1024 / 1024} MB or smaller.` };
     const mime = match[1];
     const validPdf = mime === 'application/pdf' && data.subarray(0, 5).toString() === '%PDF-';
     const validJpeg = mime === 'image/jpeg' && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff;
@@ -32,7 +33,7 @@ router.get('/options', requireRole('admin'), async (req, res) => {
              FROM employees WHERE employment_status <> 'Inactive'
              ORDER BY last_name, first_name`
         );
-        return res.json({ status: 'success', employees });
+        return res.json({ status: 'success', employees, maxFileBytes });
     } catch (error) {
         console.error('Document employee options error:', error.code || error.message);
         return res.status(500).json({ status: 'error', message: 'Unable to load employees.' });

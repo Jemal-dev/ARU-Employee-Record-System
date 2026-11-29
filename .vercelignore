@@ -1,0 +1,3 @@
+# Vercel public static output must never contain private application pages.
+public/*.html
+public/**/*.html

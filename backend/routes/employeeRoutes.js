@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../config/database');
 const { requireRole } = require('../middleware/authMiddleware');
+const { maxDocumentBytes, maxCombinedEmployeeFilesBytes } = require('../config/uploadLimits');
 
 const router = express.Router();
 
@@ -54,8 +55,8 @@ function decodeEmployeeDocument(dataUrl) {
     const match = dataUrl.match(/^data:(application\/pdf|image\/(?:jpeg|png));base64,([A-Za-z0-9+/]+={0,2})$/);
     if (!match) return { document: null, error: 'Choose a PDF, JPG, or PNG document.' };
     const data = Buffer.from(match[2], 'base64');
-    if (!data.length || data.length > 5 * 1024 * 1024) {
-        return { document: null, error: 'The document must be 5 MB or smaller.' };
+    if (!data.length || data.length > maxDocumentBytes) {
+        return { document: null, error: `The document must be ${maxDocumentBytes / 1024 / 1024} MB or smaller.` };
     }
     const mime = match[1];
     const isJpeg = mime === 'image/jpeg' && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff;
@@ -70,7 +71,7 @@ router.get('/options', requireRole('admin'), async (req, res) => {
         const [departments] = await db.promise().query(
             'SELECT department_id, department_name FROM departments ORDER BY department_name'
         );
-        return res.json({ status: 'success', departments });
+        return res.json({ status: 'success', departments, maxDocumentBytes, maxCombinedEmployeeFilesBytes });
     } catch (error) {
         console.error('Employee form options error:', error.code || error.message);
         return res.status(500).json({ status: 'error', message: 'Unable to load departments.' });
@@ -213,6 +214,9 @@ router.post('/', requireRole('admin'), async (req, res) => {
     if (photoError) return res.status(400).json({ status: 'error', message: photoError });
     const { document, error: documentError } = decodeEmployeeDocument(document_data);
     if (documentError) return res.status(400).json({ status: 'error', message: documentError });
+    if ((photo?.data.length || 0) + (document?.data.length || 0) > maxCombinedEmployeeFilesBytes) {
+        return res.status(400).json({ status: 'error', message: 'The combined photo and document size is too large for one request.' });
+    }
 
     const connection = await db.promise().getConnection();
     try {
@@ -314,6 +318,9 @@ router.put('/:employeeId', requireRole('admin'), async (req, res) => {
     if (photoError) return res.status(400).json({ status: 'error', message: photoError });
     const { document, error: documentError } = decodeEmployeeDocument(document_data);
     if (documentError) return res.status(400).json({ status: 'error', message: documentError });
+    if ((photo?.data.length || 0) + (document?.data.length || 0) > maxCombinedEmployeeFilesBytes) {
+        return res.status(400).json({ status: 'error', message: 'The combined photo and document size is too large for one request.' });
+    }
     const connection = await db.promise().getConnection();
     try {
         await connection.beginTransaction();

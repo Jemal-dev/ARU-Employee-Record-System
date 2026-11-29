@@ -1,27 +1,36 @@
 # Security notes
 
-This is a source review, not a security certification. The project is for synthetic-data demonstration and is not approved for real employee records or public production use.
+This is an implementation review, not a security certification. Use only synthetic demonstration records. Do not connect the application to real university employee data.
 
-## Controls present in the canonical application
+## Database transport security
 
-- Passwords are stored using bcrypt hashes; authentication, email verification, and recovery are implemented through the canonical auth routes and services.
-- Session-backed authentication and role checks protect private pages and API routes.
-- State-changing API requests require a session-bound CSRF token; the frontend receives a shared wrapper for requests.
-- Helmet security headers are enabled. Production mode requires HTTPS origin and a sufficiently long session secret and sets secure session cookies.
-- Authentication and registration use rate limiting. The limiter is in-process and resets on restart, so it is not sufficient for multi-instance deployment.
-- The canonical server is same-origin and does not enable CORS. CSP is currently disabled because pages use inline code and CDN assets.
-- `.gitignore` excludes environment files, common secret/key formats, database dumps, dependencies, and local upload/storage directories. Verify the actual commit candidate list before every publication.
-- The demo provisioning utility uses explicit allowlist checks, an interactive hidden password prompt, bcrypt, and a transaction. It is intended only for its named synthetic demo database.
+`backend/config/databaseTls.js` builds MySQL2 TLS options from `DB_SSL_CA`. In production the CA is required, PEM escapes are normalized, invalid CA data is rejected, and both `rejectUnauthorized` and `verifyIdentity` are true. The application pool is passed to `express-mysql-session` as its existing connection pool so sessions reuse the same verified TLS connection. No certificate contents or credentials are logged.
+
+Local development without `DB_SSL_CA` continues to use a non-TLS connection. If a local CA is supplied, TLS verification is enabled there too. Production must never omit the CA or disable verification.
+
+## Sessions
+
+The app uses persistent `express-mysql-session` sessions. Cookies retain `HttpOnly` and `SameSite=Lax`; `Secure` is enabled when `NODE_ENV=production`. Existing 30-minute default/session-settings behavior and the 30-day remember-me maximum are retained. `createDatabaseTable` is disabled, and the runtime checks for `sessions` before it starts. The table is part of `database/schema.sql`; the runtime database account needs SELECT/INSERT/UPDATE/DELETE access but no CREATE TABLE privilege for sessions. See [Installation](INSTALLATION.md) for the table definition/setup.
+
+The session store is `express-mysql-session` 3.0.3. Its MySQL2 option mapper omits `ssl`, so giving it a separate host/user configuration would create a pool without the app's TLS options. Passing the already TLS-configured pool avoids that path.
+
+## Request and error controls
+
+- Unsafe `/api` methods use a session-bound CSRF token checked in constant time.
+- Authenticated page and API access is role-checked.
+- A centralized error handler now maps known HTTP statuses, returns generic API/text errors, and logs only a status, method, route template, and safe diagnostic code/name. It never logs error messages, SQL, stack traces, request bodies, or credentials.
+- Helmet is enabled and production HSTS is configured. Content Security Policy remains disabled because pages contain inline scripts/styles and external CDN assets; remove or nonce/bundle these before enforcing CSP.
+- Rate limits remain in an in-process map. They reset on restart and do not coordinate between instances. Use shared/distributed storage or managed edge protection before public or multi-instance operation.
+- Configure `TRUST_PROXY_HOPS` to the exact trusted reverse-proxy count. A wrong value can invalidate client IP-based throttling assumptions.
 
 ## Remaining risks
 
-- Owner-reported isolated integration and demo login checks are useful evidence, not a security audit or production certification.
-- SMTP delivery, public hosting, managed database behavior, multi-instance sessions/rate limits, and disaster recovery have not been validated.
-- Review authorization and CSRF in the final target environment, including direct URLs, all roles, session renewal/expiry, and every state-changing endpoint.
-- CSRF does not protect against same-origin XSS; CSP remains disabled.
-- Settings exports and document/photo records may contain sensitive data. Treat exports and uploads as private and restrict access and retention.
-- No license file is present; confirm the intended license before inviting reuse.
+- No live database TLS handshake was performed. Unit tests verify config construction and fail-closed settings, not provider certificate behavior.
+- Existing application/database tests were run against MariaDB 10.4.32 per the project owner. MySQL 8.4 compatibility has not been tested.
+- Session DDL, least-privilege grants, multi-instance rate limits, CSP, SMTP delivery, public ingress, backups/restores, and incident response require target-environment validation.
+- Demo account addresses use `.invalid`; they cannot receive verification or recovery mail. Never publish their passwords.
+- Uploaded documents are stored as database BLOBs. Protect database exports and backups as sensitive files; malware scanning and content-disarm are not implemented.
 
-## GitHub handling
+## Environment secrets
 
-Never publish `.env` files, passwords, password hashes, reset/verification tokens, private keys, database backups/exports, real employee data, private uploads, or local database connection details. Check both tracked diffs and untracked files before staging. If a secret was previously committed, rotate it; deleting it from the current tree does not remove it from Git history.
+Production configuration includes `DB_SSL_CA` in addition to database credentials, `SESSION_SECRET`, `NODE_ENV=production`, `APP_ORIGIN`, and the accurately configured `TRUST_PROXY_HOPS`. Store values in the hosting secret manager. Never commit `.env`, certificates/private keys, DB passwords, session secrets, account passwords, password hashes, or exports.

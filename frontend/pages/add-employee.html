@@ -106,7 +106,7 @@
                         <label for="documentFile" class="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center hover:border-[#B78527] hover:bg-amber-50/40">
                             <span class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-[#162754] shadow-sm">↑</span>
                             <span class="text-sm font-semibold text-slate-800">Choose a document</span>
-                            <span id="documentFileName" class="mt-1 text-xs text-slate-500">PDF, JPG or PNG · max 5 MB</span>
+                            <span id="documentFileName" class="mt-1 text-xs text-slate-500">PDF, JPG or PNG · max 3 MB</span>
                         </label>
                         <input id="documentFile" name="document_file" type="file" accept="application/pdf,image/jpeg,image/png" class="sr-only">
                         <button id="removeDocument" type="button" class="mt-3 hidden text-xs font-semibold text-rose-600 hover:underline">Remove selected document</button>
@@ -158,6 +158,8 @@
         let photoData = null;
         let documentData = null;
         let documentName = null;
+        let maxDocumentBytes = 3 * 1024 * 1024;
+        let maxCombinedFileBytes = 3 * 1024 * 1024;
 
         function showMessage(text, error = true) {
             message.textContent = text;
@@ -235,6 +237,11 @@
                 showMessage('The photo must be 2 MB or smaller.');
                 return;
             }
+            if (file.size + (documentFile.files[0]?.size || 0) > maxCombinedFileBytes) {
+                photoFile.value = '';
+                showMessage('The combined photo and document size is too large for one request.');
+                return;
+            }
             const reader = new FileReader();
             reader.onload = () => {
                 photoData = reader.result;
@@ -266,9 +273,14 @@
                 showMessage('Choose a PDF, JPG, or PNG document.');
                 return;
             }
-            if (file.size > 5 * 1024 * 1024) {
+            if (file.size > maxDocumentBytes) {
                 documentFile.value = '';
-                showMessage('The document must be 5 MB or smaller.');
+                showMessage(`The document must be ${maxDocumentBytes / 1024 / 1024} MB or smaller.`);
+                return;
+            }
+            if (file.size + (photoFile.files[0]?.size || 0) > maxCombinedFileBytes) {
+                documentFile.value = '';
+                showMessage('The combined photo and document size is too large for one request.');
                 return;
             }
             const reader = new FileReader();
@@ -287,7 +299,7 @@
             documentData = null;
             documentName = null;
             documentFile.value = '';
-            documentFileName.textContent = 'PDF, JPG or PNG · max 5 MB';
+            documentFileName.textContent = `PDF, JPG or PNG · max ${maxDocumentBytes / 1024 / 1024} MB`;
             removeDocumentButton.classList.add('hidden');
         });
 
@@ -307,6 +319,9 @@
                 const result = responseText ? JSON.parse(responseText) : {};
                 if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
                 if (!response.ok) throw new Error(result.message || `Unable to load departments (HTTP ${response.status}).`);
+                maxDocumentBytes = Number(result.maxDocumentBytes) || maxDocumentBytes;
+                maxCombinedFileBytes = Number(result.maxCombinedEmployeeFilesBytes) || maxCombinedFileBytes;
+                documentFileName.textContent = `PDF, JPG or PNG · max ${maxDocumentBytes / 1024 / 1024} MB`;
                 departmentSelect.innerHTML = '<option value="">Select a department</option>' + result.departments.map(department => `<option value="${Number(department.department_id)}">${escapeHtml(department.department_name)}</option>`).join('');
                 if (!result.departments.length) throw new Error('There are no departments in the database yet. Add a department before adding an employee.');
             } catch (error) {

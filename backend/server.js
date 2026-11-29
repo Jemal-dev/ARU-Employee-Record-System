@@ -5,15 +5,13 @@ const helmet = require('helmet');
 const session = require('express-session');
 const MySQLStore = require('express-mysql-session')(session);
 
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-
 const isProduction = process.env.NODE_ENV === 'production';
-const proxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
+const proxyHops = Number(process.env.TRUST_PROXY_HOPS || (process.env.VERCEL ? '1' : 0));
 if (!Number.isInteger(proxyHops) || proxyHops < 0) {
     throw new Error('TRUST_PROXY_HOPS must be a non-negative integer.');
 }
 if (isProduction) {
-    const required = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'SESSION_SECRET', 'APP_ORIGIN'];
+    const required = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'DB_SSL_CA', 'SESSION_SECRET', 'APP_ORIGIN'];
     const missing = required.filter(key => !process.env[key]);
     if (missing.length) throw new Error(`Missing required production configuration: ${missing.join(', ')}.`);
     if (Buffer.byteLength(process.env.SESSION_SECRET, 'utf8') < 32) {
@@ -25,6 +23,9 @@ if (isProduction) {
 }
 
 const db = require('./config/database');
+const { buildSessionOptions, createPersistentSessionStore } = require('./config/sessionConfig');
+const { maxRequestJsonBytes } = require('./config/uploadLimits');
+const { errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -48,15 +49,10 @@ const {
     requireRole
 } = require('./middleware/authMiddleware');
 
-// MySQL session storage configuration
-const sessionStore = new MySQLStore({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    connectionLimit: 10
-});
+// Share the TLS-configured application pool: express-mysql-session 3.0.3
+// filters out its own `ssl` option, so it cannot safely create another pool.
+const sessionStore = createPersistentSessionStore(MySQLStore, db);
+let appInitialization;
 
 // Same-origin frontend and API: CORS is intentionally not enabled.
 app.set('trust proxy', proxyHops);
@@ -67,28 +63,30 @@ app.use(helmet({
     strictTransportSecurity: isProduction ? { maxAge: 31536000 } : false
 }));
 
-app.use(express.json({ limit: '10mb' }));
+// Vercel's default function request limit is 4.5 MiB. Leave room for JSON
+// metadata and base64 encoding of the app's supported file uploads.
+app.use(express.json({ limit: maxRequestJsonBytes }));
 app.use(express.urlencoded({ extended: true }));
 const frontendRoot = path.join(__dirname, '..', 'frontend');
-app.use('/assets', express.static(path.join(frontendRoot, 'assets')));
-app.use('/css', express.static(path.join(frontendRoot, 'css')));
-app.use('/js', express.static(path.join(frontendRoot, 'js')));
+const assetRoot = process.env.VERCEL
+    ? path.join(__dirname, '..', 'public')
+    : frontendRoot;
+app.use('/assets', express.static(path.join(assetRoot, 'assets')));
+app.use('/css', express.static(path.join(assetRoot, 'css')));
+app.use('/js', express.static(path.join(assetRoot, 'js')));
 
 // Session configuration
-app.use(session({
-    name: 'aru.sid',
+// Vercel imports this app without the local listener startup path. Hold each
+// request until database-backed session storage has been verified.
+app.use((req, res, next) => {
+    initializeApplication().then(() => next(), next);
+});
+
+app.use(session(buildSessionOptions({
     store: sessionStore,
     secret: process.env.SESSION_SECRET,
-
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: isProduction,
-        maxAge: 30 * 60 * 1000
-    }
-}));
+    nodeEnv: process.env.NODE_ENV
+})));
 
 // Apply the administrator-configured timeout to each authenticated session.
 app.use((req, res, next) => {
@@ -378,22 +376,45 @@ app.get('/api/health', async (req, res) => {
     }
 });
 
-// Start server after session storage is ready
-sessionStore.onReady()
-    .then(async () => {
-        console.log('MySQL session storage connected successfully.');
+// Keep unmatched paths and rejected async handlers inside a generic response
+// boundary. Route-specific handlers keep their existing response bodies.
+app.use((req, res, next) => {
+    const error = new Error('Not found');
+    error.status = 404;
+    next(error);
+});
+app.use(errorHandler);
 
-        try {
-            await loadSettings();
-        } catch (error) {
-            console.error('Settings table is unavailable; using defaults. Run the settings migration.', error.code || error.message);
-        }
+function initializeApplication() {
+    if (!appInitialization) {
+        appInitialization = (async () => {
+            await sessionStore.onReady();
+            // Session table creation is disabled for the app account. Verify
+            // the DBA-provisioned table before serving requests.
+            await db.promise().query('SELECT session_id FROM sessions LIMIT 0');
+            try {
+                await loadSettings();
+            } catch (error) {
+                console.error('Settings table is unavailable; using defaults. Run the settings migration.', error.code || 'database unavailable');
+            }
+        })();
+    }
+    return appInitialization;
+}
 
-        app.listen(PORT, () => {
+async function startServer() {
+    await initializeApplication();
+    return new Promise((resolve, reject) => {
+        const listener = app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
+            resolve(listener);
         });
-    })
-    .catch((error) => {
-        console.error('Session storage error:', error.message);
-        process.exit(1);
+        listener.once('error', reject);
     });
+}
+
+// Vercel imports the Express application as a function. The local launcher
+// performs readiness checks and opens the listener separately.
+app.initializeApplication = initializeApplication;
+app.startServer = startServer;
+module.exports = app;

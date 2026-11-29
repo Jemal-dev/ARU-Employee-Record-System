@@ -32,7 +32,7 @@
                 <div class="mt-3 flex flex-wrap items-center gap-3">
                     <label for="documentFile" class="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50">Choose PDF or image</label>
                     <input id="documentFile" type="file" accept="application/pdf,image/jpeg,image/png" class="sr-only">
-                    <span id="documentFileName" class="text-xs text-slate-500">Optional · PDF, JPG or PNG · max 5 MB</span>
+                    <span id="documentFileName" class="text-xs text-slate-500">Optional · PDF, JPG or PNG · max 3 MB</span>
                     <button id="removeDocument" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline">Cancel document change</button>
                 </div>
             </section>
@@ -80,6 +80,8 @@
         let existingPhotoUrl = null;
         let documentData = null;
         let documentName = null;
+        let maxDocumentBytes = 3 * 1024 * 1024;
+        let maxCombinedFileBytes = 3 * 1024 * 1024;
 
         function showMessage(text, type = 'error') {
             message.textContent = text;
@@ -106,6 +108,9 @@
                 if ([optionsResponse.status, employeeResponse.status].some(status => status === 401 || status === 403)) { location.href = '/login.html'; return; }
                 const [options, employeeResult] = await Promise.all([getJson(optionsResponse), getJson(employeeResponse)]);
                 if (!optionsResponse.ok) throw new Error(options.message || 'Unable to load departments.');
+                maxDocumentBytes = Number(options.maxDocumentBytes) || maxDocumentBytes;
+                maxCombinedFileBytes = Number(options.maxCombinedEmployeeFilesBytes) || maxCombinedFileBytes;
+                documentFileName.textContent = `Optional · PDF, JPG or PNG · max ${maxDocumentBytes / 1024 / 1024} MB`;
                 if (!employeeResponse.ok) throw new Error(employeeResult.message || 'Unable to load employee details.');
                 const departmentSelect = form.elements.department_id;
                 departmentSelect.innerHTML = '<option value="">Select a department</option>' + options.departments.map(department => `<option value="${Number(department.department_id)}">${String(department.department_name).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}</option>`).join('');
@@ -137,6 +142,11 @@
             if (file.size > 2 * 1024 * 1024) {
                 photoFile.value = '';
                 showMessage('The photo must be 2 MB or smaller.');
+                return;
+            }
+            if (file.size + (documentFile.files[0]?.size || 0) > maxCombinedFileBytes) {
+                photoFile.value = '';
+                showMessage('The combined photo and document size is too large for one request.');
                 return;
             }
             const reader = new FileReader();
@@ -174,9 +184,14 @@
                 showMessage('Choose a PDF, JPG, or PNG document.');
                 return;
             }
-            if (file.size > 5 * 1024 * 1024) {
+            if (file.size > maxDocumentBytes) {
                 documentFile.value = '';
-                showMessage('The document must be 5 MB or smaller.');
+                showMessage(`The document must be ${maxDocumentBytes / 1024 / 1024} MB or smaller.`);
+                return;
+            }
+            if (file.size + (photoFile.files[0]?.size || 0) > maxCombinedFileBytes) {
+                documentFile.value = '';
+                showMessage('The combined photo and document size is too large for one request.');
                 return;
             }
             const reader = new FileReader();
@@ -194,7 +209,7 @@
             documentData = null;
             documentName = null;
             documentFile.value = '';
-            documentFileName.textContent = 'Optional · PDF, JPG or PNG · max 5 MB';
+            documentFileName.textContent = `Optional · PDF, JPG or PNG · max ${maxDocumentBytes / 1024 / 1024} MB`;
             removeDocumentButton.classList.add('hidden');
         });
 

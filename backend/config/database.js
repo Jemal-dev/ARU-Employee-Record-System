@@ -1,8 +1,7 @@
-require('dotenv').config();
-
 const mysql = require('mysql2');
+const { buildDatabaseTlsOptions } = require('./databaseTls');
 
-const db = mysql.createPool({
+const options = {
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
@@ -12,6 +11,11 @@ const db = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
-});
+};
+
+const ssl = buildDatabaseTlsOptions();
+if (ssl) options.ssl = ssl;
+
+const db = mysql.createPool(options);
 
 module.exports = db;

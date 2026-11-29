@@ -221,3 +221,13 @@ CREATE TABLE
         INDEX idx_audit_user_created (user_id, created_at),
         FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE SET NULL
     );
+
+-- Persistent express-mysql-session store. Runtime auto-creation is disabled;
+-- provision this table through schema installation before starting the app.
+CREATE TABLE IF NOT EXISTS sessions (
+    session_id VARCHAR(128) COLLATE utf8mb4_bin NOT NULL,
+    expires INT UNSIGNED NOT NULL,
+    data MEDIUMTEXT COLLATE utf8mb4_bin,
+    PRIMARY KEY (session_id),
+    INDEX idx_sessions_expires (expires)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
