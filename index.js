@@ -1,4 +1,16 @@
 'use strict';
 
-// Vercel imports this Express app. The module does not open an HTTP listener.
-module.exports = require('./backend/server');
+// Import Express directly so Vercel recognizes this root file as the app entry.
+const express = require('express');
+const app = require('./backend/server');
+
+const expressAppMethods = ['handle', 'use', 'listen'];
+if (
+    typeof express !== 'function' ||
+    typeof app !== 'function' ||
+    !expressAppMethods.every(method => typeof app[method] === 'function')
+) {
+    throw new TypeError('backend/server must export an Express-compatible application.');
+}
+
+module.exports = app;
