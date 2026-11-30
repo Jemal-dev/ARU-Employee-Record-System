@@ -107,3 +107,6 @@ employee-documents/
 !/package.json
 !/package-lock.json
 /.env.example
+
+.vercel
+.env*

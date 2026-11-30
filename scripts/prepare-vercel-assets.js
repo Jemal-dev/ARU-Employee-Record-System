@@ -36,8 +36,22 @@ function copyPublicFiles(source, target) {
     }
 }
 
+function removePublicHtmlFiles(directory) {
+    if (!fs.existsSync(directory)) return;
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const entryPath = path.join(directory, entry.name);
+        if (entry.isDirectory()) {
+            removePublicHtmlFiles(entryPath);
+        } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === '.html') {
+            fs.unlinkSync(entryPath);
+        }
+    }
+}
+
 for (const [source, target] of sourceDirectories) {
     copyPublicFiles(path.join(root, source), path.join(root, target));
 }
+
+removePublicHtmlFiles(path.join(root, 'public'));
 
 console.log('Prepared public CSS and JavaScript assets. Private HTML files are excluded.');
