@@ -2,49 +2,43 @@
 
 A Node.js and Express application backed by MariaDB/MySQL. The canonical application entry point is `backend/server.js`; it serves the frontend and JSON API from one origin.
 
-> **Project status:** This is a development and instructor-demo project using synthetic records. It is not an institution-approved or production-ready university system. Do not connect it to real employee records or expose a demo instance publicly.
+> **Deployment status:** A Vercel production deployment exists, and its database health endpoint responds successfully. Full employee workflows, email delivery, and a safe preview environment have not yet been validated. Do not treat this as institution-approved for live HR or payroll data until the required approval, security review, and end-to-end verification are complete.
 
 ## Features
 
 - Employee records and staff self-service, with university email verification and password recovery.
-- Department listing, creation, editing, deletion checks, and organizational-unit assignment.
-- University, college, and school hierarchy with distinct direct and descendant-inclusive employee counts.
+- Department listing, creation, editing, deletion checks, and staff counts by department.
 - Attendance, leave requests, payroll, document access, reports, settings, and role-based administration.
 - Session authentication, role checks, CSRF protection, rate limits, password hashing, and audit events.
 
-The owner reports that isolated MariaDB 10.4.32 migration/fresh-install checks and application integration checks passed, and that manual demo administrator/staff login and staff role restrictions passed. Those results are not a production certification. See [Deployment](documentation/DEPLOYMENT.md) and [Security](documentation/SECURITY.md) for remaining limits.
+The automated test suite covers selected security controls; it is not a full feature regression suite. See [Deployment](documentation/DEPLOYMENT.md) for the current Vercel setup and remaining release requirements.
 
-## Organizational data
+## Department data
 
-The approved hierarchy consists of Arsi University, five colleges, School of Law directly under the University, and School of Medicine under the College of Health Sciences. The 40 departments are assigned to their approved parent units. School of Medicine has no departments. Postgraduate Diploma in Teaching is stored separately as an unclassified program.
-
-Stable unit IDs are project-owned internal identifiers, not official university IDs. `database/organizational-seed.json` is the shared mapping; use the matching `database/organizational-seed.sql` after the schema for a fresh database. See [installation](documentation/INSTALLATION.md) and [final database design](documentation/FINAL-DATABASE-DESIGN.md).
+The dashboard reports distinct employee counts by department. Organizational-unit hierarchy storage has been retired. `database/organizational-seed.sql` seeds the 40 department names and the separate unclassified Postgraduate Diploma in Teaching program.
 
 ## Install
 
-Use a new, empty database containing only synthetic data. Import `database/schema.sql`, then `database/organizational-seed.sql`. Configure the application from `backend/.env.example` in a local, untracked `backend/.env`, install dependencies in `backend/`, and run `npm start`. Follow [Installation](documentation/INSTALLATION.md); never use the legacy root-level application schema for this app.
-
-## Demo
-
-The demo guide describes fictional data and the local-only account provisioning procedure. The provisioning script is deliberately restricted to the named synthetic demo database and requires explicit opt-in; it prompts for passwords without echoing them. Do not publish credentials, local connection settings, or private demo exports. See [Demo Environment](documentation/DEMO-ENVIRONMENT.md).
+For local development, import `database/schema.sql` and `database/organizational-seed.sql` into a separate database, configure `backend/.env` from `backend/.env.example`, install dependencies, and run `npm start` from `backend/`. Never import the schema over an existing database without a reviewed migration and backup.
 
 ## Project structure
 
 ```text
 backend/       Canonical Express app, API routes, services, middleware, migrations
-database/      Canonical schema and organizational mapping/seed
+database/      Canonical schema and department/program seed
 frontend/      Browser pages, assets, styles, and scripts
-documentation/ Setup, design, security, demo, and deployment guidance
+documentation/ Deployment and test fixtures
 ```
 
 Root-level `server.js`, `routes/`, `middleware/`, `public/`, `schema.sql`, and `seed.js` belong to a separate legacy application. Do not mix them with the canonical setup.
 
 ## Known limitations
 
-- No production host, live email delivery, or managed-host restore has been validated.
+- Production SMTP is not configured, and Vercel Preview has no environment variables or separate staging database.
+- The current production deployment has only received public-page, authorization-boundary, CSS-asset, and database-health smoke checks; authenticated workflows are not yet verified.
 - The current rate limiter is process-local; multi-instance production requires shared storage or edge protection.
 - Inline page code and CDN assets prevent a strict Content Security Policy from being enabled as-is.
-- No automated regression suite is available through the package test scripts.
+- The automated regression suite currently covers selected security controls, not all application workflows.
 - Confirm the intended license and add its full text before inviting reuse; package metadata alone is not a license file.
 
 Never commit `.env` files, passwords, hashes, tokens, database exports, real employee information, or private uploads.

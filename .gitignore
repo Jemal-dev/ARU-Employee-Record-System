@@ -85,9 +85,9 @@ employee-documents/
 **/employee-documents/
 
 # University/campus images with unverified publication rights
-/frontend/assets/arsi-campus-background.jpg
-/frontend/assets/arsi-university-seal.png
-/frontend/assets/dashboard-garden-background.jpg
+/frontend/assets/images/arsi-campus-background.jpg
+/frontend/assets/images/arsi-university-seal.png
+/frontend/assets/images/dashboard-garden-background.jpg
 
 # Local-only account and migration utilities; do not publish these scripts/docs
 /backend/create-admin.js

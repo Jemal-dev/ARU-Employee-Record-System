@@ -11,6 +11,20 @@ const isDate = value => {
     return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 };
 
+async function employeeEmailSelects(connection) {
+    const [rows] = await connection.execute(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employees'
+           AND COLUMN_NAME IN ('contact_email', 'university_email', 'email')`
+    );
+    const columns = new Set(rows.map(row => row.COLUMN_NAME));
+    return {
+        contactEmail: columns.has('contact_email') ? 'e.contact_email' : (columns.has('email') ? 'e.email' : 'NULL'),
+        universityEmail: columns.has('university_email') ? 'e.university_email' : 'NULL',
+        linkEmail: columns.has('university_email') ? 'e.university_email' : (columns.has('email') ? 'e.email' : null)
+    };
+}
+
 function linkedEmployeeId(req, res) {
     const employeeId = Number(req.session.user.employeeId);
     if (!Number.isInteger(employeeId) || employeeId < 1) {
@@ -29,10 +43,12 @@ router.post('/link-employee', async (req, res) => {
         if (users[0].account_status !== 'active') return res.status(403).json({ status: 'error', message: 'Your account is not active.' });
         if (!Number(users[0].email_verified)) return res.status(403).json({ status: 'error', message: 'Verify your university email before linking an employee record.' });
         if (users[0].employee_id) return res.status(409).json({ status: 'error', message: 'Your account is already linked to an employee record.' });
+        const emailSelects = await employeeEmailSelects(db.promise());
+        if (!emailSelects.linkEmail) return res.status(500).json({ status: 'error', message: 'Employee email fields are unavailable. Contact Human Resources.' });
         const [employees] = await db.promise().execute(
             `SELECT e.employee_id FROM employees e
              LEFT JOIN users linked ON linked.employee_id = e.employee_id
-             WHERE UPPER(e.employee_code) = UPPER(?) AND LOWER(e.university_email) = LOWER(?)
+             WHERE UPPER(e.employee_code) = UPPER(?) AND LOWER(${emailSelects.linkEmail}) = LOWER(?)
                AND e.employment_status = 'Active' AND linked.user_id IS NULL LIMIT 1`,
             [employeeCode, users[0].email]
         );
@@ -51,8 +67,11 @@ router.get('/me', async (req, res) => {
     const employeeId = linkedEmployeeId(req, res);
     if (!employeeId) return;
     try {
+        const emailSelects = await employeeEmailSelects(db.promise());
         const [rows] = await db.promise().execute(
-            `SELECT e.employee_code, e.first_name, e.last_name, e.contact_email, e.university_email, e.phone,
+            `SELECT e.employee_code, e.first_name, e.last_name,
+                    ${emailSelects.contactEmail} AS contact_email,
+                    ${emailSelects.universityEmail} AS university_email, e.phone,
                     e.employment_status, e.employment_type,
                     DATE_FORMAT(e.hire_date, '%Y-%m-%d') AS hire_date,
                     d.department_name, p.position_title

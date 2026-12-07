@@ -261,32 +261,6 @@ const [departmentCounts] = await db.promise().query(
      ORDER BY total_employees DESC, d.department_name`
 );
 
-        // Direct counts use only a unit's own departments. Total counts include
-        // descendant units; distinct employee IDs prevent duplicate counting.
-        const [organizationalUnitCounts] = await db.promise().query(
-            `WITH RECURSIVE unit_hierarchy (ancestor_id, descendant_id) AS (
-                SELECT unit_id, unit_id FROM organizational_units
-                UNION DISTINCT
-                SELECT tree.ancestor_id, child.unit_id
-                FROM unit_hierarchy tree
-                INNER JOIN organizational_units child ON child.parent_unit_id = tree.descendant_id
-             )
-             SELECT unit.unit_id, unit.unit_name, unit.unit_type,
-                    COUNT(DISTINCT CASE
-                        WHEN department.unit_id = unit.unit_id THEN employee.employee_id
-                        ELSE NULL
-                    END) AS direct_employees,
-                    COUNT(DISTINCT employee.employee_id) AS total_employees
-             FROM organizational_units unit
-             LEFT JOIN unit_hierarchy tree ON tree.ancestor_id = unit.unit_id
-             LEFT JOIN departments department
-                ON department.unit_id = tree.descendant_id
-               AND department.subunit_type = 'Department'
-             LEFT JOIN employees employee ON employee.department_id = department.department_id
-             GROUP BY unit.unit_id, unit.unit_name, unit.unit_type
-             ORDER BY unit.unit_id`
-        );
-
         // Get recently registered employees
         const [recentEmployees] = await db.promise().query(
             `SELECT
@@ -336,14 +310,6 @@ const [departmentCounts] = await db.promise().query(
         department_id: department.department_id,
         department_name: department.department_name,
         total_employees: Number(department.total_employees)
-    })),
-
-    organizationalUnits: organizationalUnitCounts.map(unit => ({
-        unit_id: Number(unit.unit_id),
-        unit_name: unit.unit_name,
-        unit_type: unit.unit_type,
-        direct_employees: Number(unit.direct_employees),
-        total_employees: Number(unit.total_employees)
     })),
 
     recentEmployees: recentEmployees

@@ -46,44 +46,16 @@ router.get('/stats', requireRole('admin'), async (req, res) => {
         );
 
 
-        // 3. Get employee counts for all organizational units
-        const [unitRows] = await db.promise().execute(
-
-            `SELECT
-                o.unit_id,
-                o.unit_name,
-                o.unit_type,
-                COUNT(e.employee_id) AS total_employees
-
-             FROM organizational_units o
-
-             LEFT JOIN departments d
-                ON o.unit_id = d.unit_id
-
-             LEFT JOIN employees e
-                ON d.department_id = e.department_id
-
-             GROUP BY
-                o.unit_id,
-                o.unit_name,
-                o.unit_type
-
-             ORDER BY o.unit_id`
-
-        );
-
-
-        // 4. Get total number of actual departments
+        // 3. Get total number of departments
         const [departmentRows] = await db.promise().execute(
 
             `SELECT COUNT(*) AS totalDepartments
-             FROM departments
-             WHERE subunit_type = 'Department'`
+             FROM departments`
 
         );
 
 
-        // 5. Prepare response data
+        // 4. Prepare response data
         const summary = summaryRows[0];
 
         const dashboardData = {
@@ -103,18 +75,6 @@ router.get('/stats', requireRole('admin'), async (req, res) => {
                 total: Number(item.total)
 
             })),
-
-            organizationalUnits: unitRows.map(item => ({
-
-                unit_id: item.unit_id,
-
-                unit_name: item.unit_name,
-
-                unit_type: item.unit_type,
-
-                total_employees: Number(item.total_employees)
-
-            }))
 
         };
 

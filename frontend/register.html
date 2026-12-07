@@ -11,17 +11,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}};</script>
     <style>
-        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .register-topbar,.register-footer{left:0;right:0}
-        .register-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .register-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/images/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
     </style>
+    <link rel="stylesheet" href="/assets/css/motto-banner.css">
 </head>
-<body class="min-h-screen pt-[78px] pb-[60px] text-slate-900">
-    <header class="register-topbar fixed top-0 z-30 flex h-[78px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm backdrop-blur-xl sm:px-8">
-        <a href="/login.html" class="flex min-w-0 items-center gap-3"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 rounded-full object-contain"><span><strong class="block text-sm text-[#162754]">Arsi University</strong><small class="text-xs text-slate-500">Employee Record System</small></span></a>
+<body class="min-h-screen pb-[60px] text-slate-900">
+    <div class="app-motto-banner">Like our star athletes, excelling professionals</div>
+    <header class="register-topbar fixed top-[42px] z-30 flex h-[78px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm backdrop-blur-xl sm:px-8">
+        <a href="/login.html" class="flex min-w-0 items-center gap-3"><img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 rounded-full object-contain"><span><strong class="block text-sm text-[#162754]">Arsi University</strong><small class="text-xs text-slate-500">Employee Record System</small></span></a>
         <a href="/login.html" class="shrink-0 rounded-xl border border-blue-200 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Sign in</a>
     </header>
-    <main class="mx-auto max-w-6xl px-5 sm:px-8">
+    <main class="app-shell-main mx-auto max-w-6xl px-5 sm:px-8">
         <section class="register-hero -mx-5 flex min-h-[154px] items-end px-6 py-6 sm:-mx-8 sm:px-9" aria-labelledby="registerHeading"><div><p class="text-xs font-bold uppercase tracking-[.18em] text-blue-100">Staff access</p><h1 id="registerHeading" class="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Create your staff account</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Register with your official Arsi University email.</p></div></section>
         <section class="mx-auto max-w-2xl py-7 sm:py-9">
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_36px_rgba(22,39,84,.10)]">
@@ -52,14 +54,14 @@
                     <button id="registerButton" type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-[#0757E8] px-5 font-bold text-white shadow-lg shadow-blue-950/15 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60">Create staff account</button>
                 </form>
 
-                <form id="resendVerificationForm" class="mt-5 hidden rounded-xl border border-blue-100 bg-blue-50/70 p-4" aria-label="Resend verification email"><p class="text-sm font-semibold text-slate-800">Didn’t receive the email?</p><p class="mt-1 text-xs text-slate-600">Check your spam folder or request a new verification link.</p><label class="sr-only" for="resendEmail">University email</label><div class="mt-3 flex gap-2"><input id="resendEmail" type="email" required class="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-blue-400" placeholder="name@arsiun.edu.et"><button id="resendButton" type="submit" class="shrink-0 rounded-lg bg-[#0757E8] px-3 text-xs font-semibold text-white hover:bg-blue-700">Resend link</button></div></form>
+                <form id="resendVerificationForm" class="mt-5 hidden rounded-xl border border-blue-100 bg-blue-50/70 p-4" aria-label="Resend verification email"><p class="text-sm font-semibold text-slate-800">Didnâ€™t receive the email?</p><p class="mt-1 text-xs text-slate-600">Check your spam folder or request a new verification link.</p><label class="sr-only" for="resendEmail">University email</label><div class="mt-3 flex gap-2"><input id="resendEmail" type="email" required class="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-blue-400" placeholder="name@arsiun.edu.et"><button id="resendButton" type="submit" class="shrink-0 rounded-lg bg-[#0757E8] px-3 text-xs font-semibold text-white hover:bg-blue-700">Resend link</button></div></form>
 
                 <p class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">Already registered? <a href="/login.html" class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900">Sign in</a></p>
                 </div>
             </div>
         </section>
     </main>
-    <footer class="register-footer fixed bottom-0 z-20 flex min-h-[48px] items-center justify-center border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 backdrop-blur-xl">© 2026 Arsi University. Employee Records.</footer>
+    <footer class="register-footer fixed bottom-0 z-20 flex min-h-[48px] items-center justify-center border-t border-slate-200/80 bg-white/95 px-5 text-xs text-slate-500 backdrop-blur-xl">Â© 2026 Arsi University. Employee Records.</footer>
 
     <script>
         const form = document.getElementById('registerForm');

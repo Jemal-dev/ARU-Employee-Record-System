@@ -1,20 +1,3 @@
--- Organizational unit IDs are project-owned internal IDs, not official
--- university identifiers. Stable mapping and seed names are in
--- organizational-seed.json and represented in organizational-seed.sql for
--- fresh installations. The migration loads the JSON mapping for existing DBs.
-CREATE TABLE
-    organizational_units (
-        unit_id INT NOT NULL,
-        unit_name VARCHAR(150) NOT NULL,
-        unit_type VARCHAR(30) NOT NULL,
-        parent_unit_id INT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (unit_id),
-        INDEX idx_organizational_units_parent (parent_unit_id),
-        CONSTRAINT fk_organizational_units_parent
-            FOREIGN KEY (parent_unit_id) REFERENCES organizational_units (unit_id)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 -- 1. Departments Table
 CREATE TABLE
     departments (
@@ -22,12 +5,7 @@ CREATE TABLE
         department_name VARCHAR(100) NOT NULL UNIQUE,
         head_name VARCHAR(150) NULL,
         description VARCHAR(255),
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        unit_id INT NOT NULL,
-        subunit_type VARCHAR(30) NOT NULL DEFAULT 'Department',
-        INDEX idx_departments_unit (unit_id),
-        CONSTRAINT fk_departments_unit
-            FOREIGN KEY (unit_id) REFERENCES organizational_units (unit_id)
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Programs are distinct from departments and job positions. The seed row's
@@ -35,14 +13,9 @@ CREATE TABLE
 CREATE TABLE
     programs (
         program_id INT AUTO_INCREMENT PRIMARY KEY,
-        program_name VARCHAR(150) NOT NULL,
+        program_name VARCHAR(150) NOT NULL UNIQUE,
         program_type VARCHAR(30) NULL,
-        unit_id INT NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE KEY uq_programs_unit_name (unit_id, program_name),
-        INDEX idx_programs_unit (unit_id),
-        CONSTRAINT fk_programs_unit
-            FOREIGN KEY (unit_id) REFERENCES organizational_units (unit_id)
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 2. Positions Table

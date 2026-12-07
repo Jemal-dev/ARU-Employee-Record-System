@@ -7,17 +7,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .department-topbar,.department-footer{left:0;right:0}
-        .department-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.4) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .department-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.4) 58%,rgba(7,29,75,.16)),url('/assets/images/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
         @media(min-width:1024px){.department-topbar,.department-footer{left:260px}}
     </style>
     <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+    <link rel="stylesheet" href="/assets/css/motto-banner.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
     <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
     <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
-        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
         <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
             <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
             <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
@@ -34,7 +36,7 @@
         </nav>
                 <div class="border-t border-white/10 p-4">
             <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
-                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold text-white">Arsi University</p>
                     <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
@@ -45,10 +47,10 @@
         </div>
     </aside>
 
-    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
-        <header class="department-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+    <main class="app-shell-main min-h-screen pt-[120px] lg:ml-[260px]">
+        <header class="department-topbar fixed top-[42px] z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
             <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
-            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search departments</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">⌕</span><input id="departmentSearch" type="search" placeholder="Search departments, units..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
+            <label class="relative max-w-2xl flex-1"><span class="sr-only">Search departments</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-slate-400">⌕</span><input id="departmentSearch" type="search" placeholder="Search departments..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
         </header>
         <section class="space-y-5 px-5 pb-24 sm:px-8">
             <section class="department-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:px-9" aria-labelledby="departmentsHeading">
@@ -63,11 +65,10 @@
 
     <div id="departmentModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <form id="departmentForm" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl sm:p-8">
-            <div class="flex items-start justify-between gap-4"><div><h2 id="modalTitle" class="text-xl font-bold">New department</h2><p class="mt-1 text-sm text-slate-500">Add a department to an existing organizational unit.</p></div><button id="closeModal" type="button" aria-label="Close dialog" class="rounded-md px-2 text-2xl leading-none text-slate-400 hover:bg-slate-100">×</button></div>
+            <div class="flex items-start justify-between gap-4"><div><h2 id="modalTitle" class="text-xl font-bold">New department</h2><p class="mt-1 text-sm text-slate-500">Add a department to the staff directory.</p></div><button id="closeModal" type="button" aria-label="Close dialog" class="rounded-md px-2 text-2xl leading-none text-slate-400 hover:bg-slate-100">×</button></div>
             <div id="formMessage" class="mt-5 hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
             <div class="mt-5 space-y-4">
                 <label class="block text-sm font-medium">Department name *<input name="department_name" required maxlength="100" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
-                <label class="block text-sm font-medium">Organizational unit *<select id="unitSelect" name="unit_id" required class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"><option value="">Loading units...</option></select></label>
                 <label class="block text-sm font-medium">Department head<input name="head_name" maxlength="150" placeholder="Enter head name" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
                 <label class="block text-sm font-medium">Description<input name="description" maxlength="255" class="mt-2 h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#B78527] focus:ring-2 focus:ring-amber-100"></label>
             </div>
@@ -82,24 +83,15 @@
         const form = document.getElementById('departmentForm');
         const formMessage = document.getElementById('formMessage');
         const pageMessage = document.getElementById('pageMessage');
-        const unitSelect = document.getElementById('unitSelect');
         const palette = ['bg-[#162754] text-white', 'bg-teal-600 text-white', 'bg-[#F2B040] text-[#16214A]'];
         let departments = [];
-        let units = [];
         let editingDepartmentId = null;
         const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-        function displayUnitName(item) {
-            const name = String(item.unit_name || '');
-            if (item.unit_type === 'College' && !/^college\s+of\b/i.test(name)) return `College of ${name}`;
-            return name;
-        }
-
         function renderDepartments() {
             const term = search.value.trim().toLowerCase();
-            const filtered = departments.filter(item => [item.department_name, item.head_name, item.unit_name].some(value => String(value || '').toLowerCase().includes(term)));
-            const academicUnits = new Set(departments.map(item => item.unit_id)).size;
-            document.getElementById('departmentSummary').textContent = `${departments.length} departments across ${academicUnits} organizational units`;
+            const filtered = departments.filter(item => [item.department_name, item.head_name].some(value => String(value || '').toLowerCase().includes(term)));
+            document.getElementById('departmentSummary').textContent = `${departments.length} departments`;
             if (!filtered.length) {
                 grid.innerHTML = `<div class="col-span-full rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">${departments.length ? 'No departments match your search.' : 'No departments have been added yet.'}</div>`;
                 return;
@@ -135,15 +127,6 @@
             }
         }
 
-        async function loadUnits() {
-            const response = await fetch('/api/departments/options', { credentials: 'same-origin' });
-            const result = await parseResponse(response);
-            if (response.status === 401 || response.status === 403) { location.href = '/login.html'; return; }
-            if (!response.ok) throw new Error(result.message || 'Unable to load organizational units.');
-            units = result.units || [];
-            unitSelect.innerHTML = '<option value="">Choose an organizational unit</option>' + units.map(unit => `<option value="${Number(unit.unit_id)}">${esc(displayUnitName(unit))} · ${esc(unit.unit_type)}</option>`).join('');
-        }
-
         function openModal(department = null) {
             form.reset();
             editingDepartmentId = department ? Number(department.department_id) : null;
@@ -152,7 +135,6 @@
             formMessage.classList.add('hidden');
             if (department) {
                 form.elements.department_name.value = department.department_name || '';
-                form.elements.unit_id.value = String(department.unit_id || '');
                 form.elements.head_name.value = department.head_name || '';
                 form.elements.description.value = department.description || '';
             }
@@ -232,7 +214,7 @@
                 button.disabled = false;
             }
         });
-        Promise.all([loadDepartments(), loadUnits()]).catch(error => {
+        loadDepartments().catch(error => {
             pageMessage.textContent = error.message;
             pageMessage.className = 'rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700';
         });

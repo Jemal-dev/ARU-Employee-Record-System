@@ -7,17 +7,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .settings-topbar,.settings-footer{left:0;right:0}
-        .settings-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .settings-topbar{height:78px}
+        .settings-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/images/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
         .settings-card{border-radius:1rem;border:1px solid #e2e8f0;background:white;box-shadow:0 8px 24px rgba(22,39,84,.06)}
         @media(min-width:1024px){.settings-topbar,.settings-footer{left:260px}}
     </style>    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+    <link rel="stylesheet" href="/assets/css/motto-banner.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
     <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
     <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
-        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
         <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
             <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
             <a href="/dashboard.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a><a href="/pages/employees.html" class="nav-link"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20H3Z"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5 5 0 0 1 3 4.5V20h-3"/></svg>Employees</a>
@@ -28,7 +31,7 @@
         </nav>
                 <div class="border-t border-white/10 p-4">
             <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
-                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold text-white">Arsi University</p>
                     <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
@@ -38,21 +41,21 @@
             </div>
         </div>
     </aside>
-    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
-        <header class="settings-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+    <main class="app-shell-main min-h-screen pt-[120px] lg:ml-[260px]">
+        <header class="settings-topbar fixed top-[42px] z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
             <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
             <label class="relative max-w-2xl flex-1"><span class="sr-only">Search settings</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="sectionSearch" type="search" placeholder="Search settings..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600" aria-hidden="true">⚙</span>
         </header>
         <section class="space-y-5 px-5 pb-24 sm:px-8">
-            <section class="settings-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:min-h-[154px] sm:px-9" aria-labelledby="settingsHeading"><div><h1 id="settingsHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Settings</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Manage accounts, security, audit history, and system data</p></div><button id="addUserBtn" class="hidden h-12 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700">＋ Add user</button></section>
+            <section class="settings-hero -mx-5 flex min-h-[154px] flex-wrap items-end justify-between gap-5 px-6 py-6 sm:-mx-8 sm:min-h-[154px] sm:px-9" aria-labelledby="settingsHeading"><div><h1 id="settingsHeading" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Settings</h1><p class="mt-1.5 text-sm font-medium text-blue-50 sm:text-base">Manage security, notifications, audit history, and system data</p></div><button id="addUserBtn" type="button" class="hidden h-12 rounded-xl bg-[#0757E8] px-5 text-sm font-bold text-white shadow-lg shadow-blue-950/25 transition hover:bg-blue-700">Open User Management</button></section>
             <div id="pageMessage" class="hidden rounded-lg px-4 py-3 text-sm" role="status" aria-live="polite"></div>
             <div class="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
                 <nav class="settings-card h-fit p-2" aria-label="Settings sections">
-                    <button class="tab-btn active-tab" data-tab="users">Users and roles</button><button class="tab-btn" data-tab="security">Security</button><button class="tab-btn" data-tab="notifications">Notifications</button><button class="tab-btn" data-tab="audit">Audit log</button><button class="tab-btn" data-tab="backup">Backup</button>
+                    <a href="/pages/users.html" class="mb-1 block rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700">User Management</a><button class="tab-btn active-tab" data-tab="security">Security</button><button class="tab-btn" data-tab="notifications">Notifications</button><button class="tab-btn" data-tab="audit">Audit log</button><button class="tab-btn" data-tab="backup">Backup</button>
                 </nav>
                 <div class="min-w-0">
-                    <section id="tab-users" class="tab-panel space-y-4">
+                    <section id="tab-users" class="tab-panel hidden space-y-4" aria-hidden="true">
                         <article class="settings-card flex items-center gap-4 p-5"><span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/25">A</span><div class="min-w-0"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Signed in as administrator</p><p id="currentAdminUsername" class="mt-1 truncate text-lg font-bold text-slate-900">Loading account...</p></div><span class="ml-auto rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">Administrator</span></article>
                         <div class="settings-card overflow-hidden"><div class="border-b border-slate-100 px-5 py-4"><h2 class="font-bold">User accounts</h2><p class="mt-1 text-xs text-slate-500">Only roles supported by this project are available: Admin and Staff.</p></div><div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left text-xs"><thead class="bg-[#EEF3FC] text-[11px] font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-3 font-semibold">User</th><th class="px-4 py-3 font-semibold">Linked employee</th><th class="px-4 py-3 font-semibold">Role</th><th class="px-4 py-3 font-semibold">Account</th><th class="px-4 py-3 font-semibold">Security</th><th class="px-4 py-3 font-semibold">Actions</th></tr></thead><tbody id="userRows" class="divide-y divide-slate-100"><tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">Loading accounts…</td></tr></tbody></table></div></div>
                         <p class="text-xs leading-5 text-slate-500">Creating an account grants access immediately. Give each person their own account and remove access when it is no longer needed.</p>
@@ -130,24 +133,24 @@
             const [{data}, {data: options}] = await Promise.all([request('/api/users'), request('/api/users/options/employees')]);
             cachedUsers = data.users || [];
             const users = cachedUsers;
-            document.getElementById('userRows').innerHTML = users.length ? users.map(user => `<tr data-user-id="${Number(user.user_id)}" data-self="${user.user_id === window.currentUserId}"><td class="px-4 py-3"><strong class="block text-slate-800">${esc(user.username)}</strong><span class="mt-1 block text-slate-500">${esc(user.email)}</span></td><td class="px-4 py-3 text-slate-600">${user.employee_name ? `${esc(user.employee_name)} <span class="text-slate-400">(${esc(user.employee_code)})</span>` : 'Not linked'}</td><td class="px-4 py-3"><select class="role-select rounded-md border border-slate-200 bg-white px-2 py-1.5" aria-label="Role for ${esc(user.username)}"><option value="staff" ${user.role === 'staff'?'selected':''}>Staff</option><option value="admin" ${user.role === 'admin'?'selected':''}>Admin</option></select></td><td class="px-4 py-3">${statusPill(user.account_status, user.email_verified)}</td><td class="px-4 py-3">${Number(user.is_locked) ? '<span class="font-semibold text-rose-700">Temporarily locked</span>' : '<span class="text-slate-500">Normal</span>'}</td><td class="whitespace-nowrap px-4 py-3"><button class="save-user rounded-md bg-[#162754] px-2.5 py-1.5 font-semibold text-white hover:bg-[#293D77]">Save</button> <button class="toggle-user rounded-md border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50" data-status="${esc(user.account_status)}">${user.account_status === 'active' ? 'Deactivate' : 'Activate'}</button> <button class="reset-password mt-1 rounded-md border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600 hover:bg-slate-50">Reset password</button></td></tr>`).join('') : '<tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No user accounts were found.</td></tr>';
+            document.getElementById('userRows').innerHTML = users.length ? users.map(user => `<tr data-user-id="${Number(user.user_id)}" data-self="${user.user_id === window.currentUserId}"><td class="px-4 py-3"><strong class="block text-slate-800">${esc(user.username)}</strong><span class="mt-1 block text-slate-500">${esc(user.email)}</span></td><td class="px-4 py-3 text-slate-600">${user.employee_name ? `${esc(user.employee_name)} <span class="text-slate-400">(${esc(user.employee_code)})</span>` : 'Not linked'}</td><td class="px-4 py-3"><select class="role-select rounded-md border border-slate-200 bg-white px-2 py-1.5" aria-label="Role for ${esc(user.username)}"><option value="staff" ${user.role === 'staff'?'selected':''}>Staff</option><option value="admin" ${user.role === 'admin'?'selected':''}>Admin</option></select></td><td class="px-4 py-3">${statusPill(user.account_status, user.email_verified)}</td><td class="px-4 py-3">${Number(user.is_locked) ? '<span class="font-semibold text-rose-700">Temporarily locked</span>' : '<span class="text-slate-500">Normal</span>'}</td><td class="min-w-[290px] px-4 py-3"><div class="user-actions flex flex-wrap items-center gap-1.5"><button class="save-user inline-flex items-center rounded-full border border-[#162754] bg-[#162754] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#293D77]">Save</button><button class="toggle-user inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50" data-status="${esc(user.account_status)}">${user.account_status === 'active' ? 'Deactivate' : 'Activate'}</button><button class="reset-password inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Reset password</button></div></td></tr>`).join('') : '<tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No user accounts were found.</td></tr>';
             document.querySelectorAll('#userRows tr[data-user-id]').forEach(row => {
                 const isSelf = Number(row.dataset.userId) === window.currentUserId;
                 row.dataset.self = String(isSelf);
                 const user = cachedUsers.find(item => Number(item.user_id) === Number(row.dataset.userId));
                 const editButton = document.createElement('button');
                 editButton.type = 'button';
-                editButton.className = 'edit-user mt-1 inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1.5 font-semibold text-blue-700 transition hover:bg-blue-100';
+                editButton.className = 'edit-user inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/40 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100';
                 editButton.setAttribute('aria-label', `Edit account for ${user.username}`);
                 editButton.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Edit';
                 const deleteButton = document.createElement('button');
                 deleteButton.type = 'button';
-                deleteButton.className = 'delete-user mt-1 inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-semibold text-rose-700 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50';
+                deleteButton.className = 'delete-user inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/40 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50';
                 deleteButton.setAttribute('aria-label', `Delete account for ${row.querySelector('strong').textContent}`);
                 deleteButton.title = isSelf ? 'You cannot delete the account you are signed in with.' : 'Permanently delete this user account';
                 deleteButton.disabled = isSelf;
                 deleteButton.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>Delete';
-                row.querySelector('td:last-child').append(' ', editButton, ' ', deleteButton);
+                row.querySelector('.user-actions').append(editButton, deleteButton);
             });
             const select = document.querySelector('#userForm [name="employee_id"]');
             select.innerHTML = '<option value="">No linked employee</option>' + (options.employees || []).map(e => `<option value="${Number(e.employee_id)}">${esc(e.first_name)} ${esc(e.last_name)} (${esc(e.employee_code)})</option>`).join('');
@@ -224,7 +227,7 @@
                 }
             } catch (error) { showMessage(error.message); }
         });
-        document.getElementById('addUserBtn').addEventListener('click', () => { document.getElementById('dialogMessage').classList.add('hidden'); document.getElementById('userForm').reset(); dialog.showModal(); });
+        document.getElementById('addUserBtn').addEventListener('click', () => { location.href = '/pages/users.html'; });
         document.getElementById('closeDialog').addEventListener('click', () => dialog.close()); document.getElementById('cancelDialog').addEventListener('click', () => dialog.close());
         document.getElementById('closeEditUserDialog').addEventListener('click', () => editUserDialog.close());
         document.getElementById('cancelEditUserDialog').addEventListener('click', () => editUserDialog.close());
@@ -297,8 +300,8 @@
             try {
                 const profile = await request('/api/test/profile');
                 window.currentUserId = Number(profile.data.user.userId); document.getElementById('profileUsername').textContent = profile.data.user.username; document.getElementById('currentAdminUsername').textContent = profile.data.user.username;
-                document.getElementById('addUserBtn').classList.remove('hidden'); await loadUsers();
-                document.querySelector('.tab-btn[data-tab="users"]').click();
+                document.getElementById('addUserBtn').classList.remove('hidden');
+                document.querySelector('.tab-btn[data-tab="security"]').click();
             } catch (error) { showMessage(error.message); }
         })();
     </script>

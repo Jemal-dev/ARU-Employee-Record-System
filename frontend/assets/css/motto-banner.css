@@ -1,0 +1,56 @@
+.app-motto-banner {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #d4a63a;
+    background: linear-gradient(100deg, #0b1f49, #173a78 55%, #0b1f49);
+    color: #fff;
+    padding: 7px 16px;
+    text-align: center;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: .01em;
+}
+
+.app-motto-with-sidebar { left: 260px; }
+
+@media (max-width: 480px) {
+    .app-motto-banner { padding-right: 8px; padding-left: 8px; font-size: clamp(12px, 3.8vw, 14px); white-space: nowrap; }
+}
+
+@media (max-width: 1023px) {
+    .app-motto-with-sidebar { left: 0; }
+}
+
+header[class*="topbar"] {
+    top: 42px !important;
+}
+
+.app-shell-main { padding-top: 120px !important; }
+
+@media (max-width: 480px) {
+    .app-shell-main { padding-top: 120px !important; }
+}
+
+main.login-layout { padding-top: 42px; box-sizing: border-box; }
+main:not(.app-shell-main):not(.app-sticky-main):not(.app-form-main):not(.login-layout) { margin-top: 42px; }
+body > header:first-of-type:not([class*="topbar"]) { margin-top: 42px; }
+.app-sticky-main { padding-top: 42px; }
+
+footer[class*="-footer"],
+#dashboardFooter {
+    border-top: 2px solid #d4a63a !important;
+    background: linear-gradient(100deg, #0b1f49, #173a78 55%, #0b1f49) !important;
+    color: #fff !important;
+}
+
+footer[class*="-footer"] .text-slate-600,
+#dashboardFooter .text-slate-600 {
+    color: #e2e8f0 !important;
+}

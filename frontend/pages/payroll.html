@@ -7,20 +7,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
+        body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .payroll-topbar,.payroll-footer{left:0;right:0}
-        .payroll-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
+        .payroll-hero{background-image:linear-gradient(90deg,rgba(7,29,75,.78),rgba(7,29,75,.40) 58%,rgba(7,29,75,.16)),url('/assets/images/arsi-campus-background.jpg');background-position:center 44%;background-size:cover}
         .payroll-stat{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#fff 55%,var(--stat-wash));box-shadow:0 8px 24px rgba(22,39,84,.07)}
         .payroll-stat:after{position:absolute;z-index:-1;right:-22px;bottom:-35px;width:145px;height:88px;border-radius:58% 42% 0 0;background:var(--stat-color);opacity:.12;transform:rotate(-12deg);content:''}
         .payroll-stat:before{position:absolute;z-index:-1;right:55px;bottom:-48px;width:130px;height:76px;border-radius:50% 50% 0 0;background:var(--stat-color);opacity:.08;transform:rotate(10deg);content:''}
         @media(min-width:1024px){.payroll-topbar,.payroll-footer{left:260px}}
         @media(max-width:640px){.payroll-stat{min-height:118px}}
     </style>    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
+    <link rel="stylesheet" href="/assets/css/motto-banner.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+    <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
     <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
     <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">
-        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
+        <a href="/dashboard.html" class="flex items-center gap-3 border-b border-white/10 px-5 py-5"><img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-12 w-12 rounded-full border border-white/20 object-cover"><span><strong class="block text-sm">Arsi University</strong><small class="mt-1 block text-xs text-slate-300">Employee Records</small></span></a>
         <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="Main navigation">
             <p class="mb-4 px-4 text-[10px] font-bold uppercase tracking-[2px] text-slate-400">Main menu</p>
             <a href="/dashboard.html" class="mb-2 flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Dashboard</a>
@@ -36,7 +38,7 @@
         </nav>
                 <div class="border-t border-white/10 p-4">
             <div class="flex items-center gap-3 rounded-xl bg-[#06265F] p-3 shadow-inner shadow-blue-950/30">
-                <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
+                <img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-11 w-11 shrink-0 rounded-full border border-white/60 bg-white p-0.5 object-contain shadow-md">
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold text-white">Arsi University</p>
                     <p class="mt-1 text-[10px] text-blue-100">Excellence &bull; Service &bull; Impact</p>
@@ -47,8 +49,8 @@
         </div>
     </aside>
 
-    <main class="min-h-screen pt-[78px] lg:ml-[260px]">
-        <header class="payroll-topbar fixed top-0 z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
+    <main class="app-shell-main min-h-screen pt-[120px] lg:ml-[260px]">
+        <header class="payroll-topbar fixed top-[42px] z-30 flex h-[78px] items-center gap-4 border-b border-slate-200/80 bg-white/95 px-5 shadow-sm shadow-slate-900/[.03] backdrop-blur-xl sm:px-8">
             <button id="menuBtn" type="button" aria-label="Open menu" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden">☰</button>
             <label class="relative max-w-2xl flex-1"><span class="sr-only">Search payroll records</span><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">⌕</span><input id="searchInput" type="search" placeholder="Search employee or staff ID..." class="h-11 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none focus:border-[#F2B040] focus:ring-4 focus:ring-[#F2B040]/10"></label>
         </header>

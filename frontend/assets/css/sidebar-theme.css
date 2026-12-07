@@ -1,3 +1,10 @@
+body {
+    background-image: linear-gradient(rgba(242, 246, 253, .86), rgba(242, 246, 253, .9)), url('/assets/images/arsi-campus-background.jpg') !important;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
 #sidebar.app-sidebar {
     position: fixed;
     isolation: isolate;

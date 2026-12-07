@@ -54,4 +54,4 @@ for (const [source, target] of sourceDirectories) {
 
 removePublicHtmlFiles(path.join(root, 'public'));
 
-console.log('Prepared public CSS and JavaScript assets. Private HTML files are excluded.');
+console.log('Prepared public CSS and JavaScript assets. Private HTML pages remain Express-served.');

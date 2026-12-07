@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,8 +13,8 @@
     <style>
         html,body{width:100%;height:100%;overflow:hidden}
         body{font-family:Inter,system-ui,sans-serif}
-        .login-layout{height:100vh;height:100dvh;background-color:#073b8a;background-image:linear-gradient(120deg,rgba(2,24,69,.5),rgba(4,53,133,.34)),url('/assets/arsi-campus-background.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}
-        .hero-panel{background-color:#063b94;background-image:linear-gradient(112deg,rgba(1,17,55,.78),rgba(3,41,115,.5) 58%,rgba(2,79,171,.28)),url('/assets/arsi-campus-background.jpg'),radial-gradient(ellipse at 80% 24%,#5bb7ff 0,#247de5 30%,#063b94 78%);background-position:center,center 46%,center;background-size:cover,cover,cover;background-repeat:no-repeat}
+        .login-layout{height:100vh;height:100dvh;background-color:#073b8a;background-image:linear-gradient(120deg,rgba(2,24,69,.5),rgba(4,53,133,.34)),url('/assets/images/arsi-campus-background.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}
+        .hero-panel{background-color:#063b94;background-image:linear-gradient(112deg,rgba(1,17,55,.78),rgba(3,41,115,.5) 58%,rgba(2,79,171,.28)),url('/assets/images/arsi-campus-background.jpg'),radial-gradient(ellipse at 80% 24%,#5bb7ff 0,#247de5 30%,#063b94 78%);background-position:center,center 46%,center;background-size:cover,cover,cover;background-repeat:no-repeat}
         .hero-panel:before{position:absolute;inset:0;content:"";opacity:.17;background-image:linear-gradient(135deg,transparent 0 49%,rgba(255,255,255,.12) 49.2% 49.5%,transparent 49.7%),radial-gradient(circle at 85% 30%,rgba(255,255,255,.35),transparent 28%);background-size:110px 110px,auto;pointer-events:none}
         .hero-panel:after{position:absolute;inset:auto 0 0;height:150px;content:"";background:linear-gradient(168deg,transparent 0 28%,#078ff0 28.5% 45%,#054fc5 45.5% 67%,#062c83 67.5%);clip-path:polygon(0 20%,22% 44%,48% 62%,72% 92%,100% 50%,100% 100%,0 100%);pointer-events:none}
         .feature-card{background:linear-gradient(145deg,rgba(0,96,226,.72),rgba(2,33,105,.58));box-shadow:inset 0 1px rgba(255,255,255,.13)}
@@ -27,13 +27,15 @@
         @media(max-height:700px){.login-layout{grid-template-columns:1fr!important}.hero-panel{display:none!important}.compact-brand{display:flex!important}.signin-card{padding-top:.8rem!important;padding-bottom:.8rem!important}.signin-card header{margin-bottom:.55rem!important}.signin-card form{display:flex;flex-direction:column;gap:.65rem}.signin-card form>*{margin-top:0!important}.signin-card form>div label{margin-bottom:.2rem!important}.signin-card input:not([type=checkbox]){height:44px!important}.signin-card button[type=submit]{height:48px!important}.signin-card footer{margin-top:.65rem!important}}
         @media(max-height:520px){.compact-brand{display:none!important}.signin-card{padding-top:.45rem!important;padding-bottom:.45rem!important}.signin-card header{margin-bottom:.35rem!important}.signin-card header>div>span{width:40px!important;height:40px!important}.signin-card header>div>span svg{width:22px!important;height:22px!important}.signin-card header>p{margin-top:.25rem!important}.signin-card header>div h2{font-size:1.5rem!important;line-height:1.8rem!important}.signin-card form{gap:.35rem}.signin-card input:not([type=checkbox]){height:38px!important}.signin-card button[type=submit]{height:42px!important}.signin-card footer{margin-top:.35rem!important}}
     </style>
+    <link rel="stylesheet" href="/assets/css/motto-banner.css">
 </head>
 <body class="h-screen overflow-hidden bg-[#eef4ff] font-sans text-[#092553]">
+    <div class="app-motto-banner">Like our star athletes, excelling professionals</div>
     <main class="login-layout grid grid-cols-1 overflow-hidden md:grid-cols-[1.05fr_1fr] lg:grid-cols-[1.55fr_1fr]">
         <section class="hero-panel relative isolate hidden h-full min-h-0 flex-col overflow-hidden px-6 py-6 text-white md:flex lg:px-10 lg:py-8 xl:px-[4.1vw]">
             <header class="relative z-10 flex items-center justify-between gap-5">
                 <div class="flex min-w-0 items-center gap-5">
-                    <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-16 w-16 shrink-0 rounded-full object-contain shadow-lg md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-32 xl:w-32">
+                    <img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-16 w-16 shrink-0 rounded-full object-contain shadow-lg md:h-20 md:w-20 lg:h-24 lg:w-24 xl:h-32 xl:w-32">
                     <span class="h-16 w-px shrink-0 bg-cyan-400"></span>
                     <div><h2 class="text-xl font-extrabold leading-tight sm:text-3xl">Arsi University</h2><p class="mt-2 text-sm font-semibold sm:text-xl">Employee Record System</p></div>
                 </div>
@@ -70,7 +72,7 @@
             <div class="signin-card relative isolate w-full max-w-[520px] overflow-hidden rounded-[24px] border border-white/80 px-4 py-4 sm:px-5 sm:py-5 md:px-5 lg:px-6 lg:py-6 xl:px-7 xl:py-7">
                 <div class="relative z-10">
                     <div class="compact-brand mb-3 flex items-center gap-3 text-left md:hidden">
-                        <img src="/assets/arsi-university-seal.png" alt="Arsi University seal" class="h-10 w-10 rounded-full object-contain">
+                        <img src="/assets/images/arsi-university-seal.png" alt="Arsi University seal" class="h-10 w-10 rounded-full object-contain">
                         <span><strong class="block text-sm">Arsi University</strong><small class="text-xs text-slate-500">Employee Record System</small></span>
                     </div>
                     <header class="mb-4 text-center lg:mb-5">

@@ -5,6 +5,19 @@ const { maxDocumentBytes, maxCombinedEmployeeFilesBytes } = require('../config/u
 
 const router = express.Router();
 
+async function employeeEmailSelects(connection) {
+    const [rows] = await connection.execute(
+        `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employees'
+           AND COLUMN_NAME IN ('contact_email', 'university_email', 'email')`
+    );
+    const columns = new Set(rows.map(row => row.COLUMN_NAME));
+    return {
+        contactEmail: columns.has('contact_email') ? 'e.contact_email' : (columns.has('email') ? 'e.email' : 'NULL'),
+        universityEmail: columns.has('university_email') ? 'e.university_email' : 'NULL'
+    };
+}
+
 function isValidOptionalEmail(value, { university = false } = {}) {
     if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) return true;
     if (typeof value !== 'string' || value.trim().length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return false;
@@ -80,11 +93,14 @@ router.get('/options', requireRole('admin'), async (req, res) => {
 
 router.get('/', requireRole('admin'), async (req, res) => {
     try {
+        const emailSelects = await employeeEmailSelects(db.promise());
         const [employees] = await db.promise().query(
             `SELECT e.employee_id, e.employee_code, e.first_name, e.last_name,
-                    e.contact_email, e.university_email, e.phone, e.employment_status, e.employment_type,
+                    ${emailSelects.contactEmail} AS contact_email,
+                    ${emailSelects.universityEmail} AS university_email,
+                    e.phone, e.employment_status, e.employment_type,
                     (e.photo_data IS NOT NULL) AS has_photo,
-                    d.department_name, o.unit_type,
+                    d.department_name,
                     DATE_FORMAT(e.contract_end_date, '%Y-%m-%d') AS contract_end_date,
                     CASE WHEN e.contract_end_date >= CURDATE()
                               AND e.contract_end_date <= DATE_ADD(CURDATE(), INTERVAL 60 DAY)
@@ -92,7 +108,6 @@ router.get('/', requireRole('admin'), async (req, res) => {
                     p.position_title
              FROM employees e
              JOIN departments d ON d.department_id = e.department_id
-             LEFT JOIN organizational_units o ON o.unit_id = d.unit_id
              JOIN positions p ON p.position_id = e.position_id
              ORDER BY e.last_name, e.first_name`
         );
@@ -109,10 +124,13 @@ router.get('/:employeeId', requireRole('admin'), async (req, res) => {
         return res.status(400).json({ status: 'error', message: 'Invalid employee ID.' });
     }
     try {
+        const emailSelects = await employeeEmailSelects(db.promise());
         const [rows] = await db.promise().execute(
             `SELECT e.employee_id, e.employee_code, e.first_name, e.last_name,
                     e.gender, DATE_FORMAT(e.date_of_birth, '%Y-%m-%d') AS date_of_birth,
-                    e.phone, e.contact_email, e.university_email, e.address, DATE_FORMAT(e.hire_date, '%Y-%m-%d') AS hire_date,
+                    e.phone, ${emailSelects.contactEmail} AS contact_email,
+                    ${emailSelects.universityEmail} AS university_email,
+                    e.address, DATE_FORMAT(e.hire_date, '%Y-%m-%d') AS hire_date,
                     DATE_FORMAT(e.contract_end_date, '%Y-%m-%d') AS contract_end_date,
                     e.employment_status, e.employment_type, e.department_id,
                     (e.photo_data IS NOT NULL) AS has_photo,
