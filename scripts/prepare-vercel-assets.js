@@ -9,11 +9,6 @@ const sourceDirectories = [
     ['frontend/css', 'public/css'],
     ['frontend/js', 'public/js']
 ];
-const excludedAssets = new Set([
-    'arsi-campus-background.jpg',
-    'arsi-university-seal.png',
-    'dashboard-garden-background.jpg'
-]);
 const publicExtensions = new Set([
     '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.woff', '.woff2'
 ]);
@@ -28,8 +23,7 @@ function copyPublicFiles(source, target) {
             copyPublicFiles(sourcePath, targetPath);
         } else if (
             entry.isFile() &&
-            publicExtensions.has(path.extname(entry.name).toLowerCase()) &&
-            !excludedAssets.has(entry.name)
+            publicExtensions.has(path.extname(entry.name).toLowerCase())
         ) {
             fs.copyFileSync(sourcePath, targetPath);
         }
