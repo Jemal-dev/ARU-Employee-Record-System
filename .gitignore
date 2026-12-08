@@ -105,3 +105,4 @@ employee-documents/
 
 .vercel
 .env*
+/.vercel-build/

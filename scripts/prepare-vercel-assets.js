@@ -4,13 +4,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+// Vercel serves files in the project-root public/ directory as static assets.
+// Keep HTML pages out of this directory; Express serves those through role checks.
+const outputRoot = path.join(root, 'public');
 const sourceDirectories = [
-    ['frontend/assets', 'public/assets'],
-    ['frontend/css', 'public/css'],
-    ['frontend/js', 'public/js']
+    ['frontend/assets', 'assets'],
+    ['frontend/css', 'css'],
+    ['frontend/js', 'js']
+];
+const requiredImages = [
+    'arsi-campus-background.jpg',
+    'arsi-university-seal.png',
+    'dashboard-garden-background.jpg'
 ];
 const publicExtensions = new Set([
-    '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.woff', '.woff2'
+    '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif',
+    '.ico', '.woff', '.woff2', '.ttf', '.otf', '.eot'
 ]);
 
 function copyPublicFiles(source, target) {
@@ -30,22 +39,15 @@ function copyPublicFiles(source, target) {
     }
 }
 
-function removePublicHtmlFiles(directory) {
-    if (!fs.existsSync(directory)) return;
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-        const entryPath = path.join(directory, entry.name);
-        if (entry.isDirectory()) {
-            removePublicHtmlFiles(entryPath);
-        } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === '.html') {
-            fs.unlinkSync(entryPath);
-        }
+for (const [source, target] of sourceDirectories) {
+    copyPublicFiles(path.join(root, source), path.join(outputRoot, target));
+}
+
+for (const image of requiredImages) {
+    const imagePath = path.join(outputRoot, 'assets', 'images', image);
+    if (!fs.existsSync(imagePath)) {
+        throw new Error(`Required ARU deployment image was not copied: ${image}`);
     }
 }
 
-for (const [source, target] of sourceDirectories) {
-    copyPublicFiles(path.join(root, source), path.join(root, target));
-}
-
-removePublicHtmlFiles(path.join(root, 'public'));
-
-console.log('Prepared public CSS and JavaScript assets. Private HTML pages remain Express-served.');
+console.log(`Prepared Vercel static assets in ${path.relative(root, outputRoot)}.`);

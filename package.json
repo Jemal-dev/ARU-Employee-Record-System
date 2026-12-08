@@ -9,8 +9,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "node scripts/prepare-vercel-assets.js",
-    "start": "npm --prefix backend start",
+    "build": "node scripts/prepare-vercel-assets.js && tailwindcss --config tailwind.config.cjs --input scripts/tailwind-input.css --output public/css/tailwind.css --minify && node scripts/verify-tailwind-build.js",
+    "start": "npm run build && npm --prefix backend start",
     "test": "npm --prefix backend test"
   },
   "dependencies": {
@@ -26,5 +26,8 @@
   },
   "overrides": {
     "mysql2": "$mysql2"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

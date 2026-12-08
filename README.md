@@ -19,7 +19,7 @@ The dashboard reports distinct employee counts by department. Organizational-uni
 
 ## Install
 
-For local development, import `database/schema.sql` and `database/organizational-seed.sql` into a separate database, configure `backend/.env` from `backend/.env.example`, install dependencies, and run `npm start` from `backend/`. Never import the schema over an existing database without a reviewed migration and backup.
+For local development, import `database/schema.sql` and `database/organizational-seed.sql` into a separate database, configure `backend/.env` from `backend/.env.example`, install dependencies from the repository root with `npm install`, and run `npm start` from the repository root. The start command compiles the local Tailwind stylesheet before starting the backend. Never import the schema over an existing database without a reviewed migration and backup.
 
 ## Project structure
 
@@ -37,7 +37,7 @@ Root-level `server.js`, `routes/`, `middleware/`, `public/`, `schema.sql`, and `
 - Production SMTP is not configured, and Vercel Preview has no environment variables or separate staging database.
 - The current production deployment has only received public-page, authorization-boundary, CSS-asset, and database-health smoke checks; authenticated workflows are not yet verified.
 - The current rate limiter is process-local; multi-instance production requires shared storage or edge protection.
-- Inline page code and CDN assets prevent a strict Content Security Policy from being enabled as-is.
+- Inline page code and external Google Fonts still need review before a strict Content Security Policy can be enabled.
 - The automated regression suite currently covers selected security controls, not all application workflows.
 - Confirm the intended license and add its full text before inviting reuse; package metadata alone is not a license file.
 

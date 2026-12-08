@@ -11,7 +11,7 @@ if (!Number.isInteger(proxyHops) || proxyHops < 0) {
     throw new Error('TRUST_PROXY_HOPS must be a non-negative integer.');
 }
 if (isProduction) {
-    const required = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'DB_SSL_CA', 'SESSION_SECRET', 'APP_ORIGIN'];
+    const required = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'SESSION_SECRET', 'APP_ORIGIN'];
     const missing = required.filter(key => !process.env[key]);
     if (missing.length) throw new Error(`Missing required production configuration: ${missing.join(', ')}.`);
     if (Buffer.byteLength(process.env.SESSION_SECRET, 'utf8') < 32) {
@@ -43,6 +43,9 @@ const staffRoutes = require('./routes/staffRoutes');
 const { getSettings, loadSettings } = require('./services/settingsService');
 const auditWrites = require('./middleware/auditMiddleware');
 const { requirePageRole } = require('./middleware/pageAccess');
+const { addNonceToInlineResources } = require('./utils/nonceHtml');
+const { generateCspNonce, setReportOnlyCspHeader } = require('./utils/cspPolicy');
+const cspReportRoutes = require('./routes/cspReportRoutes');
 const { issueCsrfToken, requireCsrfToken } = require('./middleware/csrfProtection');
 const {
     requireLogin,
@@ -57,8 +60,7 @@ let appInitialization;
 // Same-origin frontend and API: CORS is intentionally not enabled.
 app.set('trust proxy', proxyHops);
 app.use(helmet({
-    // Existing pages use inline scripts/styles and Tailwind's CDN. Enforcing a
-    // strict CSP here would break them; add a nonce-based policy after bundling.
+    // CSP remains report-only per HTML response until the report stream is reviewed.
     contentSecurityPolicy: false,
     strictTransportSecurity: isProduction ? { maxAge: 31536000 } : false
 }));
@@ -68,12 +70,20 @@ app.use(helmet({
 app.use(express.json({ limit: maxRequestJsonBytes }));
 app.use(express.urlencoded({ extended: true }));
 const frontendRoot = path.join(__dirname, '..', 'frontend');
+const generatedAssetRoot = path.join(__dirname, '..', 'public');
 const assetRoot = process.env.VERCEL
-    ? path.join(__dirname, '..', 'public')
+    ? generatedAssetRoot
     : frontendRoot;
 app.use('/assets', express.static(path.join(assetRoot, 'assets')));
 app.use('/css', express.static(path.join(assetRoot, 'css')));
 app.use('/js', express.static(path.join(assetRoot, 'js')));
+if (!process.env.VERCEL) {
+    app.use('/css', express.static(path.join(generatedAssetRoot, 'css')));
+}
+
+// Browser CSP reports are untrusted telemetry, separate from state-changing
+// API routes, so the existing API CSRF middleware and session checks stay intact.
+app.use('/_csp', cspReportRoutes);
 
 // Session configuration
 // Vercel imports this app without the local listener startup path. Hold each
@@ -105,8 +115,14 @@ app.use(auditWrites);
 const sendPage = (file) => async (req, res) => {
     try {
         const html = await fs.readFile(path.join(frontendRoot, file), 'utf8');
-        const withCsrfClient = html.replace(/<\/head>/i, '    <script src="/assets/js/csrf.js"></script>\n</head>');
+        const nonce = generateCspNonce();
+        const withNonce = addNonceToInlineResources(html, nonce);
+        const withCsrfClient = withNonce.replace(
+            /<\/head>/i,
+            `    <script src="/assets/js/csrf.js" nonce="${nonce}"></script>\n</head>`
+        );
         if (withCsrfClient === html) return res.sendStatus(500);
+        setReportOnlyCspHeader(res, nonce);
         res.set('Cache-Control', 'no-store');
         return res.type('html').send(withCsrfClient);
     } catch (error) {

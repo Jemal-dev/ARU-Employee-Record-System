@@ -1,0 +1,22 @@
+/* Fixed values formerly supplied through HTML style attributes. */
+.dashboard-kpi-card[data-kpi-wave="staff"] { --kpi-wave: #1473F7; }
+.dashboard-kpi-card[data-kpi-wave="active"] { --kpi-wave: #10A879; }
+.dashboard-kpi-card[data-kpi-wave="leave"] { --kpi-wave: #F2A52B; }
+.dashboard-kpi-card[data-kpi-wave="contracts"] { --kpi-wave: #E64C59; }
+
+[data-stat-theme="blue"] { --stat-color: #0863E8; --stat-wash: #EAF3FF; }
+[data-stat-theme="green"] { --stat-color: #0BA77D; --stat-wash: #E6FAF3; }
+[data-stat-theme="amber"] { --stat-color: #F2A52B; --stat-wash: #FFF5E4; }
+[data-stat-theme="rose"] { --stat-color: #E44860; --stat-wash: #FFF0F2; }
+
+.employment-donut { background: #e2e8f0; }
+.active-overview-ring { background: conic-gradient(#10A879 0%, #dbeafe 0%); }
+.overview-active-bar { width: 0%; }
+
+/* Preserve the original department-chart palette without inline style attributes. */
+.department-chart-bar[data-bar-color="0"], .department-chart-swatch[data-bar-color="0"] { background-color: #1473F7; }
+.department-chart-bar[data-bar-color="1"], .department-chart-swatch[data-bar-color="1"] { background-color: #11A879; }
+.department-chart-bar[data-bar-color="2"], .department-chart-swatch[data-bar-color="2"] { background-color: #8549E8; }
+.department-chart-bar[data-bar-color="3"], .department-chart-swatch[data-bar-color="3"] { background-color: #F2A52B; }
+.department-chart-bar[data-bar-color="4"], .department-chart-swatch[data-bar-color="4"] { background-color: #0EB4B7; }
+.department-chart-bar[data-bar-color="5"], .department-chart-swatch[data-bar-color="5"] { background-color: #E64C59; }

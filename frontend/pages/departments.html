@@ -5,7 +5,7 @@
     <title>Departments | Arsi University</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/tailwind.css">
     <style>
         body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .department-topbar,.department-footer{left:0;right:0}
@@ -14,6 +14,7 @@
     </style>
     <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
     <link rel="stylesheet" href="/assets/css/motto-banner.css">
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
     <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
@@ -102,8 +103,11 @@
                 const count = Number(item.staff_count || 0);
                 const width = Math.max(0, Math.min(count / maxStaff * 100, 100));
                 const barColor = ['bg-[#162754]', 'bg-teal-600', 'bg-[#E6A12B]'][index % 3];
-                return `<article class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${palette[index % palette.length]} text-sm font-bold shadow-sm">${esc(initials)}</span><h2 class="line-clamp-2 min-w-0 text-base font-bold leading-snug text-slate-900" title="${esc(item.department_name)}">${esc(item.department_name)}</h2></div><div class="mt-5 flex items-baseline gap-2"><span class="text-3xl font-extrabold tracking-tight text-slate-900">${count.toLocaleString()}</span><span class="text-sm text-slate-500">staff</span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${barColor}" style="width:${width}%"></div></div><div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3"><p class="truncate text-sm text-slate-600"><span class="font-semibold text-slate-800">Head:</span> ${esc(item.head_name || 'Not assigned')}</p><div class="flex shrink-0 gap-1"><button type="button" data-edit-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">Edit</button><button type="button" data-delete-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-50">Delete</button></div></div></article>`;
+                return `<article class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${palette[index % palette.length]} text-sm font-bold shadow-sm">${esc(initials)}</span><h2 class="line-clamp-2 min-w-0 text-base font-bold leading-snug text-slate-900" title="${esc(item.department_name)}">${esc(item.department_name)}</h2></div><div class="mt-5 flex items-baseline gap-2"><span class="text-3xl font-extrabold tracking-tight text-slate-900">${count.toLocaleString()}</span><span class="text-sm text-slate-500">staff</span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="department-card-progress h-full rounded-full ${barColor}" data-progress-width="${width}"></div></div><div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3"><p class="truncate text-sm text-slate-600"><span class="font-semibold text-slate-800">Head:</span> ${esc(item.head_name || 'Not assigned')}</p><div class="flex shrink-0 gap-1"><button type="button" data-edit-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">Edit</button><button type="button" data-delete-department="${Number(item.department_id)}" class="rounded-lg px-2 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-50">Delete</button></div></div></article>`;
             }).join('');
+            grid.querySelectorAll('[data-progress-width]').forEach(bar => {
+                bar.style.width = `${Number(bar.dataset.progressWidth)}%`;
+            });
         }
 
         async function parseResponse(response) {

@@ -5,7 +5,7 @@
     <title>Reports | Arsi University</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/tailwind.css">
     <style>
         body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .reports-topbar,.reports-footer{left:0;right:0}
@@ -15,6 +15,7 @@
         @media(min-width:1024px){.reports-topbar,.reports-footer{left:260px}}
     </style>    <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
     <link rel="stylesheet" href="/assets/css/motto-banner.css">
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
     <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
@@ -74,6 +75,7 @@
     </main>
 
     <script>
+        const responseNonce = document.querySelector('script[nonce]')?.nonce || '';
         const pageMessage = document.getElementById('pageMessage');
         const previewSection = document.getElementById('previewSection');
         const fromDate = document.getElementById('fromDate');
@@ -137,7 +139,7 @@
             const head = report.columns.map(column => `<th>${esc(column)}</th>`).join('');
             const body = report.rows.length ? report.rows.map(row => `<tr>${report.columns.map(column => `<td>${esc(row[column])}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${report.columns.length}">No records found for these filters.</td></tr>`;
             printWindow.document.open();
-            printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(report.title)}</title><style>body{font:12px Arial,sans-serif;color:#172033;padding:28px}h1{font-size:20px;margin:0 0 6px}.meta{color:#667085;margin-bottom:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d8dee9;padding:7px;text-align:left;vertical-align:top}th{background:#eef1f7}tr:nth-child(even){background:#fafbfc}@media print{body{padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style>    </head><body><h1>${esc(report.title)}</h1><p class="meta">${esc(report.filterNote)} · ${report.rows.length} records · Generated ${esc(new Date(report.generatedAt).toLocaleString())}</p><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><script>window.addEventListener('load',()=>window.print())<\/script></body></html>`);
+            printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(report.title)}</title><style nonce="${responseNonce}">body{font:12px Arial,sans-serif;color:#172033;padding:28px}h1{font-size:20px;margin:0 0 6px}.meta{color:#667085;margin-bottom:18px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d8dee9;padding:7px;text-align:left;vertical-align:top}th{background:#eef1f7}tr:nth-child(even){background:#fafbfc}@media print{body{padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style>    </head><body><h1>${esc(report.title)}</h1><p class="meta">${esc(report.filterNote)} · ${report.rows.length} records · Generated ${esc(new Date(report.generatedAt).toLocaleString())}</p><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><script nonce="${responseNonce}">window.addEventListener('load',()=>window.print())<\/script></body></html>`);
             printWindow.document.close();
         }
         async function exportReport(type, format) {

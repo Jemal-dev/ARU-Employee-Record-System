@@ -7,12 +7,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };</script>
+    <link rel="stylesheet" href="/css/tailwind.css">
+
     <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
     <link rel="stylesheet" href="/assets/css/motto-banner.css">
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
-<body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
+<body data-tailwind-font="inter" class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
     <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
     <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"></div>
     <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col bg-[#162754] text-white transition-transform duration-300 lg:translate-x-0">

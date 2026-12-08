@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* These pages previously customized Tailwind's font-sans through its CDN config. */
+[data-tailwind-font="inter"] .font-sans,
+[data-tailwind-font="inter"].font-sans {
+    font-family: Inter, sans-serif;
+}

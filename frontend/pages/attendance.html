@@ -5,7 +5,7 @@
     <title>Attendance | Arsi University</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/tailwind.css">
     <style>
         body{background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/dashboard-garden-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
         .attendance-topbar,.attendance-footer{left:0;right:0}
@@ -25,6 +25,7 @@
     </style>
     <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
     <link rel="stylesheet" href="/assets/css/motto-banner.css">
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
 <body class="min-h-screen bg-[#F4F6FA] font-sans text-slate-900">
     <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
@@ -116,7 +117,10 @@
             document.getElementById('lateCount').textContent = Number(data.summary.late || 0).toLocaleString();
             document.getElementById('absentCount').textContent = Number(data.summary.absent || 0).toLocaleString();
             document.getElementById('onLeaveCount').textContent = Number(data.summary.onLeave || 0).toLocaleString();
-            weeklyChart.innerHTML = (data.weekly || []).map(day => `<div class="flex h-full flex-col items-center justify-end gap-2"><span class="text-[10px] font-semibold text-slate-500">${Number(day.percentage)}%</span><div class="flex h-32 w-full max-w-12 items-end overflow-hidden rounded-t-md bg-slate-100"><div class="w-full rounded-t-md ${Number(day.percentage) ? 'bg-[#162754]' : 'bg-slate-200'}" style="height:${Math.max(Number(day.percentage), Number(day.percentage) ? 8 : 2)}%" title="${Number(day.present)} staff recorded present or late"></div></div><span class="text-[10px] text-slate-500">${esc(day.label)}</span></div>`).join('') || '<p class="col-span-5 text-center text-sm text-slate-400">No weekdays to display.</p>';
+            weeklyChart.innerHTML = (data.weekly || []).map(day => `<div class="flex h-full flex-col items-center justify-end gap-2"><span class="text-[10px] font-semibold text-slate-500">${Number(day.percentage)}%</span><div class="flex h-32 w-full max-w-12 items-end overflow-hidden rounded-t-md bg-slate-100"><div class="attendance-chart-bar w-full rounded-t-md ${Number(day.percentage) ? 'bg-[#162754]' : 'bg-slate-200'}" data-chart-height="${Math.max(Number(day.percentage), Number(day.percentage) ? 8 : 2)}" title="${Number(day.present)} staff recorded present or late"></div></div><span class="text-[10px] text-slate-500">${esc(day.label)}</span></div>`).join('') || '<p class="col-span-5 text-center text-sm text-slate-400">No weekdays to display.</p>';
+            weeklyChart.querySelectorAll('[data-chart-height]').forEach(bar => {
+                bar.style.height = `${Number(bar.dataset.chartHeight)}%`;
+            });
             lateList.innerHTML = data.lateArrivals?.length ? data.lateArrivals.map(item => `<div class="flex items-center justify-between gap-3 py-3"><div class="flex min-w-0 items-center gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">${esc(String(item.first_name || '?').charAt(0))}</span><div class="min-w-0"><p class="truncate text-xs font-semibold">${esc(item.first_name)} ${esc(item.last_name)}</p><p class="truncate text-[10px] text-slate-500">${esc(item.department_name)}</p></div></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800">${timeText(item.check_in)}</span></div>`).join('') : '<p class="py-8 text-center text-sm text-slate-400">No late arrivals recorded today.</p>';
             records = data.latestRecords || [];
             renderRecords(records);

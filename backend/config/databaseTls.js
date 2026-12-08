@@ -5,7 +5,10 @@ const tls = require('node:tls');
 function buildDatabaseTlsOptions({ nodeEnv = process.env.NODE_ENV, ca = process.env.DB_SSL_CA } = {}) {
     if (!ca) {
         if (nodeEnv === 'production') {
-            throw new Error('DB_SSL_CA is required when NODE_ENV=production.');
+            return {
+                rejectUnauthorized: true,
+                verifyIdentity: true
+            };
         }
         return undefined;
     }

@@ -10,7 +10,7 @@ The application is an Express and MySQL/MariaDB system. GitHub stores the source
 - Runtime: Node.js 24.x
 - Build command: `npm run build`
 - Express entry point: `index.js`, exporting `backend/server.js`
-- Static CSS and JavaScript are copied to ignored `public/` by `scripts/prepare-vercel-assets.js`; private HTML stays behind Express page-role authorization.
+- Static assets from `frontend/assets`, `frontend/css`, and `frontend/js`, plus the compiled Tailwind stylesheet, are copied into the project-root `public/` directory during the build. Vercel serves those files as static assets. HTML pages remain under `frontend/` and are included with the Express function so page-role authorization continues to protect private pages.
 
 The production database health endpoint currently returns success. Sign-in HTML is reachable, unauthenticated API requests are rejected, and private employee pages redirect to sign-in. These read-only checks do not verify authenticated workflows or data changes.
 
@@ -43,7 +43,7 @@ Use staging accounts and records for full workflow tests: administrator/staff pe
 
 The configured Git remote is `Jemal-dev/ARU-Employee-Record-System`. The existing production deployment has a `git-master` alias, so confirm the Vercel Git integration and production branch in Vercel before merging release changes. Use a separate branch for preview; promote to the production branch only after the preview build and staging workflow tests pass.
 
-Never commit `.env`, database credentials, tokens, password hashes, exports, uploads, or real employee data. University seal and campus images remain excluded from the repository and deployment until public-use rights are confirmed.
+Never commit `.env`, database credentials, tokens, password hashes, exports, uploads, or real employee data. The university seal and campus background images are application assets and are copied to the deployment's static asset directory by the build.
 
 ## Remaining release requirements
 

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/tailwind.css">
     <link rel="stylesheet" href="/assets/css/sidebar-theme.css">
     <style>
         body{font-family:Inter,system-ui,sans-serif;background-image:linear-gradient(rgba(242,246,253,.86),rgba(242,246,253,.9)),url('/assets/images/arsi-campus-background.jpg');background-position:center;background-size:cover;background-attachment:fixed}
@@ -22,6 +22,7 @@
         dialog{max-height:calc(100dvh - 2rem);overflow:auto}@media(min-width:1024px){.page-topbar,.page-footer{left:260px}}
     </style>
     <link rel="stylesheet" href="/assets/css/motto-banner.css">
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
 <body class="min-h-screen text-slate-900">
     <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
@@ -53,9 +54,9 @@
             </div>
             <div id="pageMessage" class="hidden rounded-xl px-4 py-3 text-sm" role="alert" aria-live="polite"></div>
             <div class="grid gap-4 sm:grid-cols-3">
-                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" style="--stat-color:#0863E8;--stat-wash:#EAF3FF"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total accounts</p><p id="totalCount" class="mt-2 text-3xl font-extrabold text-[#162754]">—</p></article>
-                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" style="--stat-color:#0BA77D;--stat-wash:#E6FAF3"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active</p><p id="activeCount" class="mt-2 text-3xl font-extrabold text-emerald-700">—</p></article>
-                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" style="--stat-color:#F2A52B;--stat-wash:#FFF5E4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Email needs verification</p><p id="unverifiedCount" class="mt-2 text-3xl font-extrabold text-amber-700">—</p></article>
+                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-stat-theme="blue"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total accounts</p><p id="totalCount" class="mt-2 text-3xl font-extrabold text-[#162754]">—</p></article>
+                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-stat-theme="green"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active</p><p id="activeCount" class="mt-2 text-3xl font-extrabold text-emerald-700">—</p></article>
+                <article class="user-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-stat-theme="amber"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Email needs verification</p><p id="unverifiedCount" class="mt-2 text-3xl font-extrabold text-amber-700">—</p></article>
             </div>
             <div class="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <label class="text-xs font-semibold text-slate-600">Role<select id="roleFilter" class="ml-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><option value="">All roles</option><option value="admin">Admin</option><option value="staff">Staff</option></select></label>

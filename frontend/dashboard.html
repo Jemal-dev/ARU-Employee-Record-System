@@ -15,18 +15,10 @@
         rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] }
-                }
-            }
-        };
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.css">
 
-    <link rel="stylesheet" href="/assets/css/motto-banner.css">
+
+    <link rel="stylesheet" href="/assets/css/csp-preparation.css">
 </head>
 
 <style>
@@ -34,12 +26,12 @@
     .dashboard-glass { background: rgba(255,255,255,.88); border-color: rgba(255,255,255,.82); box-shadow: 0 10px 32px rgba(17,42,91,.10); backdrop-filter: blur(10px); }
     .dashboard-tagline { position: relative; width: fit-content; padding-bottom: 12px; }
     .dashboard-tagline::after { content: ''; position: absolute; left: 4px; bottom: 2px; width: 88px; height: 10px; border-top: 4px solid #1764e8; border-radius: 50%; transform: rotate(-5deg); }
-    .sidebar-panel { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(155deg, #062761 0%, #001b4b 42%, #00143c 100%); }
+    .sidebar-panel { isolation: isolate; overflow: hidden; background: linear-gradient(155deg, #062761 0%, #001b4b 42%, #00143c 100%); }
     .sidebar-panel::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 8% 0%, rgba(35,112,230,.2), transparent 38%); }
     .sidebar-panel::after { content: ''; position: absolute; z-index: -1; left: -55px; right: -60px; bottom: -84px; height: 190px; border: 1px solid rgba(46,132,255,.31); border-radius: 50%; box-shadow: 0 -13px 0 -12px rgba(46,132,255,.26), 0 -27px 0 -26px rgba(46,132,255,.2); pointer-events: none; }
     .sidebar-brand { position: relative; overflow: hidden; background: transparent; }
-    .dashboard-main { padding-top: 272px; }
-    #dashboardHeader { position: fixed; top: 42px; left: 260px; right: 0; z-index: 30; display: flex; height: 230px; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; background: transparent; }
+    .dashboard-main { padding-top: 230px; }
+    #dashboardHeader { position: fixed; top: 0; left: 260px; right: 0; z-index: 30; display: flex; height: 230px; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; background: transparent; }
     .dashboard-toolbar { height: 82px; flex: 0 0 82px; padding: 16px 20px; box-sizing: border-box; border-bottom: 1px solid #dbe4f0; background: rgba(255,255,255,.97); box-shadow: 0 3px 14px rgba(15,39,90,.08); backdrop-filter: blur(12px); }
     #dashboardFooter { position: fixed; left: 260px; right: 0; bottom: 0; z-index: 25; min-height: 50px; padding: 12px 30px; border-top: 1px solid #dbe4f0; background: #f8fafc; box-shadow: 0 -4px 18px rgba(15,39,90,.08); }
     .dashboard-content { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; padding-bottom: 84px; }
@@ -52,6 +44,7 @@
     .dashboard-kpi-icon { position: absolute; left: 16px; top: 50%; display: flex; height: 58px; width: 58px; transform: translateY(-50%); align-items: center; justify-content: center; border-radius: 9999px; color: white; box-shadow: 0 5px 12px rgba(15,23,42,.18); }
     .dashboard-kpi-text { position: relative; z-index: 1; padding-left: 70px; }
     .department-chart-plot { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 12px; background: repeating-linear-gradient(to top, transparent 0, transparent 42px, rgba(148,163,184,.18) 43px, transparent 44px); }
+    .department-pie-visual { background: #e2e8f0; }
     .dashboard-panel-icon { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; border-radius: 12px; background: #eff6ff; color: #1d4ed8; }
     .dashboard-main-row-scroll { width: 100%; overflow-x: auto; }
     #dashboardMainRow { display: grid; grid-template-columns: minmax(450px, 2fr) minmax(420px, 1.4fr) minmax(260px, 1.1fr); min-width: 1170px; gap: 20px; }
@@ -59,12 +52,11 @@
     #dashboardBottomRow { display: grid; grid-template-columns: minmax(600px, 1fr) minmax(600px, 1fr); min-width: 1220px; gap: 20px; }
     @media (max-width: 640px) { .dashboard-backdrop { background-position: 54% center; } }
     @media (max-width: 1023px) { #dashboardHeader, #dashboardFooter { left: 0; } #dashboardFooter { padding-right: 16px; padding-left: 16px; } .dashboard-toolbar #menuBtn { order: 99; margin-left: auto; } }
-    @media (max-width: 640px) { #dashboardHeader { height: 270px; } .dashboard-main { padding-top: 312px; } }
-    @media (min-width: 1280px) { #dashboardHeader { height: 174px; } .dashboard-main { padding-top: 216px; } .dashboard-greeting-line { flex-wrap: nowrap; } }
+    @media (max-width: 640px) { #dashboardHeader { height: 270px; } .dashboard-main { padding-top: 270px; } }
+    @media (min-width: 1280px) { #dashboardHeader { height: 174px; } .dashboard-main { padding-top: 174px; } .dashboard-greeting-line { flex-wrap: nowrap; } }
 </style>
 
-<body class="min-h-screen overflow-x-hidden bg-slate-100 font-sans text-[#111827]">
-    <div class="app-motto-banner app-motto-with-sidebar">Like our star athletes, excelling professionals</div>
+<body data-tailwind-font="inter" class="min-h-screen overflow-x-hidden bg-slate-100 font-sans text-[#111827]">
     <div class="dashboard-backdrop" aria-hidden="true"></div>
 
     <!-- MOBILE OVERLAY -->
@@ -319,7 +311,7 @@
 
 
                     <!-- Total Staff -->
-                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#1764E8] px-3 py-3.5" style="--kpi-wave:#1473F7">
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#1764E8] px-3 py-3.5" data-kpi-wave="staff">
                         <span class="dashboard-kpi-icon bg-gradient-to-br from-sky-500 to-blue-700"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a4 4 0 1 0-3.9-5H12a4 4 0 1 0 4 5ZM8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8.5 2c-1.5 0-2.8.5-3.8 1.3 1.3 1.1 2.1 2.7 2.1 4.7h6.2v-1.2c0-2.7-2-4.8-4.5-4.8ZM8 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4Z"/></svg></span>
                         <div class="dashboard-kpi-text">
 
@@ -341,7 +333,7 @@
 
 
                     <!-- Active -->
-                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#10A879] px-3 py-3.5" style="--kpi-wave:#10A879">
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#10A879] px-3 py-3.5" data-kpi-wave="active">
                         <span class="dashboard-kpi-icon bg-gradient-to-br from-emerald-400 to-emerald-700"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
                         <div class="dashboard-kpi-text">
 
@@ -364,7 +356,7 @@
 
 
                     <!-- On Leave -->
-                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#F2A52B] px-3 py-3.5" style="--kpi-wave:#F2A52B">
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#F2A52B] px-3 py-3.5" data-kpi-wave="leave">
                         <span class="dashboard-kpi-icon bg-gradient-to-br from-amber-400 to-orange-600"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
                         <div class="dashboard-kpi-text">
 
@@ -386,7 +378,7 @@
 
 
                     <!-- Expiring Contracts -->
-                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#E64C59] px-3 py-3.5" style="--kpi-wave:#E64C59">
+                    <div class="dashboard-kpi-card dashboard-glass min-h-[112px] rounded-2xl border border-l-[5px] border-l-[#E64C59] px-3 py-3.5" data-kpi-wave="contracts">
                         <span class="dashboard-kpi-icon bg-gradient-to-br from-rose-400 to-red-700"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3v4l5 5-5 5v4m10-18v4l-5 5 5 5v4"/></svg></span>
                         <div class="dashboard-kpi-text">
 
@@ -424,9 +416,18 @@
                     <div class="mb-5 flex items-center justify-between gap-3 border-b border-blue-100 pb-4">
                         <div class="flex min-w-0 items-center gap-3">
                             <span class="dashboard-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 19h3V9H4v10Zm6 0h4V4h-4v15Zm7 0h3v-7h-3v7Z"/></svg></span>
-                            <div class="min-w-0"><h2 class="text-base font-bold text-[#10275A]">Staff by department</h2><p class="mt-1 text-xs text-slate-500">Employee headcount across departments</p></div>
+                            <div class="min-w-0"><h2 class="text-base font-bold text-[#10275A]">Staff by department</h2><p class="mt-1 text-xs text-slate-500">Employees across departments</p></div>
                         </div>
-                        <span id="departmentCountBadge" class="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">Departments</span>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <label class="sr-only" for="departmentChartType">Department chart type</label>
+                            <select id="departmentChartType" class="h-8 max-w-[104px] rounded-lg border border-blue-200 bg-white px-2 text-[11px] font-semibold text-[#10275A] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                                <option value="bar">Bar</option>
+                                <option value="pie">Pie</option>
+                                <option value="line">Line</option>
+                                <option value="doughnut">Doughnut</option>
+                            </select>
+                            <span class="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800">Top 6</span>
+                        </div>
                     </div>
 
 
@@ -449,8 +450,7 @@
 
 
                         <!-- Donut -->
-                        <div id="employmentDonut" role="img" aria-label="Employees by employment type" class="relative flex h-44 w-44 shrink-0 items-center justify-center rounded-full shadow-inner"
-                            style="background: #e2e8f0;">
+                        <div id="employmentDonut" role="img" aria-label="Employees by employment type" class="employment-donut relative flex h-44 w-44 shrink-0 items-center justify-center rounded-full shadow-inner">
 
                             <div class="absolute flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white shadow-sm">
 
@@ -515,13 +515,13 @@
                         <h2 id="employeeOverviewHeading" class="text-base font-bold text-[#10275A]">Employee overview</h2>
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-7 sm:justify-between sm:px-3">
-                        <div id="activeOverviewRing" class="flex h-28 w-28 shrink-0 items-center justify-center rounded-full" style="background:conic-gradient(#10A879 0%, #dbeafe 0%)">
+                        <div id="activeOverviewRing" class="active-overview-ring flex h-28 w-28 shrink-0 items-center justify-center rounded-full">
                             <div class="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-white/95"><strong id="activeOverviewPercent" class="text-xl text-[#10275A]">0%</strong><span class="text-[10px] text-slate-500">Active</span></div>
                         </div>
                         <div class="min-w-[135px] flex-1">
                             <p class="text-sm font-semibold text-slate-700">Active employees</p>
                             <p class="mt-1 text-2xl font-extrabold text-[#10275A]"><span id="overviewActiveCount">0</span><span class="text-base font-medium text-slate-500"> / <span id="overviewTotalCount">0</span></span></p>
-                            <div class="mt-3 h-2 overflow-hidden rounded-full bg-blue-100"><div id="overviewActiveBar" class="h-full rounded-full bg-emerald-500" style="width:0%"></div></div>
+                            <div class="mt-3 h-2 overflow-hidden rounded-full bg-blue-100"><div id="overviewActiveBar" class="overview-active-bar h-full rounded-full bg-emerald-500"></div></div>
                         </div>
                         <div class="grid min-w-[145px] gap-3 text-sm sm:border-l sm:border-blue-100 sm:pl-6">
                             <p class="text-slate-600">On leave <strong id="overviewLeaveCount" class="float-right text-[#10275A]">0</strong></p>
@@ -1179,28 +1179,75 @@
             }
         }
 
+        let departmentChartData = [];
+
         function renderDepartmentChart(departments) {
             const target = document.getElementById('departmentChart');
-            const items = departments
-                .map(item => ({
-                    department_name: String(item.department_name || ''),
-                    total_employees: Math.max(0, Number(item.total_employees) || 0)
-                }))
-                .filter(item => item.department_name)
-                .sort((a, b) => b.total_employees - a.total_employees || a.department_name.localeCompare(b.department_name));
-            document.getElementById('departmentCountBadge').textContent = `${formatNumber(items.length)} departments`;
-            if (!items.length) {
+            const rows = departments.filter(item => Number(item.total_employees) > 0).slice(0, 6);
+            departmentChartData = rows;
+            if (!rows.length) {
                 target.className = 'department-chart';
-                target.innerHTML = '<p class="py-8 text-center text-sm text-slate-500">No department data is available.</p>';
+                target.innerHTML = '<p class="py-8 text-center text-sm text-slate-500">No department records available.</p>';
                 return;
             }
-            const maxEmployees = Math.max(1, ...items.map(item => item.total_employees));
-            const rows = items.map((item, index) => {
-                const percent = Math.round(item.total_employees / maxEmployees * 100);
-                return `<div class="space-y-1.5 py-1.5"><div class="flex min-w-0 items-center justify-between gap-3"><div class="flex min-w-0 items-center gap-2.5"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[11px] font-bold text-blue-700">${index + 1}</span><p class="truncate text-xs font-semibold text-slate-700" title="${escapeHtml(item.department_name)}">${escapeHtml(item.department_name)}</p></div><span class="shrink-0 rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-bold tabular-nums text-[#10275A]">${formatNumber(item.total_employees)}</span></div><div class="ml-[38px] h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="${escapeHtml(item.department_name)} staff count" aria-valuemin="0" aria-valuemax="${maxEmployees}" aria-valuenow="${item.total_employees}"><div class="h-full rounded-full bg-gradient-to-r from-blue-700 to-sky-400 transition-all" style="width:${percent}%"></div></div></div>`;
+            const colors = ['#1473F7', '#11A879', '#8549E8', '#F2A52B', '#0EB4B7', '#E64C59'];
+            const max = Math.max(...rows.map(item => Number(item.total_employees)));
+            const total = rows.reduce((sum, item) => sum + Number(item.total_employees), 0);
+            const chartType = document.getElementById('departmentChartType').value;
+            const labels = rows.map(item => {
+                const name = escapeHtml(item.department_name);
+                return `<span class="min-w-0 text-center text-[10px] font-medium leading-4 text-slate-600" title="${name}">${name}</span>`;
             }).join('');
-            target.className = 'max-h-[420px] space-y-1 overflow-y-auto pr-1';
-            target.innerHTML = `<p class="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Ranked by employee count</p>${rows}`;
+
+            if (chartType === 'pie' || chartType === 'doughnut') {
+                let offset = 0;
+                const segments = rows.map((item, index) => {
+                    const value = Number(item.total_employees);
+                    const percent = value / total * 100;
+                    const segment = `${colors[index]} ${offset}% ${offset + percent}%`;
+                    offset += percent;
+                    return segment;
+                }).join(', ');
+                const legend = rows.map((item, index) => {
+                    const name = escapeHtml(item.department_name);
+                    const value = Number(item.total_employees);
+                    const percent = Math.round(value / total * 100);
+                    return `<div class="flex min-w-0 items-center gap-2"><span class="department-chart-swatch h-3 w-3 shrink-0 rounded-full" data-bar-color="${index}"></span><span class="min-w-0 flex-1 truncate text-xs text-slate-600" title="${name}">${name}</span><span class="shrink-0 text-xs font-semibold tabular-nums text-[#10275A]">${formatNumber(value)} <span class="font-normal text-slate-500">(${percent}%)</span></span></div>`;
+                }).join('');
+                const center = chartType === 'doughnut'
+                    ? `<div class="absolute inset-8 flex flex-col items-center justify-center rounded-full bg-white shadow-sm"><strong class="text-xl font-extrabold text-[#10275A]">${formatNumber(total)}</strong><span class="text-[10px] text-slate-500">employees</span></div>`
+                    : '';
+                target.className = 'department-chart';
+                target.innerHTML = `<div class="flex flex-col items-center justify-center gap-5 py-3 sm:flex-row sm:items-start"><div class="department-pie-visual relative h-48 w-48 shrink-0 rounded-full shadow-inner" role="img" aria-label="${chartType === 'pie' ? 'Pie' : 'Doughnut'} chart showing staff by department">${center}</div><div class="grid w-full min-w-0 gap-2 sm:flex-1">${legend}</div></div>`;
+                target.querySelector('.department-pie-visual').style.background = `conic-gradient(${segments})`;
+                return;
+            }
+
+            if (chartType === 'line') {
+                const points = rows.map((item, index) => {
+                    const x = rows.length === 1 ? 300 : 30 + index * 540 / (rows.length - 1);
+                    const y = 175 - Number(item.total_employees) / max * 130;
+                    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), value: Number(item.total_employees), color: colors[index] };
+                });
+                const grid = [45, 85, 125, 165].map(y => `<line x1="0" y1="${y}" x2="600" y2="${y}" stroke="#dbe4ef" stroke-width="1"/>`).join('');
+                const line = points.map(point => `${point.x},${point.y}`).join(' ');
+                const marks = points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="5" fill="${point.color}"/><text x="${point.x}" y="${point.y - 10}" text-anchor="middle" fill="#10275A" font-size="11" font-weight="600">${formatNumber(point.value)}</text>`).join('');
+                target.className = 'space-y-2';
+                target.innerHTML = `<div class="department-chart-line-plot h-[205px] border-b border-slate-300"><svg class="h-full w-full" viewBox="0 0 600 205" preserveAspectRatio="none" role="img" aria-label="Line chart showing staff by department">${grid}<polyline points="${line}" fill="none" stroke="#1764E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${marks}</svg></div><div class="grid grid-cols-3 gap-x-2 sm:grid-cols-6">${labels}</div>`;
+                return;
+            }
+
+            target.className = 'space-y-2';
+            const columns = rows.map((item, index) => {
+                const value = Number(item.total_employees);
+                const name = escapeHtml(item.department_name);
+                const height = Math.max(value / max * 68, 4);
+                return `<div class="flex h-full min-w-0 flex-col items-center justify-end gap-1.5"><span class="text-[11px] font-semibold tabular-nums text-[#10275A]">${formatNumber(value)}</span><div class="department-chart-bar w-[68%] max-w-14 rounded-t-md shadow-sm" data-bar-height="${height}" data-bar-color="${index % 6}" title="${name}: ${formatNumber(value)} employees"></div></div>`;
+            }).join('');
+            target.innerHTML = `<div class="department-chart-plot h-[205px] border-b border-slate-300 px-2 pt-2">${columns}</div><div class="grid grid-cols-3 gap-x-2 sm:grid-cols-6">${labels}</div>`;
+            target.querySelectorAll('[data-bar-height]').forEach(bar => {
+                bar.style.height = `${Number(bar.dataset.barHeight)}%`;
+            });
         }
 
         function renderStatusChart(statuses, total) {
@@ -1214,7 +1261,11 @@
             });
             const gradient = segments.length ? segments.map(s => `${s.color} ${s.start}% ${s.start + s.percent}%`).join(', ') : '#e2e8f0 0% 100%';
             document.getElementById('employmentDonut').style.background = `conic-gradient(${gradient})`;
-            document.getElementById('employmentLegend').innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-5"><div class="flex min-w-0 items-center gap-3"><span class="h-3 w-3 shrink-0 rounded-full" style="background:${s.color}"></span><span class="truncate text-sm text-slate-600">${escapeHtml(s.item.employment_status)}</span></div><span class="text-sm font-bold text-slate-700">${Math.round(s.percent)}%</span></div>`).join('') || '<p class="text-sm text-slate-500">No status data available.</p>';
+            const legend = document.getElementById('employmentLegend');
+            legend.innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-5"><div class="flex min-w-0 items-center gap-3"><span class="employment-legend-swatch h-3 w-3 shrink-0 rounded-full"></span><span class="truncate text-sm text-slate-600">${escapeHtml(s.item.employment_status)}</span></div><span class="text-sm font-bold text-slate-700">${Math.round(s.percent)}%</span></div>`).join('') || '<p class="text-sm text-slate-500">No status data available.</p>';
+            legend.querySelectorAll('.employment-legend-swatch').forEach((swatch, index) => {
+                swatch.style.backgroundColor = segments[index].color;
+            });
         }
 
         function renderEmploymentTypeChart(types) {
@@ -1232,7 +1283,11 @@
             const gradient = segments.length ? segments.map(s => `${s.color} ${s.start}% ${s.start + s.percent}%`).join(', ') : '#e2e8f0 0% 100%';
             document.getElementById('employmentDonut').style.background = `conic-gradient(${gradient})`;
             document.getElementById('employmentTotal').textContent = formatNumber(total);
-            document.getElementById('employmentLegend').innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 last:border-0"><div class="flex min-w-0 items-center gap-2.5"><span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${s.color}"></span><span class="truncate text-xs font-medium text-slate-700">${escapeHtml(s.item.employment_type)}</span></div><div class="shrink-0 text-right"><span class="block text-xs font-bold tabular-nums text-[#10275A]">${formatNumber(s.item.total)}</span><span class="text-[10px] text-slate-500">${Math.round(s.percent)}%</span></div></div>`).join('') || '<p class="text-sm text-slate-500">No employment types recorded yet.</p>';
+            const legend = document.getElementById('employmentLegend');
+            legend.innerHTML = segments.map(s => `<div class="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 last:border-0"><div class="flex min-w-0 items-center gap-2.5"><span class="employment-legend-swatch h-2.5 w-2.5 shrink-0 rounded-full"></span><span class="truncate text-xs font-medium text-slate-700">${escapeHtml(s.item.employment_type)}</span></div><div class="shrink-0 text-right"><span class="block text-xs font-bold tabular-nums text-[#10275A]">${formatNumber(s.item.total)}</span><span class="text-[10px] text-slate-500">${Math.round(s.percent)}%</span></div></div>`).join('') || '<p class="text-sm text-slate-500">No employment types recorded yet.</p>';
+            legend.querySelectorAll('.employment-legend-swatch').forEach((swatch, index) => {
+                swatch.style.backgroundColor = segments[index].color;
+            });
         }
 
         function escapeHtml(value) {
@@ -1319,6 +1374,10 @@
 
         }
 
+
+        document.getElementById('departmentChartType').addEventListener('change', () => {
+            renderDepartmentChart(departmentChartData);
+        });
 
         renderEmploymentTypeChart([]);
         renderExpiringContracts([]);
