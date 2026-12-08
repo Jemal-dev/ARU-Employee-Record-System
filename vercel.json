@@ -1,12 +1,11 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
   "buildCommand": "npm run build",
   "functions": {
     "index.js": {
-      "includeFiles": [
-        "frontend/**/*.html"
-      ]
+      "includeFiles": "frontend/**/*.html"
     }
   }
 }
