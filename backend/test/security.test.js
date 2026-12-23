@@ -6,21 +6,21 @@ const path = require('node:path');
 const test = require('node:test');
 const tls = require('node:tls');
 
-const { buildDatabaseTlsOptions } = require('../config/databaseTls');
+const { buildDatabaseTlsOptions } = require('../src/config/databaseTls');
 const {
     SESSION_COOKIE_MAX_AGE_MS,
     SESSION_STORE_MAX_AGE_MS,
     buildSessionOptions,
     buildSessionStoreOptions,
     createPersistentSessionStore
-} = require('../config/sessionConfig');
-const { errorHandler } = require('../middleware/errorHandler');
-const { requireLogin, requireRole } = require('../middleware/authMiddleware');
-const { requirePageRole } = require('../middleware/pageAccess');
-const { issueCsrfToken, requireCsrfToken } = require('../middleware/csrfProtection');
-const { addNonceToInlineResources } = require('../utils/nonceHtml');
-const { generateCspNonce, setReportOnlyCspHeader } = require('../utils/cspPolicy');
-const { sanitizeCspReport } = require('../utils/cspReport');
+} = require('../src/config/sessionConfig');
+const { errorHandler } = require('../src/middleware/errorHandler');
+const { requireLogin, requireRole } = require('../src/middleware/authMiddleware');
+const { requirePageRole } = require('../src/middleware/pageAccess');
+const { issueCsrfToken, requireCsrfToken } = require('../src/middleware/csrfProtection');
+const { addNonceToInlineResources } = require('../src/utils/nonceHtml');
+const { generateCspNonce, setReportOnlyCspHeader } = require('../src/utils/cspPolicy');
+const { sanitizeCspReport } = require('../src/utils/cspReport');
 
 function mockResponse() {
     return {

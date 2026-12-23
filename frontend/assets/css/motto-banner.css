@@ -34,23 +34,37 @@ header[class*="topbar"] {
 
 .app-shell-main { padding-top: 120px !important; }
 
+.app-sticky-layout {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.app-sticky-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.app-site-footer {
+    margin-top: auto;
+}
+
 @media (max-width: 480px) {
     .app-shell-main { padding-top: 120px !important; }
 }
 
 main.login-layout { padding-top: 42px; box-sizing: border-box; }
-main:not(.app-shell-main):not(.app-sticky-main):not(.app-form-main):not(.login-layout) { margin-top: 42px; }
+main:not(.app-shell-main):not(.app-sticky-main):not(.app-form-main):not(.login-layout):not(.dashboard-main) { margin-top: 42px; }
 body > header:first-of-type:not([class*="topbar"]) { margin-top: 42px; }
 .app-sticky-main { padding-top: 42px; }
 
-footer[class*="-footer"],
-#dashboardFooter {
+footer[class*="-footer"] {
     border-top: 2px solid #d4a63a !important;
     background: linear-gradient(100deg, #0b1f49, #173a78 55%, #0b1f49) !important;
     color: #fff !important;
 }
 
-footer[class*="-footer"] .text-slate-600,
-#dashboardFooter .text-slate-600 {
+footer[class*="-footer"] .text-slate-600 {
     color: #e2e8f0 !important;
 }

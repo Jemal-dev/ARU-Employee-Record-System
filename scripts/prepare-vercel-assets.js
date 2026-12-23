@@ -9,8 +9,8 @@ const root = path.resolve(__dirname, '..');
 const outputRoot = path.join(root, 'public');
 const sourceDirectories = [
     ['frontend/assets', 'assets'],
-    ['frontend/css', 'css'],
-    ['frontend/js', 'js']
+    ['frontend/src/styles', 'css'],
+    ['frontend/src/js', 'js']
 ];
 const requiredImages = [
     'arsi-campus-background.jpg',

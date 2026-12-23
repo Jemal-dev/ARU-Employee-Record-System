@@ -10,7 +10,7 @@ The application is an Express and MySQL/MariaDB system. GitHub stores the source
 - Runtime: Node.js 24.x
 - Build command: `npm run build`
 - Express entry point: `index.js`, exporting `backend/server.js`
-- Static assets from `frontend/assets`, `frontend/css`, and `frontend/js`, plus the compiled Tailwind stylesheet, are copied into the project-root `public/` directory during the build. Vercel serves those files as static assets. HTML pages remain under `frontend/` and are included with the Express function so page-role authorization continues to protect private pages.
+- Static assets from `frontend/assets`, `frontend/src/styles`, and `frontend/src/js`, plus the compiled Tailwind stylesheet, are copied into the project-root `public/` directory during the build. Vercel serves those files as static assets. HTML pages remain under `frontend/src/pages/` and are included with the Express function so page-role authorization continues to protect private pages.
 
 The production database health endpoint currently returns success. Sign-in HTML is reachable, unauthenticated API requests are rejected, and private employee pages redirect to sign-in. These read-only checks do not verify authenticated workflows or data changes.
 

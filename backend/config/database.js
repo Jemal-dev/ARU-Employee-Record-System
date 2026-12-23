@@ -1,21 +1,3 @@
-const mysql = require('mysql2');
-const { buildDatabaseTlsOptions } = require('./databaseTls');
-
-const options = {
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-};
-
-const ssl = buildDatabaseTlsOptions();
-if (ssl) options.ssl = ssl;
-
-const db = mysql.createPool(options);
-
-module.exports = db;
+﻿'use strict';
+// Compatibility shim for the existing manually invoked migration scripts.
+module.exports = require('../src/config/database');

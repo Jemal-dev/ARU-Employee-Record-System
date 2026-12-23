@@ -7,7 +7,11 @@ const root = path.resolve(__dirname, '..');
 const frontendRoot = path.join(root, 'frontend');
 const publicRoot = path.join(root, 'public');
 const builtCss = path.join(publicRoot, 'css', 'tailwind.css');
-const staticDirectories = ['assets', 'css', 'js'];
+const staticDirectories = [
+    ['assets', 'assets'],
+    ['src/styles', 'css'],
+    ['src/js', 'js']
+];
 const staticExtensions = new Set([
     '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif',
     '.ico', '.woff', '.woff2', '.ttf', '.otf', '.eot'
@@ -23,8 +27,8 @@ function collectHtml(directory, files = []) {
 }
 
 const pages = collectHtml(frontendRoot);
-if (pages.length !== 21) {
-    throw new Error(`Expected 21 frontend pages, found ${pages.length}.`);
+if (pages.length !== 23) {
+    throw new Error(`Expected 23 frontend pages, found ${pages.length}.`);
 }
 
 function collectFiles(directory, files = []) {
@@ -59,12 +63,12 @@ if (publishedHtml.length) {
 }
 
 let copiedAssetCount = 0;
-for (const directory of staticDirectories) {
-    const sourceRoot = path.join(frontendRoot, directory);
+for (const [sourceDirectory, publishedDirectory] of staticDirectories) {
+    const sourceRoot = path.join(frontendRoot, sourceDirectory);
     for (const sourceFile of collectFiles(sourceRoot)) {
         if (!staticExtensions.has(path.extname(sourceFile).toLowerCase())) continue;
         const relativePath = path.relative(sourceRoot, sourceFile);
-        const publishedFile = path.join(publicRoot, directory, relativePath);
+        const publishedFile = path.join(publicRoot, publishedDirectory, relativePath);
         if (!fs.existsSync(publishedFile)) {
             throw new Error(`Static asset is missing from public/: ${path.relative(frontendRoot, sourceFile)}.`);
         }
