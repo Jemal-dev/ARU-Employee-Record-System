@@ -26,8 +26,7 @@ function schemaFixture() {
     return { tables, columns, indexes, foreignKeys };
 }
 
-function mockConnection({ existingTables = [], failOnMessageCreate = false } = {}) {
-    const fixture = schemaFixture();
+function mockConnection({ existingTables = [], failOnMessageCreate = false, fixture = schemaFixture() } = {}) {
     const calls = [];
     return {
         calls,
@@ -74,6 +73,73 @@ test('two existing tables are accepted only after exact schema verification', as
     };
     await assert.rejects(migration.up(mismatch), error => error.code === 'HR_MESSAGING_SCHEMA_MISMATCH');
     assert.equal(mismatch.calls.some(sql => sql.startsWith('CREATE TABLE')), false);
+});
+
+test('TiDB production metadata accepts DEFAULT_GENERATED with NO ACTION and RESTRICT', async t => {
+    for (const updateRule of ['NO ACTION', 'RESTRICT']) {
+        await t.test(updateRule, async () => {
+            const fixture = schemaFixture();
+            const updatedAt = fixture.columns.find(row => row.TABLE_NAME === 'hr_conversations' && row.COLUMN_NAME === 'updated_at');
+            updatedAt.EXTRA = 'DEFAULT_GENERATED on update current_timestamp';
+            for (const foreignKey of fixture.foreignKeys) foreignKey.UPDATE_RULE = updateRule;
+
+            const connection = mockConnection({
+                existingTables: ['hr_conversations', 'hr_messages'],
+                fixture
+            });
+            assert.deepEqual(await migration.up(connection), { state: 'already_applied' });
+            assert.equal(connection.calls.some(sql => sql.startsWith('CREATE TABLE')), false);
+        });
+    }
+});
+
+test('schema validator continues rejecting genuine metadata differences', async t => {
+    const cases = [
+        {
+            name: 'wrong column type',
+            mutate: fixture => { fixture.columns.find(row => row.TABLE_NAME === 'hr_messages' && row.COLUMN_NAME === 'message_text').COLUMN_TYPE = 'varchar(200)'; }
+        },
+        {
+            name: 'missing column',
+            mutate: fixture => { fixture.columns = fixture.columns.filter(row => !(row.TABLE_NAME === 'hr_messages' && row.COLUMN_NAME === 'read_at')); }
+        },
+        {
+            name: 'missing index',
+            mutate: fixture => { fixture.indexes = fixture.indexes.filter(row => !(row.TABLE_NAME === 'hr_messages' && row.INDEX_NAME === 'idx_hr_messages_unread')); }
+        },
+        {
+            name: 'wrong engine',
+            mutate: fixture => { fixture.tables.find(row => row.TABLE_NAME === 'hr_messages').ENGINE = 'MyISAM'; }
+        },
+        {
+            name: 'wrong table collation',
+            mutate: fixture => { fixture.tables.find(row => row.TABLE_NAME === 'hr_messages').TABLE_COLLATION = 'utf8mb4_bin'; }
+        },
+        {
+            name: 'genuinely different foreign-key update action',
+            mutate: fixture => { fixture.foreignKeys.find(row => row.CONSTRAINT_NAME === 'fk_hr_messages_sender').UPDATE_RULE = 'CASCADE'; }
+        },
+        {
+            name: 'genuinely different foreign-key delete action',
+            mutate: fixture => { fixture.foreignKeys.find(row => row.CONSTRAINT_NAME === 'fk_hr_conversations_employee').DELETE_RULE = 'CASCADE'; }
+        }
+    ];
+
+    for (const testCase of cases) {
+        await t.test(testCase.name, async () => {
+            const fixture = schemaFixture();
+            testCase.mutate(fixture);
+            const connection = mockConnection({
+                existingTables: ['hr_conversations', 'hr_messages'],
+                fixture
+            });
+            await assert.rejects(
+                migration.up(connection),
+                error => error.code === 'HR_MESSAGING_SCHEMA_MISMATCH'
+            );
+            assert.equal(connection.calls.some(sql => sql.startsWith('CREATE TABLE')), false);
+        });
+    }
 });
 
 test('failure creating the second table reports partial state and does not drop anything', async () => {

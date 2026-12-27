@@ -116,7 +116,16 @@ function canonicalDefault(value) {
 }
 
 function canonicalExtra(value) {
-    return String(value || '').toLowerCase().replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+    return String(value || '').toLowerCase()
+        .replace(/\bdefault_generated\b/g, ' ')
+        .replace(/[()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function canonicalUpdateRule(value) {
+    const normalized = String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return normalized === 'no action' ? 'restrict' : normalized;
 }
 
 function rowsByTable(rows) {
@@ -164,10 +173,12 @@ function matchesExistingSchema(tableRows, columnRows, indexRows, foreignKeyRows)
 
     const actualForeignKeys = foreignKeyRows.map(row => [
         row.TABLE_NAME, row.CONSTRAINT_NAME, row.COLUMN_NAME, row.REFERENCED_TABLE_NAME,
-        row.REFERENCED_COLUMN_NAME, String(row.DELETE_RULE || '').toLowerCase(), String(row.UPDATE_RULE || '').toLowerCase()
+        row.REFERENCED_COLUMN_NAME, String(row.DELETE_RULE || '').toLowerCase(), canonicalUpdateRule(row.UPDATE_RULE)
     ]);
     const sortedActualForeignKeys = actualForeignKeys.map(row => JSON.stringify(row)).sort();
-    const sortedExpectedForeignKeys = expectedForeignKeys.map(row => JSON.stringify(row)).sort();
+    const sortedExpectedForeignKeys = expectedForeignKeys.map(row => JSON.stringify([
+        ...row.slice(0, 6), canonicalUpdateRule(row[6])
+    ])).sort();
     return JSON.stringify(sortedActualForeignKeys) === JSON.stringify(sortedExpectedForeignKeys);
 }
 
@@ -241,5 +252,6 @@ async function up(connection) {
 
 module.exports = {
     statements, up, inspectExistingTables, matchesExistingSchema, MigrationPreflightError,
-    expectedTableSettings, expectedColumns, expectedIndexes, expectedForeignKeys
+    expectedTableSettings, expectedColumns, expectedIndexes, expectedForeignKeys,
+    canonicalExtra, canonicalUpdateRule
 };

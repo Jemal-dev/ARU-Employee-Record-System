@@ -1,6 +1,16 @@
 # HR messaging migration
 
-`addHrMessaging.js` is a manual migration. Application startup does not import or run it. Do not run it against a database until the target, backup, and schema have been reviewed and approved.
+`addHrMessaging.js` is a manual migration. Application startup does not import or run it. A fresh database needs `database/schema.sql`, `database/organizational-seed.sql`, and this HR messaging migration. Do not run it against a database until the target, backup, and schema have been reviewed and approved.
+
+## Fresh database setup
+
+Import the base schema and organizational seed into a new, empty database, then use the runner that matches the database environment. Each runner checks its pinned target; do not repoint one runner at another environment.
+
+- **Local MariaDB** (`aru_employee_db`, localhost, port 3306, MariaDB 10.4.32): from the repository root, enter the `backend` directory with `cd backend`. From there, run `node scripts/runHrMessagingMigration.js --check`; then set `RUN_HR_MESSAGING_MIGRATION=YES` and run `node scripts/runHrMessagingMigration.js --apply` from the same directory.
+- **TiDB staging** (`aru_employee_staging`): `node backend/scripts/runHrMessagingTiDBMigration.js --check`, then set `RUN_HR_MESSAGING_TIDB_MIGRATION=YES` and run `node backend/scripts/runHrMessagingTiDBMigration.js --apply`. The runner loads `backend/.env.tidb-staging` and requires a verified CA file.
+- **TiDB production** (`aru_employee_production`): `node backend/scripts/runHrMessagingProductionMigration.js --check`, then set `RUN_HR_MESSAGING_PRODUCTION_MIGRATION=YES` and run `node backend/scripts/runHrMessagingProductionMigration.js --apply --confirm aru_employee_production`.
+
+The migration is the single source of the HR messaging table definitions; they are intentionally not duplicated in `database/schema.sql`. Start the application after the selected runner verifies the migration as applied or already applied.
 
 ## Tables and effects
 

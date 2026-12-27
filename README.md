@@ -19,7 +19,7 @@ The dashboard reports distinct employee counts by department. Organizational-uni
 
 ## Install
 
-For local development, import `database/schema.sql` and `database/organizational-seed.sql` into a separate database, configure `backend/.env` from `backend/.env.example`, install dependencies from the repository root with `npm install`, and run `npm start` from the repository root. The start command compiles the local Tailwind stylesheet before starting the backend. Never import the schema over an existing database without a reviewed migration and backup.
+For local development, create a new, empty database and import `database/schema.sql` and `database/organizational-seed.sql`. Then apply the HR messaging migration with the runner pinned to that database environment; see [the migration instructions](backend/migrations/README.md). Application startup does not run migrations. Configure `backend/.env` from `backend/.env.example`, install dependencies from the repository root with `npm install`, and run `npm start` from the repository root. The start command compiles the local Tailwind stylesheet before starting the backend. Never import the schema over an existing database without a reviewed migration and backup.
 
 ## Project structure
 
