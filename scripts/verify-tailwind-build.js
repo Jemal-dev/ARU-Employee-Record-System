@@ -16,6 +16,31 @@ const staticExtensions = new Set([
     '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif',
     '.ico', '.woff', '.woff2', '.ttf', '.otf', '.eot'
 ]);
+const expectedPagePaths = [
+    'src/pages/administration/reports.html',
+    'src/pages/administration/settings.html',
+    'src/pages/administration/users.html',
+    'src/pages/auth/forgot-password.html',
+    'src/pages/auth/index.html',
+    'src/pages/auth/login.html',
+    'src/pages/auth/register.html',
+    'src/pages/auth/reset-password.html',
+    'src/pages/auth/verify-email.html',
+    'src/pages/dashboard/dashboard.html',
+    'src/pages/dashboard/staff-dashboard.html',
+    'src/pages/departments/departments.html',
+    'src/pages/employees/add-employee.html',
+    'src/pages/employees/edit-employee.html',
+    'src/pages/employees/employee-profile.html',
+    'src/pages/employees/employees.html',
+    'src/pages/hr/contact-hr.html',
+    'src/pages/hr/hr-inbox.html',
+    'src/pages/positions/positions.html',
+    'src/pages/workforce/attendance.html',
+    'src/pages/workforce/documents.html',
+    'src/pages/workforce/leave.html',
+    'src/pages/workforce/payroll.html'
+];
 
 function collectHtml(directory, files = []) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -27,8 +52,24 @@ function collectHtml(directory, files = []) {
 }
 
 const pages = collectHtml(frontendRoot);
-if (pages.length !== 23) {
-    throw new Error(`Expected 23 frontend pages, found ${pages.length}.`);
+const normalizePagePath = filePath => filePath.split(path.sep).join('/');
+const actualPagePaths = pages
+    .map(filePath => normalizePagePath(path.relative(frontendRoot, filePath)))
+    .sort();
+const sortedExpectedPagePaths = [...expectedPagePaths].sort();
+const actualPageSet = new Set(actualPagePaths);
+const missingPagePaths = sortedExpectedPagePaths.filter(filePath => !actualPageSet.has(filePath));
+const expectedPageSet = new Set(sortedExpectedPagePaths);
+const unexpectedPagePaths = actualPagePaths.filter(filePath => !expectedPageSet.has(filePath));
+if (missingPagePaths.length || unexpectedPagePaths.length) {
+    const details = [];
+    if (missingPagePaths.length) {
+        details.push('Missing frontend pages:', ...missingPagePaths.map(filePath => `  - frontend/${filePath}`));
+    }
+    if (unexpectedPagePaths.length) {
+        details.push('Unexpected frontend pages:', ...unexpectedPagePaths.map(filePath => `  - frontend/${filePath}`));
+    }
+    throw new Error(`Frontend page inventory mismatch.\n${details.join('\n')}`);
 }
 
 function collectFiles(directory, files = []) {
